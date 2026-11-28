@@ -3,7 +3,7 @@ import { currentTimestampMs } from "@/lib/utils";
 
 export const users = sqliteTable("users", {
     id: text().primaryKey(),
-    name: text().notNull(),
+    username: text().notNull().unique(),
     email: text().notNull().unique(),
     email_verified: integer({ mode: "boolean" }).default(false).notNull(),
     image: text(),

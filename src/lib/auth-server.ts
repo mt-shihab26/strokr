@@ -38,6 +38,7 @@ export const authServer = betterAuth({
     },
     user: {
         fields: {
+            name: "username",
             createdAt: "created_at",
             updatedAt: "updated_at",
             emailVerified: "email_verified",

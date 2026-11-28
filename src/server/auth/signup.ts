@@ -1,8 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { APIError } from "better-auth/api";
+import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { authServer } from "@/lib/auth-server";
+import { db } from "@/lib/db";
+import { users } from "@/schemas";
 import { minPasswordLength } from "@/lib/password";
 
 export const signupSchema = z.object({
@@ -40,6 +43,15 @@ export const validateSignup = (input: TSignupInput) => {
 export const signup = createServerFn({ method: "POST" })
     .validator(signupSchema)
     .handler(async ({ data }): Promise<TSignupResult> => {
+        const [taken] = await db
+            .select({ id: users.id })
+            .from(users)
+            .where(eq(users.username, data.username))
+            .limit(1);
+        if (taken) {
+            return { ok: false, errors: { username: "This username is already taken." } };
+        }
+
         try {
             await authServer.api.signUpEmail({
                 body: {
