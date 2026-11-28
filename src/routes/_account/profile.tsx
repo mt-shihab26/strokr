@@ -60,11 +60,11 @@ function Profile() {
                 <Avatar className="size-16 after:hidden">
                     {user.image && <AvatarImage src={user.image} alt="shihab" />}
                     <AvatarFallback className="bg-ink-800 font-mono text-xl text-ink-100">
-                        {getInitials(user.name)} 
+                        {getInitials(user.username)}
                     </AvatarFallback>
                 </Avatar>
                 <div className="flex-1">
-                    <h1 className="text-2xl font-semibold text-ink-100">{user.name}</h1>
+                    <h1 className="text-2xl font-semibold text-ink-100">{user.username}</h1>
                     <p className="text-sm text-ink-500">Joined Nov 2026 · 14 day streak 🔥</p>
                 </div>
                 <Button
