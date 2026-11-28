@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { cn } from "@/lib/utils";
+import { cn, getInitials } from "@/lib/utils";
 
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -47,22 +47,24 @@ const sectionCardClassName = "rounded-xl border border-ink-900 bg-transparent sh
 const sectionTitleClassName =
     "font-sans text-sm font-medium tracking-normal text-ink-200 normal-case";
 
-const avatarUrl: string | null = null;
-
-const weakKeys ={ e: 0.8, r: 0.5, o: 0.45, t: 0.3, i: 0.2, n: 0.15, b: 0.6, ";": 0.1, m: 0.35 };
+const weakKeys = { e: 0.8, r: 0.5, o: 0.45, t: 0.3, i: 0.2, n: 0.15, b: 0.6, ";": 0.1, m: 0.35 };
 
 function Profile() {
+    const { user : xUser } = Route.useRouteContext();
+
+    const user = xUser!;
+
     return (
         <div className="flex flex-col gap-10">
             <section className="flex flex-wrap items-center gap-5">
                 <Avatar className="size-16 after:hidden">
-                    {avatarUrl && <AvatarImage src={avatarUrl} alt="shihab" />}
+                    {user.image && <AvatarImage src={user.image} alt="shihab" />}
                     <AvatarFallback className="bg-ink-800 font-mono text-xl text-ink-100">
-                        SM
+                        {getInitials(user.name)} 
                     </AvatarFallback>
                 </Avatar>
                 <div className="flex-1">
-                    <h1 className="text-2xl font-semibold text-ink-100">shihab</h1>
+                    <h1 className="text-2xl font-semibold text-ink-100">{user.name}</h1>
                     <p className="text-sm text-ink-500">Joined Nov 2026 · 14 day streak 🔥</p>
                 </div>
                 <Button
