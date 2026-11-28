@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
 import { Keyboard } from "@/components/screens/account/profile/keyboard";
 import { Stat } from "@/components/screens/account/profile/stat";
 
@@ -38,25 +42,38 @@ const personalBests: { mode: string; wpm?: number; accuracy?: number; date?: str
     { mode: "words 100" },
 ];
 
-const weakKeys = { e: 0.8, r: 0.5, o: 0.45, t: 0.3, i: 0.2, n: 0.15, b: 0.6, ";": 0.1, m: 0.35 };
+const sectionCardClassName = "rounded-xl border border-ink-900 bg-transparent shadow-none ring-0";
+
+const sectionTitleClassName =
+    "font-sans text-sm font-medium tracking-normal text-ink-200 normal-case";
+
+const avatarUrl: string | null = null;
+
+const weakKeys ={ e: 0.8, r: 0.5, o: 0.45, t: 0.3, i: 0.2, n: 0.15, b: 0.6, ";": 0.1, m: 0.35 };
 
 function Profile() {
     return (
         <div className="flex flex-col gap-10">
             <section className="flex flex-wrap items-center gap-5">
-                <div className="grid size-16 place-items-center rounded-full bg-ink-800 font-mono text-xl text-ink-100">
-                    SM
-                </div>
+                <Avatar className="size-16 after:hidden">
+                    {avatarUrl && <AvatarImage src={avatarUrl} alt="shihab" />}
+                    <AvatarFallback className="bg-ink-800 font-mono text-xl text-ink-100">
+                        SM
+                    </AvatarFallback>
+                </Avatar>
                 <div className="flex-1">
                     <h1 className="text-2xl font-semibold text-ink-100">shihab</h1>
                     <p className="text-sm text-ink-500">Joined Nov 2026 · 14 day streak 🔥</p>
                 </div>
-                <a
-                    href="/profile/edit"
-                    className="rounded-md border border-ink-800 px-4 py-2 text-sm text-ink-300 hover:bg-ink-900"
+                <Button
+                    variant="outline"
+                    size="sm"
+                    nativeButton={false}
+                    render={<a href="/profile/edit" />}
+                    className="rounded-md border-ink-800 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                 >
                     Edit profile
-                </a>
+                </Button>
             </section>
 
             <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -67,7 +84,7 @@ function Profile() {
             </section>
 
             <section className="grid gap-4 md:grid-cols-3">
-                <div className="flex items-center gap-4 rounded-2xl border border-orange-500/20 bg-orange-500/5 p-5">
+                <Card className="flex-row items-center gap-4 rounded-2xl border border-orange-500/20 bg-orange-500/5 p-5 ring-0">
                     <span className="text-4xl">🔥</span>
                     <div>
                         <p className="font-mono text-3xl font-bold text-ink-100">14</p>
@@ -90,8 +107,8 @@ function Profile() {
                             ))}
                         </div>
                     </div>
-                </div>
-                <div className="flex items-center gap-4 rounded-2xl border border-ink-900 bg-ink-900/40 p-5">
+                </Card>
+                <Card className="flex-row items-center gap-4 rounded-2xl border border-ink-900 bg-ink-900/40 p-5 ring-0">
                     <svg viewBox="0 0 36 36" className="size-16 -rotate-90">
                         <circle
                             cx="18"
@@ -123,25 +140,23 @@ function Profile() {
                             Finish it →
                         </a>
                     </div>
-                </div>
-                <a
-                    href="/achievements"
-                    className="flex items-center gap-4 rounded-2xl border border-ink-900 bg-ink-900/40 p-5"
-                >
-                    <div className="flex -space-x-2">
-                        {badges.map((badge) => (
-                            <span
-                                key={badge}
-                                className="grid size-10 place-items-center rounded-full border-2 border-ink-950 bg-primary/15 text-lg"
-                            >
-                                {badge}
-                            </span>
-                        ))}
-                    </div>
-                    <div>
-                        <p className="text-sm text-ink-100">Achievements</p>
-                        <p className="text-xs text-ink-500">6 of 12 unlocked →</p>
-                    </div>
+                </Card>
+                <a href="/achievements" className="group">
+                    <Card className="h-full flex-row items-center gap-4 rounded-2xl border border-ink-900 bg-ink-900/40 p-5 ring-0 group-hover:border-ink-800">
+                        <AvatarGroup className="*:data-[slot=avatar]:ring-ink-950">
+                            {badges.map((badge) => (
+                                <Avatar key={badge} size="lg" className="after:hidden">
+                                    <AvatarFallback className="bg-primary/15 text-lg">
+                                        {badge}
+                                    </AvatarFallback>
+                                </Avatar>
+                            ))}
+                        </AvatarGroup>
+                        <div>
+                            <p className="text-sm text-ink-100">Achievements</p>
+                            <p className="text-xs text-ink-500">6 of 12 unlocked →</p>
+                        </div>
+                    </Card>
                 </a>
             </section>
 
@@ -171,41 +186,53 @@ function Profile() {
                 </div>
             </section>
 
-            <section className="rounded-xl border border-ink-900 p-5">
-                <div className="mb-4 flex items-center justify-between">
-                    <h2 className="text-sm font-medium text-ink-200">Activity</h2>
-                    <span className="text-xs text-ink-500">last 6 months</span>
-                </div>
-                <div className="grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto">
-                    {activity.map((count, index) => (
-                        <span
-                            key={index}
-                            className={cn("size-3 rounded-sm", level(count))}
-                            title={`${count} tests`}
-                        />
-                    ))}
-                </div>
-                <div className="mt-3 flex items-center justify-end gap-1 text-xs text-ink-500">
-                    less
-                    {activityLevels.map((color) => (
-                        <span key={color} className={cn("size-3 rounded-sm", color)} />
-                    ))}
-                    more
-                </div>
-            </section>
+            <Card size="sm" className={sectionCardClassName}>
+                <CardHeader>
+                    <CardTitle className={sectionTitleClassName}>Activity</CardTitle>
+                    <CardAction className="text-xs text-ink-500">last 6 months</CardAction>
+                </CardHeader>
+                <CardContent>
+                    <div className="grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto">
+                        {activity.map((count, index) => (
+                            <span
+                                key={index}
+                                className={cn("size-3 rounded-sm", level(count))}
+                                title={`${count} tests`}
+                            />
+                        ))}
+                    </div>
+                    <div className="mt-3 flex items-center justify-end gap-1 text-xs text-ink-500">
+                        less
+                        {activityLevels.map((color) => (
+                            <span key={color} className={cn("size-3 rounded-sm", color)} />
+                        ))}
+                        more
+                    </div>
+                </CardContent>
+            </Card>
 
-            <section className="rounded-xl border border-ink-900 p-5">
-                <div className="mb-6 flex items-center justify-between">
-                    <h2 className="text-sm font-medium text-ink-200">Weak keys</h2>
-                    <a href="/practice" className="text-xs text-ink-500 hover:text-primary">
-                        Practice these →
-                    </a>
-                </div>
-                <Keyboard heat={weakKeys} />
-                <p className="mt-4 text-center text-xs text-ink-600">
-                    Redder keys are missed more often.
-                </p>
-            </section>
+            <Card size="sm" className={sectionCardClassName}>
+                <CardHeader>
+                    <CardTitle className={sectionTitleClassName}>Weak keys</CardTitle>
+                    <CardAction>
+                        <Button
+                            variant="link"
+                            size="xs"
+                            nativeButton={false}
+                            render={<a href="/practice" />}
+                            className="h-auto px-0 text-xs font-normal tracking-normal text-ink-500 normal-case no-underline hover:text-primary hover:no-underline"
+                        >
+                            Practice these →
+                        </Button>
+                    </CardAction>
+                </CardHeader>
+                <CardContent className="pt-2">
+                    <Keyboard heat={weakKeys} />
+                    <p className="mt-4 text-center text-xs text-ink-600">
+                        Redder keys are missed more often.
+                    </p>
+                </CardContent>
+            </Card>
         </div>
     );
 }
