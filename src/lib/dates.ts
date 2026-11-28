@@ -6,4 +6,4 @@ const monthYearFormat = new Intl.DateTimeFormat("en-US", {
 
 export const formatMonthYear = (date: Date) => {
     return monthYearFormat.format(date);
-} 
+};

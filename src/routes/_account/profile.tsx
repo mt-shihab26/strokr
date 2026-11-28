@@ -51,9 +51,7 @@ const sectionTitleClassName =
 const weakKeys = { e: 0.8, r: 0.5, o: 0.45, t: 0.3, i: 0.2, n: 0.15, b: 0.6, ";": 0.1, m: 0.35 };
 
 function Profile() {
-    const { user : xUser } = Route.useRouteContext();
-
-    const user = xUser!;
+    const user = Route.useRouteContext().user!;
 
     return (
         <div className="flex flex-col gap-10">
