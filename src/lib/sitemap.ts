@@ -1,6 +1,5 @@
 export const sitemapGroups: {
     title: string;
-    indexed?: boolean;
     links: { href: string; label: string; hint: string }[];
 }[] = [
     {

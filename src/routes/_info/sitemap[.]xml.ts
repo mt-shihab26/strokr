@@ -7,7 +7,6 @@ export const Route = createFileRoute("/_info/sitemap.xml")({
         handlers: {
             GET: () => {
                 const urls = sitemapGroups
-                    .filter((group) => group.indexed !== false)
                     .flatMap((group) => group.links)
                     .filter((link) => !link.href.endsWith(".xml"))
                     .map((link) => `    <url><loc>${envServer.APP_URL}${link.href}</loc></url>`);
