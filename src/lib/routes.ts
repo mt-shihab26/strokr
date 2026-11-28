@@ -11,6 +11,7 @@ export const routes: { path: string; access: TAccess; verified?: boolean }[] = [
     { path: "/forgot-password", access: "guest" },
     { path: "/reset-password/$token", access: "guest" },
     { path: "/verify-email", access: "private" },
+    { path: "/profile", access: "private" },
 ];
 
 const matches = (pattern: string, path: string) => {
