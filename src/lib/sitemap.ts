@@ -68,11 +68,6 @@ export const sitemapGroups: {
                 hint: "Get a reset link by email.",
             },
             {
-                href: "/reset-password",
-                label: "Reset password",
-                hint: "Choose a new password from the email link.",
-            },
-            {
                 href: "/verify-email",
                 label: "Verify email",
                 hint: "Enter the 6-digit code we sent you.",

@@ -9,8 +9,17 @@ export const routes: { path: string; access: TAccess; verified?: boolean }[] = [
     { path: "/login", access: "guest" },
     { path: "/signup", access: "guest" },
     { path: "/forgot-password", access: "guest" },
-    { path: "/reset-password", access: "guest" },
+    { path: "/reset-password/$token", access: "guest" },
     { path: "/verify-email", access: "private" },
 ];
 
-export const getRoute = (path: string) => routes.find((route) => route.path === path);
+const matches = (pattern: string, path: string) => {
+    const patternParts = pattern.split("/");
+    const pathParts = path.split("/");
+    return (
+        patternParts.length === pathParts.length &&
+        patternParts.every((part, index) => part.startsWith("$") || part === pathParts[index])
+    );
+};
+
+export const getRoute = (path: string) => routes.find((route) => matches(route.path, path));

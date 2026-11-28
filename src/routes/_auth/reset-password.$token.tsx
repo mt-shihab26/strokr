@@ -3,7 +3,6 @@ import type { TResetPasswordErrors } from "@/server/auth/reset-password";
 
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { z } from "zod";
 import { cn, getText } from "@/lib/utils";
 import { getStrength, isTooShort, minPasswordLength, strengthColors } from "@/lib/password";
 import { resetPassword, validateResetPassword } from "@/server/auth/reset-password";
@@ -14,11 +13,7 @@ import { PasswordField } from "@/components/elements/password-field";
 import { LockIcon } from "@/components/icons/lock-icon";
 import { AuthLayout } from "@/components/layouts/auth-layout";
 
-export const Route = createFileRoute("/_auth/reset-password")({
-    validateSearch: z.object({
-        token: z.string().optional(),
-        error: z.string().optional(),
-    }),
+export const Route = createFileRoute("/_auth/reset-password/$token")({
     head: () => ({ meta: [{ title: "Reset password — strokr" }] }),
     component: ResetPassword,
 });
@@ -26,15 +21,11 @@ export const Route = createFileRoute("/_auth/reset-password")({
 const strengthLabels = ["Weak password", "Fair password", "Good password", "Strong password"];
 
 function ResetPassword() {
-    const { token, error: linkError } = Route.useSearch();
+    const { token } = Route.useParams();
     const navigate = useNavigate();
 
     const [password, setPassword] = useState("");
-    const [errors, setErrors] = useState<TResetPasswordErrors>(
-        linkError || !token
-            ? { form: "This reset link is invalid or has expired. Ask for a new one." }
-            : {},
-    );
+    const [errors, setErrors] = useState<TResetPasswordErrors>({});
     const [pending, setPending] = useState(false);
 
     const strength = getStrength(password);
@@ -42,7 +33,6 @@ function ResetPassword() {
 
     const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (!token) return;
 
         const form = new FormData(event.currentTarget);
         const input = {
@@ -128,7 +118,7 @@ function ResetPassword() {
                 )}
                 <Button
                     type="submit"
-                    disabled={pending || !token}
+                    disabled={pending}
                     className="h-10 rounded-lg text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                 >
                     {pending ? "Updating…" : "Update password"}

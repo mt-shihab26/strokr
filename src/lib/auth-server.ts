@@ -23,7 +23,8 @@ export const authServer = betterAuth({
         minPasswordLength,
         resetPasswordTokenExpiresIn: 30 * 60,
         revokeSessionsOnPasswordReset: true,
-        sendResetPassword: async ({ user, url }) => {
+        sendResetPassword: async ({ user, token }) => {
+            const url = `${envServer.APP_URL}/reset-password/${token}`;
             await enqueue("email", await resetPasswordEmail(user.email, url));
         },
     },

@@ -23,7 +23,7 @@ export const forgotPassword = createServerFn({ method: "POST" })
     .validator(forgotPasswordSchema)
     .handler(async ({ data }) => {
         await authServer.api.requestPasswordReset({
-            body: { email: data.email, redirectTo: "/reset-password" },
+            body: { email: data.email },
             headers: getRequestHeaders(),
         });
     });
