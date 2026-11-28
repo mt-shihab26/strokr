@@ -44,7 +44,6 @@ export const sitemapGroups: {
             { href: "/race", label: "Race", hint: "Type against other people, live." },
             { href: "/user", label: "Public profile", hint: "Another typist's stats and badges." },
             { href: "/history", label: "History", hint: "Every test you've finished." },
-            { href: "/profile", label: "Profile", hint: "Personal bests, activity and weak keys." },
             {
                 href: "/achievements",
                 label: "Achievements",
@@ -67,6 +66,7 @@ export const sitemapGroups: {
                 label: "Forgot password",
                 hint: "Get a reset link by email.",
             },
+            { href: "/profile", label: "Profile", hint: "Personal bests, activity and weak keys." },
             {
                 href: "/profile-edit",
                 label: "Edit profile",
