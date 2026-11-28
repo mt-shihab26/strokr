@@ -5,7 +5,11 @@ import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { cn, getText } from "@/lib/utils";
 import { getStrength, isTooShort, minPasswordLength, strengthColors } from "@/lib/password";
-import { isResetTokenValid, resetPassword, validateResetPassword } from "@/server/auth/reset-password";
+import {
+    isResetTokenValid,
+    resetPassword,
+    validateResetPassword,
+} from "@/server/auth/reset-password";
 
 import { Button } from "@/components/ui/button";
 
