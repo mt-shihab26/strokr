@@ -5,6 +5,15 @@ import { authServer } from "@/lib/auth-server";
 export const getUser = createServerFn({ method: "GET" }).handler(async () => {
     const session = await authServer.api.getSession({ headers: getRequestHeaders() });
     if (!session) return null;
-    const { name, ...user } = session.user;
-    return { ...user, username: name };
+    const { user } = session;
+    return {
+        id: user.id,
+        username: user.name,
+        email: user.email,
+        email_verified: user.emailVerified,
+        image: user.image ?? null,
+        show_on_leaderboard: user.showOnLeaderboard,
+        created_at: user.createdAt,
+        updated_at: user.updatedAt,
+    };
 });

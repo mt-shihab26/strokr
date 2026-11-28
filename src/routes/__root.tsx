@@ -41,7 +41,7 @@ export const Route = createRootRoute({
         const route = getRoute(location.pathname);
         if (user && route?.access === "guest") throw redirect({ to: "/" });
         if (!user && route?.access === "private") throw redirect({ to: "/login" });
-        if (user && route?.verified && !user.emailVerified) throw redirect({ to: "/verify-email" });
+        if (user && route?.verified && !user.email_verified) throw redirect({ to: "/verify-email" });
         return { user };
     },
 });

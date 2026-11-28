@@ -35,7 +35,7 @@ function App() {
                             <dt className="text-muted-foreground">Email</dt>
                             <dd>{user.email}</dd>
                             <dt className="text-muted-foreground">Leaderboard</dt>
-                            <dd>{user.showOnLeaderboard ? "Shown" : "Hidden"}</dd>
+                            <dd>{user.show_on_leaderboard ? "Shown" : "Hidden"}</dd>
                         </dl>
                     ) : (
                         <p className="text-sm text-muted-foreground">You're not signed in.</p>

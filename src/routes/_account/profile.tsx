@@ -67,7 +67,7 @@ function Profile() {
                 <div className="flex-1">
                     <h1 className="text-2xl font-semibold text-ink-100">{user.username}</h1>
                     <p className="text-sm text-ink-500">
-                        Joined {formatMonthYear(user.createdAt)} · 14 day streak 🔥
+                        Joined {formatMonthYear(user.created_at)} · 14 day streak 🔥
                     </p>
                 </div>
                 <Button

@@ -4,7 +4,7 @@ export const VerifyEmailBar = () => {
     const { pathname } = useLocation();
     const { user } = useRouteContext({ from: "__root__" });
 
-    if (!user || user.emailVerified || pathname === "/verify-email") return null;
+    if (!user || user.email_verified || pathname === "/verify-email") return null;
 
     return (
         <div
