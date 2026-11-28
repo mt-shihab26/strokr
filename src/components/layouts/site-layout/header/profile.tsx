@@ -45,12 +45,12 @@ export const Profile = () => {
                 )}
             >
                 <Avatar className="size-9 after:hidden">
-                    {user.image && <AvatarImage src={user.image} alt={user.name} />}
+                    {user.image && <AvatarImage src={user.image} alt={user.username} />}
                     <AvatarFallback className="bg-linear-to-br from-primary/80 to-ink-700 font-mono text-xs font-bold text-ink-950">
-                        {getInitials(user.name)}
+                        {getInitials(user.username)}
                     </AvatarFallback>
                 </Avatar>
-                <Tip className="group-data-popup-open/tip:hidden">{user.name}</Tip>
+                <Tip className="group-data-popup-open/tip:hidden">{user.username}</Tip>
             </DropdownMenuTrigger>
             <DropdownMenuContent
                 align="end"
@@ -58,7 +58,7 @@ export const Profile = () => {
                 className="z-40 w-56 min-w-0 rounded-xl border border-ink-800 bg-ink-900 p-1 text-ink-300 shadow-xl ring-0"
             >
                 <div className="px-2 py-1.5">
-                    <p className="truncate text-sm text-ink-100">{user.name}</p>
+                    <p className="truncate text-sm text-ink-100">{user.username}</p>
                     <p className="truncate text-xs text-ink-500">{user.email}</p>
                 </div>
                 <DropdownMenuSeparator className="my-1 bg-ink-800" />

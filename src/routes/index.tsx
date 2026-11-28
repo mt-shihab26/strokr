@@ -30,8 +30,8 @@ function App() {
                 <CardContent>
                     {user ? (
                         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-                            <dt className="text-muted-foreground">Name</dt>
-                            <dd>{user.name}</dd>
+                            <dt className="text-muted-foreground">Username</dt>
+                            <dd>{user.username}</dd>
                             <dt className="text-muted-foreground">Email</dt>
                             <dd>{user.email}</dd>
                             <dt className="text-muted-foreground">Leaderboard</dt>
