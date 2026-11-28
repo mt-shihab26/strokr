@@ -1,11 +1,11 @@
 import type { SubmitEvent } from "react";
 import type { TResetPasswordErrors } from "@/server/auth/reset-password";
 
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { cn, getText } from "@/lib/utils";
 import { getStrength, isTooShort, minPasswordLength, strengthColors } from "@/lib/password";
-import { resetPassword, validateResetPassword } from "@/server/auth/reset-password";
+import { isResetTokenValid, resetPassword, validateResetPassword } from "@/server/auth/reset-password";
 
 import { Button } from "@/components/ui/button";
 
@@ -14,6 +14,9 @@ import { LockIcon } from "@/components/icons/lock-icon";
 import { AuthLayout } from "@/components/layouts/auth-layout";
 
 export const Route = createFileRoute("/_auth/reset-password/$token")({
+    loader: async ({ params }) => {
+        if (!(await isResetTokenValid({ data: { token: params.token } }))) throw notFound();
+    },
     head: () => ({ meta: [{ title: "Reset password — strokr" }] }),
     component: ResetPassword,
 });

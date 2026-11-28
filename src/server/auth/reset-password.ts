@@ -29,6 +29,16 @@ export const validateResetPassword = (input: TResetPasswordInput) => {
     return { password: fieldErrors.password?.[0], confirm: fieldErrors.confirm?.[0] };
 };
 
+export const isResetTokenValid = createServerFn({ method: "GET" })
+    .validator(z.object({ token: z.string().min(1) }))
+    .handler(async ({ data }) => {
+        const context = await authServer.$context;
+        const verification = await context.internalAdapter.findVerificationValue(
+            `reset-password:${data.token}`,
+        );
+        return !!verification && verification.expiresAt > new Date();
+    });
+
 export const resetPassword = createServerFn({ method: "POST" })
     .validator(resetPasswordSchema)
     .handler(async ({ data }): Promise<TResetPasswordResult> => {
