@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { cn, getInitials } from "@/lib/utils";
+import { formatMonthYear } from "@/lib/dates";
 
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -65,7 +66,9 @@ function Profile() {
                 </Avatar>
                 <div className="flex-1">
                     <h1 className="text-2xl font-semibold text-ink-100">{user.username}</h1>
-                    <p className="text-sm text-ink-500">Joined Nov 2026 · 14 day streak 🔥</p>
+                    <p className="text-sm text-ink-500">
+                        Joined {formatMonthYear(user.createdAt)} · 14 day streak 🔥
+                    </p>
                 </div>
                 <Button
                     variant="outline"
