@@ -16,7 +16,11 @@ export const sitemapGroups: {
                 label: "Practice",
                 hint: "Drills for one group of keys at a time.",
             },
-            { href: "/custom", label: "Custom text", hint: "Type your own text, code or lyrics." },
+            {
+                href: "/custom",
+                label: "Custom text",
+                hint: "Type your own text, code or lyrics.",
+            },
             {
                 href: "/custom-import",
                 label: "Import text",
@@ -27,23 +31,51 @@ export const sitemapGroups: {
                 label: "Lesson complete",
                 hint: "What you see after passing a drill.",
             },
-            { href: "/focus", label: "Focus mode", hint: "Just the test, nothing else on screen." },
+            {
+                href: "/focus",
+                label: "Focus mode",
+                hint: "Just the test, nothing else on screen.",
+            },
             {
                 href: "/test-finished",
                 label: "Test finished",
                 hint: "The moment between the last keystroke and results.",
             },
-            { href: "/results", label: "Results", hint: "Charts and stats after a test." },
-            { href: "/share", label: "Share result", hint: "A result card for social media." },
+            {
+                href: "/results",
+                label: "Results",
+                hint: "Charts and stats after a test.",
+            },
+            {
+                href: "/share",
+                label: "Share result",
+                hint: "A result card for social media.",
+            },
         ],
     },
     {
         title: "Compete",
         links: [
-            { href: "/leaderboard", label: "Leaderboard", hint: "Fastest typists this week." },
-            { href: "/race", label: "Race", hint: "Type against other people, live." },
-            { href: "/user", label: "Public profile", hint: "Another typist's stats and badges." },
-            { href: "/history", label: "History", hint: "Every test you've finished." },
+            {
+                href: "/leaderboard",
+                label: "Leaderboard",
+                hint: "Fastest typists this week.",
+            },
+            {
+                href: "/race",
+                label: "Race",
+                hint: "Type against other people, live.",
+            },
+            {
+                href: "/user",
+                label: "Public profile",
+                hint: "Another typist's stats and badges.",
+            },
+            {
+                href: "/history",
+                label: "History",
+                hint: "Every test you've finished.",
+            },
             {
                 href: "/achievements",
                 label: "Achievements",
@@ -52,10 +84,18 @@ export const sitemapGroups: {
         ],
     },
     {
-        title: "Account",
+        title: "Authentication",
         links: [
-            { href: "/login", label: "Sign in", hint: "Sync your history across devices." },
-            { href: "/signup", label: "Sign up", hint: "Create a free account." },
+            {
+                href: "/login",
+                label: "Sign in",
+                hint: "Sync your history across devices.",
+            },
+            {
+                href: "/signup",
+                label: "Sign up",
+                hint: "Create a free account.",
+            },
             {
                 href: "/onboarding",
                 label: "Onboarding",
@@ -66,45 +106,56 @@ export const sitemapGroups: {
                 label: "Forgot password",
                 hint: "Get a reset link by email.",
             },
-            { href: "/profile", label: "Profile", hint: "Personal bests, activity and weak keys." },
+        ],
+    },
+    {
+        title: "Account",
+        links: [
+            {
+                href: "/profile",
+                label: "Profile",
+                hint: "Personal bests, activity and weak keys.",
+            },
             {
                 href: "/profile-edit",
                 label: "Edit profile",
                 hint: "Name, account, privacy and connections.",
             },
-            { href: "/settings", label: "Settings", hint: "Test, behaviour, theme and shortcuts." },
+            {
+                href: "/settings",
+                label: "Settings",
+                hint: "Test, behaviour, theme and shortcuts.",
+            },
         ],
     },
     {
-        title: "Info",
+        title: "Information",
         links: [
-            { href: "/about", label: "About", hint: "What strokr is and how it works." },
-            { href: "/privacy", label: "Privacy", hint: "What we store and why." },
-            { href: "/terms", label: "Terms", hint: "The rules for using strokr." },
-            { href: "/sitemap", label: "Sitemap", hint: "Every page on strokr, grouped." },
+            {
+                href: "/about",
+                label: "About",
+                hint: "What strokr is and how it works.",
+            },
+            {
+                href: "/privacy",
+                label: "Privacy",
+                hint: "What we store and why.",
+            },
+            {
+                href: "/terms",
+                label: "Terms",
+                hint: "The rules for using strokr.",
+            },
+            {
+                href: "/sitemap",
+                label: "Sitemap",
+                hint: "Every page on strokr, grouped.",
+            },
             {
                 href: "/sitemap.xml",
                 label: "sitemap.xml",
                 hint: "Machine-readable sitemap for search engines.",
             },
-        ],
-    },
-    {
-        title: "States and errors",
-        indexed: false,
-        links: [
-            {
-                href: "/empty-states",
-                label: "Empty states",
-                hint: "What new users see before there's data.",
-            },
-            {
-                href: "/loading-states",
-                label: "Loading and toasts",
-                hint: "Skeletons and notifications.",
-            },
-            { href: "/404", label: "Not found", hint: "The 404 page." },
-            { href: "/500", label: "Server error", hint: "The 500 page." },
         ],
     },
 ];
