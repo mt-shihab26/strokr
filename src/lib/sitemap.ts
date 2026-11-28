@@ -68,11 +68,6 @@ export const sitemapGroups: {
                 hint: "Get a reset link by email.",
             },
             {
-                href: "/verify-email",
-                label: "Verify email",
-                hint: "Enter the 6-digit code we sent you.",
-            },
-            {
                 href: "/profile-edit",
                 label: "Edit profile",
                 hint: "Name, account, privacy and connections.",
