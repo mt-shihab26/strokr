@@ -41,6 +41,31 @@ export default defineConfig({
             denyWarnings: true,
             typeAware: true,
         },
+        overrides: [
+            {
+                files: [
+                    "src/components/**",
+                    "src/hooks/**",
+                    "src/validations/**",
+                    "src/routes/**/*.tsx",
+                    "src/lib/*.ts",
+                ],
+                rules: {
+                    "no-restricted-imports": [
+                        "error",
+                        {
+                            patterns: [
+                                {
+                                    group: ["@/lib/server/*", "@/models/*", "@/schemas", "@/schemas/*"],
+                                    message:
+                                        "Server-only code. Call it through a server function in src/server instead.",
+                                },
+                            ],
+                        },
+                    ],
+                },
+            },
+        ],
     },
     fmt: {
         printWidth: 100,

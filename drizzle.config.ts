@@ -1,5 +1,5 @@
 import { defineConfig } from "drizzle-kit";
-import { dbFileName } from "./src/lib/db";
+import { dbFileName } from "./src/lib/server/db";
 
 export default defineConfig({
     dialect: "sqlite",

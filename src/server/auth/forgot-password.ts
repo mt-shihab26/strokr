@@ -1,24 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
-import { z } from "zod";
-import { authServer } from "@/lib/auth-server";
-import { getIP, hour, isRateLimited } from "@/lib/rate-limit";
-
-export const forgotPasswordSchema = z.object({
-    email: z
-        .string()
-        .trim()
-        .toLowerCase() //
-        .pipe(z.email("Enter a valid email address.")),
-});
-
-export type TForgotPasswordInput = z.input<typeof forgotPasswordSchema>;
-
-export const validateForgotPassword = (input: TForgotPasswordInput) => {
-    const result = forgotPasswordSchema.safeParse(input);
-    if (result.success) return undefined;
-    return z.flattenError(result.error).fieldErrors.email?.[0];
-};
+import { authServer } from "@/lib/server/auth-server";
+import { getIP, hour, isRateLimited } from "@/lib/server/rate-limit";
+import { forgotPasswordSchema } from "@/validations/forgot-password";
 
 export const forgotPassword = createServerFn({ method: "POST" })
     .validator(forgotPasswordSchema)

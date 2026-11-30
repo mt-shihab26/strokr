@@ -1,4 +1,4 @@
-import { startWorker } from "@/lib/queue";
+import { startWorker } from "@/lib/server/queue";
 
 import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
 

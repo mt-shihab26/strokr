@@ -1,5 +1,5 @@
 import { and, eq, gt } from "drizzle-orm";
-import { db } from "@/lib/db";
+import { db } from "@/lib/server/db";
 import { verifications } from "@/schemas";
 
 export const hasValidVerification = async (identifier: string) => {

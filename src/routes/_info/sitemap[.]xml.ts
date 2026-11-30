@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { envServer } from "@/lib/env-server";
+import { envServer } from "@/lib/server/env-server";
 import { sitemapGroups } from "@/lib/sitemap";
 
 export const Route = createFileRoute("/_info/sitemap.xml")({

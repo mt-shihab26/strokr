@@ -1,11 +1,12 @@
 import { accessGuest } from "@/lib/access";
 import type { SubmitEvent } from "react";
-import type { TLoginErrors, TLoginInput } from "@/server/auth/login";
+import type { TLoginErrors, TLoginInput } from "@/validations/login";
 
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { getText } from "@/lib/utils";
-import { login, validateLogin } from "@/server/auth/login";
+import { login } from "@/server/auth/login";
+import { validateLogin } from "@/validations/login";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";

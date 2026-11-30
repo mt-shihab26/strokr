@@ -1,4 +1,4 @@
-import { renderEmail } from "@/lib/mailer";
+import { renderEmail } from "@/lib/server/mailer";
 
 import { Layout } from "./layout";
 

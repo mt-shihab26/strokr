@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { readImage } from "@/lib/images";
+import { readImage } from "@/lib/server/images";
 
 export const Route = createFileRoute("/api/images/$name")({
     server: {

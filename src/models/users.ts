@@ -1,5 +1,5 @@
 import { and, eq, ne, sql } from "drizzle-orm";
-import { db } from "@/lib/db";
+import { db } from "@/lib/server/db";
 import { users } from "@/schemas";
 
 export const isUsernameTaken = async (username: string, exceptId?: string) => {

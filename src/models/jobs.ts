@@ -1,5 +1,5 @@
 import { and, eq, lte, sql } from "drizzle-orm";
-import { db } from "@/lib/db";
+import { db } from "@/lib/server/db";
 import { jobs } from "@/schemas";
 
 export const insertJob = async (type: string, payload: unknown) => {

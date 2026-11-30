@@ -1,6 +1,6 @@
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { currentTimestampMs } from "@/lib/utils";
-import { users } from "./2026-11-26-010000_users";
+import { users } from "./0001_users";
 
 export const sessions = sqliteTable(
     "sessions",

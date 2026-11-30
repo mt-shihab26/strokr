@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { useRouteContext, useRouter } from "@tanstack/react-router";
 import { getInitials } from "@/lib/utils";
-import { imageTypes, validatePhoto } from "@/lib/validation";
+import { imageTypes, validatePhoto } from "@/validations/photo";
 import { useForm } from "@/hooks/use-form";
 import { removePhoto, uploadPhoto } from "@/server/profile/photo";
 

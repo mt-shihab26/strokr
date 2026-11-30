@@ -1,9 +1,7 @@
 import type { SubmitEvent } from "react";
+import type { TErrors, TResult } from "@/validations/validate";
 
 import { useEffect, useRef, useState } from "react";
-
-type TErrors<TData> = Partial<Record<keyof TData | "form", string>>;
-type TResult<TData> = { ok: true } | { ok: false; errors: TErrors<TData> };
 
 type TOptions<TData> = {
     validate?: (data: TData) => TErrors<TData>;

@@ -1,29 +1,20 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequestHeaders } from "@tanstack/react-start/server";
-import { authServer } from "@/lib/auth-server";
-import { deleteImage, saveImage } from "@/lib/images";
-import { isRateLimited, minute } from "@/lib/rate-limit";
-import { maxImageSize } from "@/lib/validation";
+import { authMiddleware } from "@/lib/server/auth-middleware";
+import { deleteImage, saveImage } from "@/lib/server/images";
+import { isRateLimited, minute } from "@/lib/server/rate-limit";
 import { updateUserImage } from "@/models/users";
-
-export type TPhotoResult = { ok: true } | { ok: false; errors: { photo?: string; form?: string } };
-
-const getSessionUser = async () => {
-    const session = await authServer.api.getSession({ headers: getRequestHeaders() });
-    if (!session) throw new Error("Not signed in");
-    return session.user;
-};
+import { maxImageSize, type TPhotoInput } from "@/validations/photo";
+import type { TResult } from "@/validations/validate";
 
 export const uploadPhoto = createServerFn({ method: "POST" })
+    .middleware([authMiddleware])
     .validator((data: FormData) => {
         if (!(data instanceof FormData)) throw new Error("Expected form data");
         const file = data.get("photo");
         if (!(file instanceof File)) throw new Error("Missing photo");
         return file;
     })
-    .handler(async ({ data: file }): Promise<TPhotoResult> => {
-        const user = await getSessionUser();
-
+    .handler(async ({ data: file, context: { user } }): Promise<TResult<TPhotoInput>> => {
         if (isRateLimited(`photo:${user.id}`, 10, 10 * minute)) {
             return { ok: false, errors: { form: "Too many uploads. Try again later." } };
         }
@@ -45,8 +36,9 @@ export const uploadPhoto = createServerFn({ method: "POST" })
         return { ok: true };
     });
 
-export const removePhoto = createServerFn({ method: "POST" }).handler(async () => {
-    const user = await getSessionUser();
-    await updateUserImage(user.id, null);
-    await deleteImage(user.image);
-});
+export const removePhoto = createServerFn({ method: "POST" })
+    .middleware([authMiddleware])
+    .handler(async ({ context: { user } }) => {
+        await updateUserImage(user.id, null);
+        await deleteImage(user.image);
+    });
