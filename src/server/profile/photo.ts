@@ -1,11 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { authServer } from "@/lib/auth-server";
-import { deleteImage, maxImageSize, saveImage } from "@/lib/images";
+import { deleteImage, saveImage } from "@/lib/images";
 import { isRateLimited, minute } from "@/lib/rate-limit";
+import { maxImageSize } from "@/lib/validation";
 import { updateUserImage } from "@/models/users";
 
-export type TPhotoResult = { ok: true } | { ok: false; error: string };
+export type TPhotoResult = { ok: true } | { ok: false; errors: { photo?: string; form?: string } };
 
 const getSessionUser = async () => {
     const session = await authServer.api.getSession({ headers: getRequestHeaders() });
@@ -24,12 +25,14 @@ export const uploadPhoto = createServerFn({ method: "POST" })
         const user = await getSessionUser();
 
         if (isRateLimited(`photo:${user.id}`, 10, 10 * minute)) {
-            return { ok: false, error: "Too many uploads. Try again later." };
+            return { ok: false, errors: { form: "Too many uploads. Try again later." } };
         }
-        if (file.size > maxImageSize) return { ok: false, error: "Image must be 2 MB or smaller." };
+        if (file.size > maxImageSize) {
+            return { ok: false, errors: { photo: "Image must be 2 MB or smaller." } };
+        }
 
         const image = await saveImage(file);
-        if (!image) return { ok: false, error: "Use a PNG, JPG or WebP image." };
+        if (!image) return { ok: false, errors: { photo: "Use a PNG, JPG or WebP image." } };
 
         try {
             await updateUserImage(user.id, image);

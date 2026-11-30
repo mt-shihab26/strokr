@@ -7,8 +7,6 @@ const imagesDir = ".data/images";
 
 mkdirSync(imagesDir, { recursive: true });
 
-export const maxImageSize = 2 * 1024 * 1024;
-
 const contentTypes: Record<string, string> = {
     png: "image/png",
     jpg: "image/jpeg",

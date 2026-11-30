@@ -32,17 +32,20 @@ export const useForm = <TData extends Record<string, unknown>>(
         setErrors({});
     };
 
-    const submit = async (event?: SubmitEvent<HTMLFormElement>) => {
-        event?.preventDefault();
+    const submit = async (eventOrData?: SubmitEvent<HTMLFormElement> | TData) => {
+        const isEvent = !!eventOrData && "nativeEvent" in eventOrData;
+        if (isEvent) (eventOrData as SubmitEvent<HTMLFormElement>).preventDefault();
+        const values = !eventOrData || isEvent ? data : (eventOrData as TData);
+        if (values !== data) setDataState(values);
         setRecentlySuccessful(false);
 
-        const clientErrors = options.validate?.(data) ?? {};
+        const clientErrors = options.validate?.(values) ?? {};
         setErrors(clientErrors);
         if (Object.keys(clientErrors).length > 0) return;
 
         setProcessing(true);
         try {
-            const result = await options.submit(data);
+            const result = await options.submit(values);
             if (result && !result.ok) {
                 setErrors(result.errors);
                 return;

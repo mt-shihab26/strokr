@@ -130,8 +130,8 @@ export const Profile = () => {
                         <CountrySelect
                             name="country"
                             value={data.country}
-                            onChange={(event) =>
-                                setData("country", event.target.value as TProfileInput["country"])
+                            onChange={(country) =>
+                                setData("country", country as TProfileInput["country"])
                             }
                             error={errors.country}
                         />

@@ -1,6 +1,8 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { useRouteContext, useRouter } from "@tanstack/react-router";
 import { getInitials } from "@/lib/utils";
+import { imageTypes, validatePhoto } from "@/lib/validation";
+import { useForm } from "@/hooks/use-form";
 import { removePhoto, uploadPhoto } from "@/server/profile/photo";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -12,37 +14,33 @@ export const Photo = () => {
 
     const { user } = useRouteContext({ from: "/_account/profile/edit" });
 
-    const [busy, setBusy] = useState(false);
-    const [error, setError] = useState<string>();
+    const upload = useForm<{ photo: File | null }>(
+        {
+            photo: null,
+        },
+        {
+            validate: validatePhoto,
+            submit: ({ photo }) => {
+                const data = new FormData();
+                data.append("photo", photo!);
+                return uploadPhoto({ data });
+            },
+            onSuccess: () => router.invalidate(),
+        },
+    );
+
+    const remove = useForm(
+        {},
+        {
+            submit: () => removePhoto(),
+            onSuccess: () => router.invalidate(),
+        },
+    );
+
+    const busy = upload.processing || remove.processing;
+    const error = upload.errors.photo ?? upload.errors.form ?? remove.errors.form;
 
     const pick = () => inputRef.current?.click();
-
-    const run = async (action: () => Promise<string | undefined>) => {
-        setBusy(true);
-        setError(undefined);
-        try {
-            setError(await action());
-            await router.invalidate();
-        } catch {
-            setError("Something went wrong. Try again.");
-        } finally {
-            setBusy(false);
-        }
-    };
-
-    const upload = (file: File) =>
-        run(async () => {
-            const data = new FormData();
-            data.append("photo", file);
-            const result = await uploadPhoto({ data });
-            return result.ok ? undefined : result.error;
-        });
-
-    const remove = () =>
-        run(async () => {
-            await removePhoto();
-            return undefined;
-        });
 
     return (
         <div className="mt-6 flex flex-wrap items-center gap-5">
@@ -67,12 +65,12 @@ export const Photo = () => {
                     <input
                         ref={inputRef}
                         type="file"
-                        accept="image/png,image/jpeg,image/webp"
+                        accept={imageTypes.join(",")}
                         className="hidden"
                         onChange={(event) => {
-                            const file = event.target.files?.[0];
+                            const photo = event.target.files?.[0];
                             event.target.value = "";
-                            if (file) void upload(file);
+                            if (photo) void upload.submit({ photo });
                         }}
                     />
                     <Button
@@ -83,18 +81,18 @@ export const Photo = () => {
                         disabled={busy}
                         className="h-auto rounded-lg border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                     >
-                        {busy ? "Uploading…" : "Upload photo"}
+                        {upload.processing ? "Uploading…" : "Upload photo"}
                     </Button>
                     {user.image && (
                         <Button
                             type="button"
                             variant="ghost"
                             size="xs"
-                            onClick={remove}
+                            onClick={() => void remove.submit()}
                             disabled={busy}
                             className="h-auto rounded-lg border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 text-ink-500 normal-case hover:bg-ink-900 hover:bg-transparent hover:text-rose-400"
                         >
-                            Remove
+                            {remove.processing ? "Removing…" : "Remove"}
                         </Button>
                     )}
                 </div>
