@@ -2,7 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { APIError } from "better-auth/api";
 import { authServer } from "@/lib/server/auth-server";
-import { getIP, isRateLimited, minute } from "@/lib/server/rate-limit";
+import { limits } from "@/lib/server/limits";
+import { getIP, isRateLimited } from "@/lib/server/rate-limit";
 import { loginSchema, type TLoginInput } from "@/validations/login";
 import type { TResult } from "@/validations/validate";
 
@@ -10,8 +11,8 @@ export const login = createServerFn({ method: "POST" })
     .validator(loginSchema)
     .handler(async ({ data }): Promise<TResult<TLoginInput>> => {
         if (
-            isRateLimited(`login:email:${data.email}`, 10, 15 * minute) ||
-            isRateLimited(`login:ip:${getIP()}`, 30, 15 * minute)
+            isRateLimited(`login:email:${data.email}`, limits.loginEmail) ||
+            isRateLimited(`login:ip:${getIP()}`, limits.loginIp)
         ) {
             return {
                 ok: false,

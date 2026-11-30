@@ -1,4 +1,5 @@
 import { getRequestIP } from "@tanstack/react-start/server";
+import type { TLimit } from "./limits";
 
 const hits = new Map<string, { count: number; resetAt: number }>();
 
@@ -7,11 +8,11 @@ setInterval(() => {
     for (const [key, hit] of hits) if (hit.resetAt <= now) hits.delete(key);
 }, 60_000).unref();
 
-export const isRateLimited = (key: string, limit: number, windowMs: number) => {
+export const isRateLimited = (key: string, { limit, window }: TLimit) => {
     const now = Date.now();
     const hit = hits.get(key);
     if (!hit || hit.resetAt <= now) {
-        hits.set(key, { count: 1, resetAt: now + windowMs });
+        hits.set(key, { count: 1, resetAt: now + window });
         return false;
     }
     hit.count++;
@@ -19,6 +20,3 @@ export const isRateLimited = (key: string, limit: number, windowMs: number) => {
 };
 
 export const getIP = () => getRequestIP() ?? "unknown";
-
-export const minute = 60_000;
-export const hour = 60 * minute;
