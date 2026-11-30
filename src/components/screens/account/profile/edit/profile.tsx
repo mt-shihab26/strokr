@@ -14,13 +14,12 @@ import {
     CardTitle,
 } from "@/components/ui/card";
 
-import type { SubmitEvent } from "react";
-import type { TProfileErrors, TProfileInput } from "@/server/profile/update";
+import type { TProfileInput } from "@/server/profile/update";
 
-import { useState } from "react";
 import { useRouteContext, useRouter } from "@tanstack/react-router";
-import { cn, getText } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { envClient } from "@/lib/env-client";
+import { useForm } from "@/hooks/use-form";
 import { maxBioLength, updateProfile, validateProfile } from "@/server/profile/update";
 
 import { Button } from "@/components/ui/button";
@@ -36,43 +35,19 @@ export const Profile = () => {
 
     const { user } = useRouteContext({ from: "/_account/profile/edit" });
 
-    const [bio, setBio] = useState(user.bio ?? "");
-    const [errors, setErrors] = useState<TProfileErrors>({});
-    const [pending, setPending] = useState(false);
-    const [saved, setSaved] = useState(false);
-
-    const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        setSaved(false);
-
-        const form = new FormData(event.currentTarget);
-
-        const input: TProfileInput = {
-            username: getText(form, "username").trim(),
-            bio: getText(form, "bio"),
-            keyboard: getText(form, "keyboard"),
-            country: getText(form, "country") as TProfileInput["country"],
-        };
-
-        const clientErrors = validateProfile(input);
-        setErrors(clientErrors);
-        if (Object.keys(clientErrors).length > 0) return;
-
-        setPending(true);
-        try {
-            const result = await updateProfile({ data: input });
-            if (result.ok) {
-                await router.invalidate();
-                setSaved(true);
-                return;
-            }
-            setErrors(result.errors);
-        } catch {
-            setErrors({ form: "Something went wrong. Try again." });
-        } finally {
-            setPending(false);
-        }
-    };
+    const { data, setData, errors, processing, recentlySuccessful, submit } = useForm<TProfileInput>(
+        {
+            username: user.username,
+            bio: user.bio ?? "",
+            keyboard: user.keyboard ?? "",
+            country: (user.country ?? "") as TProfileInput["country"],
+        },
+        {
+            validate: validateProfile,
+            submit: (data) => updateProfile({ data }),
+            onSuccess: () => router.invalidate(),
+        },
+    );
 
     return (
         <Card
@@ -90,7 +65,7 @@ export const Profile = () => {
             <CardContent className="px-0">
                 <Photo />
             </CardContent>
-            <form method="post" noValidate onSubmit={handleSubmit}>
+            <form method="post" noValidate onSubmit={submit}>
                 <CardContent className="px-0">
                     <div className="mt-6 grid gap-4 sm:grid-cols-2">
                         <Label className="flex-col items-stretch gap-1.5 font-normal tracking-normal normal-case select-auto">
@@ -111,7 +86,8 @@ export const Profile = () => {
                                     autoComplete="username"
                                     aria-invalid={errors.username ? true : undefined}
                                     className="pr-3 text-sm text-ink-100 md:text-sm"
-                                    defaultValue={user.username}
+                                    value={data.username}
+                                    onChange={(event) => setData("username", event.target.value)}
                                 />
                             </InputGroup>
                             {errors.username && (
@@ -124,10 +100,10 @@ export const Profile = () => {
                                 <span
                                     className={cn(
                                         "text-xs text-ink-600",
-                                        bio.trim().length > maxBioLength && "text-rose-400",
+                                        data.bio.trim().length > maxBioLength && "text-rose-400",
                                     )}
                                 >
-                                    {bio.trim().length} / {maxBioLength}
+                                    {data.bio.trim().length} / {maxBioLength}
                                 </span>
                             </span>
                             <Textarea
@@ -138,8 +114,8 @@ export const Profile = () => {
                                     "field-sizing-fixed rounded-lg border-ink-800 bg-ink-950 p-3 text-sm text-ink-100 focus-visible:border-primary md:text-sm",
                                     errors.bio && "border-rose-700",
                                 )}
-                                value={bio}
-                                onChange={(event) => setBio(event.target.value)}
+                                value={data.bio}
+                                onChange={(event) => setData("bio", event.target.value)}
                             />
                             {errors.bio && <span className="text-xs text-rose-400">{errors.bio}</span>}
                         </Label>
@@ -147,12 +123,16 @@ export const Profile = () => {
                             label="Keyboard"
                             name="keyboard"
                             placeholder="e.g. Keychron Q1, Cherry Brown"
-                            defaultValue={user.keyboard ?? ""}
+                            value={data.keyboard}
+                            onChange={(event) => setData("keyboard", event.target.value)}
                             error={errors.keyboard}
                         />
                         <CountrySelect
                             name="country"
-                            defaultValue={user.country ?? ""}
+                            value={data.country}
+                            onChange={(event) =>
+                                setData("country", event.target.value as TProfileInput["country"])
+                            }
                             error={errors.country}
                         />
                     </div>
@@ -161,12 +141,12 @@ export const Profile = () => {
                     <Button
                         type="submit"
                         size="sm"
-                        disabled={pending}
+                        disabled={processing}
                         className="rounded-lg border-ink-800 text-sm font-medium font-normal tracking-normal text-ink-300 text-ink-950 normal-case hover:bg-ink-900 hover:bg-primary hover:opacity-90"
                     >
-                        {pending ? "Saving…" : "Save changes"}
+                        {processing ? "Saving…" : "Save changes"}
                     </Button>
-                    {saved && (
+                    {recentlySuccessful && (
                         <span className="flex items-center gap-1 text-xs text-emerald-400">
                             <CheckIcon className="size-3" stroke="currentColor" />
                             Saved
