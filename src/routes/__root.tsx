@@ -43,6 +43,6 @@ export const Route = createRootRoute({
         if (!user && route?.access === "private") throw redirect({ to: "/login" });
         if (user && route?.verified && !user.email_verified)
             throw redirect({ to: "/verify-email" });
-        return { user };
+        return { user, access: route?.access || "guest" };
     },
 });

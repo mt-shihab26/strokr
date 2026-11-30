@@ -14,9 +14,10 @@ import {
     CardTitle,
 } from "@/components/ui/card";
 
+import { useUser } from "@/lib/use-user";
+
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-
 import { Label } from "@/components/ui/label";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
@@ -24,6 +25,8 @@ import { Field } from "@/components/elements/field";
 import { CheckIcon } from "@/components/icons/check-icon";
 
 export const Profile = () => {
+    const { user } = useUser();
+
     return (
         <Card
             id="profile"
