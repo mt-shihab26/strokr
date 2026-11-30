@@ -14,7 +14,7 @@ import {
     CardTitle,
 } from "@/components/ui/card";
 
-import { useUser } from "@/lib/use-user";
+import { useRouteContext } from "@tanstack/react-router";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -25,7 +25,7 @@ import { Field } from "@/components/elements/field";
 import { CheckIcon } from "@/components/icons/check-icon";
 
 export const Profile = () => {
-    const user = useUser("private");
+    const { user } = useRouteContext({ from: "/_account/profile/edit" });
 
     return (
         <Card

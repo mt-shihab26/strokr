@@ -1,3 +1,4 @@
+import { accessPrivate } from "@/lib/access";
 import {
     Card,
     CardContent,
@@ -50,6 +51,7 @@ const privacyRows: [string, string, boolean][] = [
 ];
 
 export const Route = createFileRoute("/_account/profile/edit")({
+    beforeLoad: accessPrivate,
     head: () => ({ meta: [{ title: "Edit profile — strokr" }] }),
     component: ProfileEdit,
 });

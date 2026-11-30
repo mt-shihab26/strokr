@@ -1,3 +1,4 @@
+import { accessGuest } from "@/lib/access";
 import type { SubmitEvent } from "react";
 import type { TResetPasswordErrors } from "@/server/auth/reset-password";
 
@@ -18,6 +19,7 @@ import { LockIcon } from "@/components/icons/lock-icon";
 import { AuthLayout } from "@/components/layouts/auth-layout";
 
 export const Route = createFileRoute("/_auth/reset-password/$token")({
+    beforeLoad: accessGuest,
     loader: async ({ params }) => {
         if (!(await isResetTokenValid({ data: { token: params.token } }))) throw notFound();
     },

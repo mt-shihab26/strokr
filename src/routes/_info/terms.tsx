@@ -1,8 +1,10 @@
+import { accessProtected } from "@/lib/access";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ProseLayout } from "@/components/layouts/prose-layout";
 
 export const Route = createFileRoute("/_info/terms")({
+    beforeLoad: accessProtected,
     head: () => ({ meta: [{ title: "Terms — strokr" }] }),
     component: Terms,
 });

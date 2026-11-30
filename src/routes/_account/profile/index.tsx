@@ -1,3 +1,4 @@
+import { accessPrivate } from "@/lib/access";
 import { createFileRoute } from "@tanstack/react-router";
 import { cn, getInitials } from "@/lib/utils";
 import { formatMonthYear } from "@/lib/dates";
@@ -42,12 +43,13 @@ const personalBests: { mode: string; wpm?: number; accuracy?: number; date?: str
 const weakKeys = { e: 0.8, r: 0.5, o: 0.45, t: 0.3, i: 0.2, n: 0.15, b: 0.6, ";": 0.1, m: 0.35 };
 
 export const Route = createFileRoute("/_account/profile/")({
+    beforeLoad: accessPrivate,
     head: () => ({ meta: [{ title: "Profile — strokr" }] }),
     component: Profile,
 });
 
 function Profile() {
-    const user = Route.useRouteContext().user!;
+    const { user } = Route.useRouteContext();
 
     return (
         <div className="flex flex-col gap-10">

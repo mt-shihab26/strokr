@@ -1,3 +1,4 @@
+import { accessProtected } from "@/lib/access";
 import {
     Card,
     CardContent,
@@ -13,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
+    beforeLoad: accessProtected,
     component: App,
 });
 

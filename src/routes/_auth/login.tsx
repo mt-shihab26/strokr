@@ -1,3 +1,4 @@
+import { accessGuest } from "@/lib/access";
 import type { SubmitEvent } from "react";
 import type { TLoginErrors, TLoginInput } from "@/server/auth/login";
 
@@ -17,6 +18,7 @@ import { PasswordField } from "@/components/elements/password-field";
 import { AuthLayout } from "@/components/layouts/auth-layout";
 
 export const Route = createFileRoute("/_auth/login")({
+    beforeLoad: accessGuest,
     head: () => ({ meta: [{ title: "Sign in — strokr" }] }),
     component: Login,
 });

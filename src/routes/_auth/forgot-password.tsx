@@ -1,3 +1,4 @@
+import { accessGuest } from "@/lib/access";
 import type { SubmitEvent } from "react";
 
 import { createFileRoute } from "@tanstack/react-router";
@@ -13,6 +14,7 @@ import { KeyIcon } from "@/components/icons/key-icon";
 import { AuthLayout } from "@/components/layouts/auth-layout";
 
 export const Route = createFileRoute("/_auth/forgot-password")({
+    beforeLoad: accessGuest,
     head: () => ({ meta: [{ title: "Forgot password — strokr" }] }),
     component: ForgotPassword,
 });
