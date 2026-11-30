@@ -40,7 +40,10 @@ export const login = createServerFn({ method: "POST" })
             isRateLimited(`login:email:${data.email}`, 10, 15 * minute) ||
             isRateLimited(`login:ip:${getIP()}`, 30, 15 * minute)
         ) {
-            return { ok: false, errors: { form: "Too many attempts. Try again in a few minutes." } };
+            return {
+                ok: false,
+                errors: { form: "Too many attempts. Try again in a few minutes." },
+            };
         }
 
         try {

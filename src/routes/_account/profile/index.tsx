@@ -169,9 +169,14 @@ function Profile() {
                 </div>
             </section>
 
-            <Card size="sm" className="rounded-xl border border-ink-900 bg-transparent shadow-none ring-0">
+            <Card
+                size="sm"
+                className="rounded-xl border border-ink-900 bg-transparent shadow-none ring-0"
+            >
                 <CardHeader>
-                    <CardTitle className="font-sans text-sm font-medium tracking-normal text-ink-200 normal-case">Activity</CardTitle>
+                    <CardTitle className="font-sans text-sm font-medium tracking-normal text-ink-200 normal-case">
+                        Activity
+                    </CardTitle>
                     <CardAction className="text-xs text-ink-500">last 6 months</CardAction>
                 </CardHeader>
                 <CardContent>
@@ -194,9 +199,14 @@ function Profile() {
                 </CardContent>
             </Card>
 
-            <Card size="sm" className="rounded-xl border border-ink-900 bg-transparent shadow-none ring-0">
+            <Card
+                size="sm"
+                className="rounded-xl border border-ink-900 bg-transparent shadow-none ring-0"
+            >
                 <CardHeader>
-                    <CardTitle className="font-sans text-sm font-medium tracking-normal text-ink-200 normal-case">Weak keys</CardTitle>
+                    <CardTitle className="font-sans text-sm font-medium tracking-normal text-ink-200 normal-case">
+                        Weak keys
+                    </CardTitle>
                     <CardAction>
                         <Button
                             variant="link"

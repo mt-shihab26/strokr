@@ -4,6 +4,7 @@ import { APIError } from "better-auth/api";
 import { z } from "zod";
 import { authServer } from "@/lib/auth-server";
 import { minPasswordLength } from "@/lib/password";
+import { hasValidVerification } from "@/models/verifications";
 
 export const resetPasswordSchema = z
     .object({
@@ -31,13 +32,7 @@ export const validateResetPassword = (input: TResetPasswordInput) => {
 
 export const isResetTokenValid = createServerFn({ method: "GET" })
     .validator(z.object({ token: z.string().min(1) }))
-    .handler(async ({ data }) => {
-        const context = await authServer.$context;
-        const verification = await context.internalAdapter.findVerificationValue(
-            `reset-password:${data.token}`,
-        );
-        return !!verification && verification.expiresAt > new Date();
-    });
+    .handler(async ({ data }) => hasValidVerification(`reset-password:${data.token}`));
 
 export const resetPassword = createServerFn({ method: "POST" })
     .validator(resetPasswordSchema)

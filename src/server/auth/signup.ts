@@ -8,10 +8,7 @@ import { getIP, hour, isRateLimited } from "@/lib/rate-limit";
 import { isUsernameTaken, usernamePattern } from "@/models/users";
 
 export const signupSchema = z.object({
-    username: z
-        .string()
-        .trim()
-        .regex(usernamePattern, "Use 3–20 letters, numbers, - or _."),
+    username: z.string().trim().regex(usernamePattern, "Use 3–20 letters, numbers, - or _."),
     email: z
         .string()
         .trim()
