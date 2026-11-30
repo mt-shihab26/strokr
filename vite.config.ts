@@ -58,7 +58,7 @@ export default defineConfig({
                                 {
                                     group: ["@/lib/server/*", "@/models/*", "@/schemas", "@/schemas/*"],
                                     message:
-                                        "Server-only code. Call it through a server function in src/server instead.",
+                                        "Server-only code. Call it through a server action in src/actions instead.",
                                 },
                             ],
                         },

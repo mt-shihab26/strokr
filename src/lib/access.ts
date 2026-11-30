@@ -1,4 +1,4 @@
-import type { getUser } from "@/server/auth/session";
+import type { getUser } from "@/actions/auth/session";
 
 import { redirect } from "@tanstack/react-router";
 

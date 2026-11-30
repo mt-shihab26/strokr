@@ -5,7 +5,7 @@ import type { TLoginErrors, TLoginInput } from "@/validations/login";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { getText } from "@/lib/utils";
-import { login } from "@/server/auth/login";
+import { login } from "@/actions/auth/login";
 import { validateLogin } from "@/validations/login";
 
 import { Button } from "@/components/ui/button";

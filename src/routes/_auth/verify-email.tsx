@@ -2,7 +2,7 @@ import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { useLogout } from "@/hooks/use-logout";
-import { resendVerification } from "@/server/auth/verify-email";
+import { resendVerification } from "@/actions/auth/verify-email";
 
 import { Button } from "@/components/ui/button";
 import { MailIcon } from "@/components/icons/mail-icon";

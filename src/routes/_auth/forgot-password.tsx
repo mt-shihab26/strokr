@@ -4,7 +4,7 @@ import type { SubmitEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { getText } from "@/lib/utils";
-import { forgotPassword } from "@/server/auth/forgot-password";
+import { forgotPassword } from "@/actions/auth/forgot-password";
 import { validateForgotPassword } from "@/validations/forgot-password";
 
 import { Button } from "@/components/ui/button";

@@ -5,7 +5,7 @@ import type { TSignupErrors, TSignupInput } from "@/validations/signup";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { cn, getText } from "@/lib/utils";
-import { signup } from "@/server/auth/signup";
+import { signup } from "@/actions/auth/signup";
 import { validateSignup } from "@/validations/signup";
 import { getStrength, isTooShort, minPasswordLength, strengthColors } from "@/lib/password";
 

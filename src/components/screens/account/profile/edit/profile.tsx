@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 import { isCountryCode } from "@/lib/countries";
 import { envClient } from "@/lib/env-client";
 import { useForm } from "@/hooks/use-form";
-import { updateProfile } from "@/server/profile/update";
+import { updateProfile } from "@/actions/profile/update";
 import { maxBioLength, validateProfile } from "@/validations/profile";
 
 import { Button } from "@/components/ui/button";

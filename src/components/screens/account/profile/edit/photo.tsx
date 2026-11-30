@@ -3,7 +3,7 @@ import { useRouteContext, useRouter } from "@tanstack/react-router";
 import { getInitials } from "@/lib/utils";
 import { imageTypes, validatePhoto } from "@/validations/photo";
 import { useForm } from "@/hooks/use-form";
-import { removePhoto, uploadPhoto } from "@/server/profile/photo";
+import { removePhoto, uploadPhoto } from "@/actions/profile/photo";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
