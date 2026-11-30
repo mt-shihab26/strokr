@@ -25,7 +25,7 @@ import { Field } from "@/components/elements/field";
 import { CheckIcon } from "@/components/icons/check-icon";
 
 export const Profile = () => {
-    const { user } = useUser();
+    const user = useUser("private");
 
     return (
         <Card

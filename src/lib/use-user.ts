@@ -1,17 +1,17 @@
 import { useRouteContext } from "@tanstack/react-router";
+import type { getUser } from "@/server/auth/session";
+import type { TAccess } from "@/lib/routes";
 
-export const useUser = () => {
-    const { user, access } = useRouteContext({ from: "__root__" });
+type TUser = Awaited<ReturnType<typeof getUser>>;
 
-    if (access == "private") {
-        return { user: user! };
+export function useUser(access: "private"): NonNullable<TUser>;
+export function useUser(access?: TAccess): TUser;
+export function useUser(access?: TAccess) {
+    const { user } = useRouteContext({ from: "__root__" });
+
+    if (access === "private" && !user) {
+        throw new Error("useUser('private') called without an authenticated user");
     }
 
-    if (access == "guest") {
-        return null;
-    }
-
-    if (access == "protected") {
-        return { user };
-    }
-};
+    return user;
+}
