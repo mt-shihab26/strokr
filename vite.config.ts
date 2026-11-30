@@ -46,7 +46,7 @@ export default defineConfig({
                 files: [
                     "src/components/**",
                     "src/hooks/**",
-                    "src/validations/**",
+                    "src/rules/**",
                     "src/routes/**/*.tsx",
                     "src/lib/*.ts",
                 ],

@@ -4,8 +4,8 @@ import { APIError } from "better-auth/api";
 import { authServer } from "@/lib/server/auth-server";
 import { limits } from "@/lib/server/limits";
 import { getIP, isRateLimited } from "@/lib/server/rate-limit";
-import { loginSchema, type TLoginInput } from "@/validations/login";
-import type { TResult } from "@/validations/validate";
+import { loginSchema, type TLoginInput } from "@/rules/login";
+import type { TResult } from "@/rules/validate";
 
 export const login = createServerFn({ method: "POST" })
     .validator(loginSchema)

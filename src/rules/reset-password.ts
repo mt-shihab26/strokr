@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { newPassword } from "./rules";
+import { newPassword } from "./fields";
 import { validate, type TErrors } from "./validate";
 
 export const resetPasswordSchema = z

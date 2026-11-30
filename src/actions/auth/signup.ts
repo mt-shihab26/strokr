@@ -5,9 +5,9 @@ import { authServer } from "@/lib/server/auth-server";
 import { limits } from "@/lib/server/limits";
 import { getIP, isRateLimited } from "@/lib/server/rate-limit";
 import { isUsernameTaken } from "@/models/users";
-import { signupSchema, type TSignupInput } from "@/validations/signup";
-import { messages } from "@/validations/messages";
-import type { TResult } from "@/validations/validate";
+import { signupSchema, type TSignupInput } from "@/rules/signup";
+import { messages } from "@/rules/messages";
+import type { TResult } from "@/rules/validate";
 
 export const signup = createServerFn({ method: "POST" })
     .validator(signupSchema)

@@ -1,14 +1,14 @@
 import { accessGuest } from "@/lib/access";
 import type { SubmitEvent } from "react";
-import type { TResetPasswordErrors } from "@/validations/reset-password";
+import type { TResetPasswordErrors } from "@/rules/reset-password";
 
 import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { cn, getText } from "@/lib/utils";
 import { getStrength, isTooShort, minPasswordLength, strengthColors } from "@/lib/password";
 import { isResetTokenValid, resetPassword } from "@/actions/auth/reset-password";
-import { validateResetPassword } from "@/validations/reset-password";
-import { messages } from "@/validations/messages";
+import { validateResetPassword } from "@/rules/reset-password";
+import { messages } from "@/rules/messages";
 
 import { Button } from "@/components/ui/button";
 

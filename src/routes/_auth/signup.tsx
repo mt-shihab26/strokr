@@ -1,13 +1,13 @@
 import { accessGuest } from "@/lib/access";
 import type { SubmitEvent } from "react";
-import type { TSignupErrors, TSignupInput } from "@/validations/signup";
+import type { TSignupErrors, TSignupInput } from "@/rules/signup";
 
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { cn, getText } from "@/lib/utils";
 import { signup } from "@/actions/auth/signup";
-import { validateSignup } from "@/validations/signup";
-import { messages } from "@/validations/messages";
+import { validateSignup } from "@/rules/signup";
+import { messages } from "@/rules/messages";
 import { getStrength, isTooShort, minPasswordLength, strengthColors } from "@/lib/password";
 
 import { Button } from "@/components/ui/button";

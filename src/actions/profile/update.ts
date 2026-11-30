@@ -3,9 +3,9 @@ import { authMiddleware } from "@/lib/server/auth-middleware";
 import { limits } from "@/lib/server/limits";
 import { isRateLimited } from "@/lib/server/rate-limit";
 import { isUsernameTaken, updateUserProfile } from "@/models/users";
-import { profileSchema, type TProfileInput } from "@/validations/profile";
-import { messages } from "@/validations/messages";
-import type { TResult } from "@/validations/validate";
+import { profileSchema, type TProfileInput } from "@/rules/profile";
+import { messages } from "@/rules/messages";
+import type { TResult } from "@/rules/validate";
 
 export const updateProfile = createServerFn({ method: "POST" })
     .middleware([authMiddleware])

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { email, newPassword, username } from "./rules";
+import { email, newPassword, username } from "./fields";
 import { validate, type TErrors } from "./validate";
 
 export const signupSchema = z.object({

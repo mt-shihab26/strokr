@@ -3,7 +3,7 @@ import { getRequestHeaders } from "@tanstack/react-start/server";
 import { authServer } from "@/lib/server/auth-server";
 import { limits } from "@/lib/server/limits";
 import { getIP, isRateLimited } from "@/lib/server/rate-limit";
-import { forgotPasswordSchema } from "@/validations/forgot-password";
+import { forgotPasswordSchema } from "@/rules/forgot-password";
 
 export const forgotPassword = createServerFn({ method: "POST" })
     .validator(forgotPasswordSchema)

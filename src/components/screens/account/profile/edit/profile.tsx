@@ -14,7 +14,7 @@ import {
     CardTitle,
 } from "@/components/ui/card";
 
-import type { TProfileInput } from "@/validations/profile";
+import type { TProfileInput } from "@/rules/profile";
 
 import { useRouteContext, useRouter } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
@@ -22,7 +22,7 @@ import { isCountryCode } from "@/lib/countries";
 import { envClient } from "@/lib/env-client";
 import { useForm } from "@/hooks/use-form";
 import { updateProfile } from "@/actions/profile/update";
-import { maxBioLength, validateProfile } from "@/validations/profile";
+import { maxBioLength, validateProfile } from "@/rules/profile";
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";

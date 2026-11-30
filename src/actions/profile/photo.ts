@@ -4,9 +4,9 @@ import { deleteImage, saveImage } from "@/lib/server/images";
 import { limits } from "@/lib/server/limits";
 import { isRateLimited } from "@/lib/server/rate-limit";
 import { updateUserImage } from "@/models/users";
-import { maxImageSize, type TPhotoInput } from "@/validations/photo";
-import { messages } from "@/validations/messages";
-import type { TResult } from "@/validations/validate";
+import { maxImageSize, type TPhotoInput } from "@/rules/photo";
+import { messages } from "@/rules/messages";
+import type { TResult } from "@/rules/validate";
 
 export const uploadPhoto = createServerFn({ method: "POST" })
     .middleware([authMiddleware])

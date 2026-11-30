@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { email } from "./rules";
+import { email } from "./fields";
 import { validate } from "./validate";
 
 export const forgotPasswordSchema = z.object({ email });

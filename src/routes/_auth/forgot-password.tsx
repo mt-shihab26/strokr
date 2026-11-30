@@ -5,8 +5,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { getText } from "@/lib/utils";
 import { forgotPassword } from "@/actions/auth/forgot-password";
-import { validateForgotPassword } from "@/validations/forgot-password";
-import { messages } from "@/validations/messages";
+import { validateForgotPassword } from "@/rules/forgot-password";
+import { messages } from "@/rules/messages";
 
 import { Button } from "@/components/ui/button";
 
