@@ -39,11 +39,6 @@ const personalBests: { mode: string; wpm?: number; accuracy?: number; date?: str
     { mode: "words 100" },
 ];
 
-const sectionCardClassName = "rounded-xl border border-ink-900 bg-transparent shadow-none ring-0";
-
-const sectionTitleClassName =
-    "font-sans text-sm font-medium tracking-normal text-ink-200 normal-case";
-
 const weakKeys = { e: 0.8, r: 0.5, o: 0.45, t: 0.3, i: 0.2, n: 0.15, b: 0.6, ";": 0.1, m: 0.35 };
 
 export const Route = createFileRoute("/_account/profile/")({
@@ -173,9 +168,9 @@ function Profile() {
                 </div>
             </section>
 
-            <Card size="sm" className={sectionCardClassName}>
+            <Card size="sm" className="rounded-xl border border-ink-900 bg-transparent shadow-none ring-0">
                 <CardHeader>
-                    <CardTitle className={sectionTitleClassName}>Activity</CardTitle>
+                    <CardTitle className="font-sans text-sm font-medium tracking-normal text-ink-200 normal-case">Activity</CardTitle>
                     <CardAction className="text-xs text-ink-500">last 6 months</CardAction>
                 </CardHeader>
                 <CardContent>
@@ -198,9 +193,9 @@ function Profile() {
                 </CardContent>
             </Card>
 
-            <Card size="sm" className={sectionCardClassName}>
+            <Card size="sm" className="rounded-xl border border-ink-900 bg-transparent shadow-none ring-0">
                 <CardHeader>
-                    <CardTitle className={sectionTitleClassName}>Weak keys</CardTitle>
+                    <CardTitle className="font-sans text-sm font-medium tracking-normal text-ink-200 normal-case">Weak keys</CardTitle>
                     <CardAction>
                         <Button
                             variant="link"

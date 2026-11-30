@@ -61,27 +61,6 @@ const privacyRows: [string, string, boolean][] = [
     ["Show typing history", "Let others see your past tests, not just your bests.", false],
 ];
 
-const sectionCardClassName =
-    "scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0";
-
-const sectionHeaderClassName = "px-0";
-
-const sectionTitleClassName =
-    "font-sans text-base font-medium tracking-normal text-ink-100 normal-case";
-
-const labelClassName =
-    "flex-col items-stretch gap-1.5 font-normal tracking-normal normal-case select-auto";
-
-const controlClassName =
-    "h-10 rounded-lg border-ink-800 bg-ink-950 px-3 py-0 text-sm text-ink-100 placeholder:text-ink-600 focus-visible:border-primary md:text-sm";
-
-const buttonClassName = "font-normal tracking-normal normal-case";
-
-const outlineButtonClassName = cn(
-    buttonClassName,
-    "rounded-lg border-ink-800 text-sm text-ink-300 hover:bg-ink-900",
-);
-
 export const Route = createFileRoute("/_account/profile/edit")({
     head: () => ({ meta: [{ title: "Edit profile — strokr" }] }),
     component: ProfileEdit,
@@ -106,7 +85,7 @@ function ProfileEdit() {
                             nativeButton={false}
                             render={<a href={`#${id}`} />}
                             className={cn(
-                                buttonClassName,
+                                "font-normal tracking-normal normal-case",
                                 "h-auto justify-start rounded-lg px-3 py-2 text-sm",
                                 i === 0
                                     ? "bg-ink-900 text-ink-100"
@@ -120,9 +99,9 @@ function ProfileEdit() {
                     ))}
                 </nav>
                 <div className="flex flex-col gap-6">
-                    <Card id="profile" className={sectionCardClassName}>
-                        <CardHeader className={sectionHeaderClassName}>
-                            <CardTitle className={sectionTitleClassName}>Profile</CardTitle>
+                    <Card id="profile" className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0">
+                        <CardHeader className="px-0">
+                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">Profile</CardTitle>
                             <CardDescription className="text-sm text-ink-500">
                                 This is what other people see on the leaderboard.
                             </CardDescription>
@@ -143,7 +122,7 @@ function ProfileEdit() {
                                     <Button
                                         variant="outline"
                                         size="xs"
-                                        className={cn(outlineButtonClassName, "h-auto px-3 py-1.5")}
+                                        className="font-normal tracking-normal normal-case rounded-lg border-ink-800 text-sm text-ink-300 hover:bg-ink-900 h-auto px-3 py-1.5"
                                     >
                                         Upload photo
                                     </Button>
@@ -151,7 +130,7 @@ function ProfileEdit() {
                                         variant="ghost"
                                         size="xs"
                                         className={cn(
-                                            buttonClassName,
+                                            "font-normal tracking-normal normal-case",
                                             "h-auto rounded-lg px-3 py-1.5 text-sm text-ink-500 hover:bg-transparent hover:text-rose-400",
                                         )}
                                     >
@@ -161,7 +140,7 @@ function ProfileEdit() {
                             </div>
                             <div className="mt-6 grid gap-4 sm:grid-cols-2">
                                 <Field label="Display name" defaultValue="Shihab" />
-                                <Label className={labelClassName}>
+                                <Label className="flex-col items-stretch gap-1.5 font-normal tracking-normal normal-case select-auto">
                                     <span className="text-sm text-ink-300">Username</span>
                                     <InputGroup className="rounded-lg border-ink-800 bg-ink-950 has-[[data-slot=input-group-control]:focus-visible]:border-primary">
                                         <InputGroupAddon className="pl-3">
@@ -184,7 +163,7 @@ function ProfileEdit() {
                                         </InputGroupAddon>
                                     </InputGroup>
                                 </Label>
-                                <Label className={cn(labelClassName, "sm:col-span-2")}>
+                                <Label className="flex-col items-stretch gap-1.5 font-normal tracking-normal normal-case select-auto sm:col-span-2">
                                     <span className="flex justify-between text-sm text-ink-300">
                                         Bio <span className="text-xs text-ink-600">42 / 160</span>
                                     </span>
@@ -198,7 +177,7 @@ function ProfileEdit() {
                                     label="Keyboard"
                                     placeholder="e.g. Keychron Q1, Cherry Brown"
                                 />
-                                <Label className={labelClassName}>
+                                <Label className="flex-col items-stretch gap-1.5 font-normal tracking-normal normal-case select-auto">
                                     <span className="text-sm text-ink-300">Country</span>
                                     <NativeSelect
                                         className={cn(
@@ -216,7 +195,7 @@ function ProfileEdit() {
                             <Button
                                 size="sm"
                                 className={cn(
-                                    buttonClassName,
+                                    "font-normal tracking-normal normal-case",
                                     "rounded-lg text-sm font-medium text-ink-950 hover:bg-primary hover:opacity-90",
                                 )}
                             >
@@ -225,9 +204,9 @@ function ProfileEdit() {
                         </CardFooter>
                     </Card>
 
-                    <Card id="account" className={sectionCardClassName}>
-                        <CardHeader className={sectionHeaderClassName}>
-                            <CardTitle className={sectionTitleClassName}>Account</CardTitle>
+                    <Card id="account" className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0">
+                        <CardHeader className="px-0">
+                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">Account</CardTitle>
                         </CardHeader>
                         <CardContent className="mt-6 divide-y divide-ink-900 px-0">
                             {accountRows.map(([label, value, action]) => (
@@ -242,7 +221,7 @@ function ProfileEdit() {
                                     <Button
                                         variant="outline"
                                         size="xs"
-                                        className={cn(outlineButtonClassName, "h-auto px-3 py-1.5")}
+                                        className="font-normal tracking-normal normal-case rounded-lg border-ink-800 text-sm text-ink-300 hover:bg-ink-900 h-auto px-3 py-1.5"
                                     >
                                         {action}
                                     </Button>
@@ -251,9 +230,9 @@ function ProfileEdit() {
                         </CardContent>
                     </Card>
 
-                    <Card id="privacy" className={sectionCardClassName}>
-                        <CardHeader className={sectionHeaderClassName}>
-                            <CardTitle className={sectionTitleClassName}>Privacy</CardTitle>
+                    <Card id="privacy" className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0">
+                        <CardHeader className="px-0">
+                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">Privacy</CardTitle>
                         </CardHeader>
                         <CardContent className="mt-6 flex flex-col gap-4 px-0">
                             {privacyRows.map(([label, hint, on]) => (
@@ -274,9 +253,9 @@ function ProfileEdit() {
                         </CardContent>
                     </Card>
 
-                    <Card id="connections" className={sectionCardClassName}>
-                        <CardHeader className={sectionHeaderClassName}>
-                            <CardTitle className={sectionTitleClassName}>Connections</CardTitle>
+                    <Card id="connections" className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0">
+                        <CardHeader className="px-0">
+                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">Connections</CardTitle>
                         </CardHeader>
                         <CardContent className="mt-6 flex items-center justify-between gap-4 px-0">
                             <div className="flex items-center gap-3">
@@ -297,7 +276,7 @@ function ProfileEdit() {
                             <Button
                                 variant="outline"
                                 size="xs"
-                                className={cn(outlineButtonClassName, "h-auto px-3 py-1.5")}
+                                className="font-normal tracking-normal normal-case rounded-lg border-ink-800 text-sm text-ink-300 hover:bg-ink-900 h-auto px-3 py-1.5"
                             >
                                 Disconnect
                             </Button>
@@ -306,10 +285,10 @@ function ProfileEdit() {
 
                     <Card
                         id="danger"
-                        className={cn(sectionCardClassName, "border-rose-500/20 bg-rose-500/5")}
+                        className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0 border-rose-500/20 bg-rose-500/5"
                     >
-                        <CardHeader className={sectionHeaderClassName}>
-                            <CardTitle className={cn(sectionTitleClassName, "text-rose-300")}>
+                        <CardHeader className="px-0">
+                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case text-rose-300">
                                 Delete account
                             </CardTitle>
                             <CardDescription className="text-sm text-ink-400">
@@ -318,7 +297,7 @@ function ProfileEdit() {
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="mt-5 flex flex-wrap gap-2 px-0">
-                            <Button variant="outline" size="sm" className={outlineButtonClassName}>
+                            <Button variant="outline" size="sm" className="font-normal tracking-normal normal-case rounded-lg border-ink-800 text-sm text-ink-300 hover:bg-ink-900">
                                 Export my data
                             </Button>
                             <AlertDialog>
@@ -327,7 +306,7 @@ function ProfileEdit() {
                                         <Button
                                             size="sm"
                                             className={cn(
-                                                buttonClassName,
+                                                "font-normal tracking-normal normal-case",
                                                 "rounded-lg bg-rose-600 text-sm font-medium text-white hover:bg-rose-500",
                                             )}
                                         />
@@ -348,7 +327,7 @@ function ProfileEdit() {
                                             entries will be removed for good.
                                         </AlertDialogDescription>
                                     </AlertDialogHeader>
-                                    <Label className={cn(labelClassName, "text-sm text-ink-400")}>
+                                    <Label className="flex-col items-stretch gap-1.5 font-normal tracking-normal normal-case select-auto text-sm text-ink-400">
                                         <span>
                                             Type{" "}
                                             <span className="font-mono text-ink-100">shihab</span>{" "}
@@ -357,7 +336,7 @@ function ProfileEdit() {
                                         <Input
                                             autoComplete="off"
                                             className={cn(
-                                                controlClassName,
+                                                "h-10 rounded-lg border-ink-800 bg-ink-950 px-3 py-0 text-sm text-ink-100 placeholder:text-ink-600 focus-visible:border-primary md:text-sm",
                                                 "font-mono focus-visible:border-rose-500",
                                             )}
                                         />
@@ -366,7 +345,7 @@ function ProfileEdit() {
                                         <AlertDialogCancel
                                             size="sm"
                                             className={cn(
-                                                outlineButtonClassName,
+                                                "font-normal tracking-normal normal-case rounded-lg border-ink-800 text-sm text-ink-300 hover:bg-ink-900",
                                                 "hover:bg-ink-800",
                                             )}
                                         >
@@ -375,7 +354,7 @@ function ProfileEdit() {
                                         <Button
                                             size="sm"
                                             className={cn(
-                                                buttonClassName,
+                                                "font-normal tracking-normal normal-case",
                                                 "rounded-lg bg-rose-600 text-sm font-medium text-white hover:bg-rose-500",
                                             )}
                                         >
