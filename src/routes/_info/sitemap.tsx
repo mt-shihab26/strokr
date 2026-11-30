@@ -1,9 +1,9 @@
-import { accessProtected } from "@/lib/access";
+import { accessPublic } from "@/lib/access";
 import { createFileRoute } from "@tanstack/react-router";
 import { sitemapGroups } from "@/lib/sitemap";
 
 export const Route = createFileRoute("/_info/sitemap")({
-    beforeLoad: accessProtected,
+    beforeLoad: accessPublic,
     head: () => ({ meta: [{ title: "Sitemap — strokr" }] }),
     component: Sitemap,
 });

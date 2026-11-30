@@ -10,7 +10,7 @@ export const accessGuest = ({ context }: TOptions) => {
     return { user: null };
 };
 
-export const accessProtected = ({ context }: TOptions) => {
+export const accessPublic = ({ context }: TOptions) => {
     return { user: context.user };
 };
 

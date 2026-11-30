@@ -1,4 +1,4 @@
-import { accessProtected } from "@/lib/access";
+import { accessPublic } from "@/lib/access";
 import { createFileRoute } from "@tanstack/react-router";
 import { githubUrl } from "@/lib/links";
 
@@ -69,7 +69,7 @@ const questions = [
 ];
 
 export const Route = createFileRoute("/_info/about")({
-    beforeLoad: accessProtected,
+    beforeLoad: accessPublic,
     head: () => ({ meta: [{ title: "About — strokr" }] }),
     component: About,
 });

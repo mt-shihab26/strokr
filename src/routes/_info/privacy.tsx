@@ -1,11 +1,11 @@
-import { accessProtected } from "@/lib/access";
+import { accessPublic } from "@/lib/access";
 import { createFileRoute } from "@tanstack/react-router";
 import { issuesUrl } from "@/lib/links";
 
 import { ProseLayout } from "@/components/layouts/prose-layout";
 
 export const Route = createFileRoute("/_info/privacy")({
-    beforeLoad: accessProtected,
+    beforeLoad: accessPublic,
     head: () => ({ meta: [{ title: "Privacy — strokr" }] }),
     component: Privacy,
 });
