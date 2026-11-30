@@ -24,6 +24,7 @@ import { Route as AccountProfileIndexRouteImport } from './routes/_account/profi
 import { Route as AccountProfileEditRouteImport } from './routes/_account/profile/edit'
 import { Route as AuthResetPasswordTokenRouteImport } from './routes/_auth/reset-password.$token'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiImagesNameRouteImport } from './routes/api/images/$name'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -99,6 +100,11 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiImagesNameRoute = ApiImagesNameRouteImport.update({
+  id: '/api/images/$name',
+  path: '/api/images/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/profile/edit': typeof AccountProfileEditRoute
   '/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/images/$name': typeof ApiImagesNameRoute
   '/profile/': typeof AccountProfileIndexRoute
 }
 export interface FileRoutesByTo {
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/profile/edit': typeof AccountProfileEditRoute
   '/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/images/$name': typeof ApiImagesNameRoute
   '/profile': typeof AccountProfileIndexRoute
 }
 export interface FileRoutesById {
@@ -148,6 +156,7 @@ export interface FileRoutesById {
   '/_account/profile/edit': typeof AccountProfileEditRoute
   '/_auth/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/images/$name': typeof ApiImagesNameRoute
   '/_account/profile/': typeof AccountProfileIndexRoute
 }
 export interface FileRouteTypes {
@@ -166,6 +175,7 @@ export interface FileRouteTypes {
     | '/profile/edit'
     | '/reset-password/$token'
     | '/api/auth/$'
+    | '/api/images/$name'
     | '/profile/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -182,6 +192,7 @@ export interface FileRouteTypes {
     | '/profile/edit'
     | '/reset-password/$token'
     | '/api/auth/$'
+    | '/api/images/$name'
     | '/profile'
   id:
     | '__root__'
@@ -199,6 +210,7 @@ export interface FileRouteTypes {
     | '/_account/profile/edit'
     | '/_auth/reset-password/$token'
     | '/api/auth/$'
+    | '/api/images/$name'
     | '/_account/profile/'
   fileRoutesById: FileRoutesById
 }
@@ -212,6 +224,7 @@ export interface RootRouteChildren {
   AccountProfileEditRoute: typeof AccountProfileEditRoute
   AuthResetPasswordTokenRoute: typeof AuthResetPasswordTokenRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiImagesNameRoute: typeof ApiImagesNameRoute
   AccountProfileIndexRoute: typeof AccountProfileIndexRoute
 }
 
@@ -322,6 +335,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/images/$name': {
+      id: '/api/images/$name'
+      path: '/api/images/$name'
+      fullPath: '/api/images/$name'
+      preLoaderRoute: typeof ApiImagesNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -355,6 +375,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountProfileEditRoute: AccountProfileEditRoute,
   AuthResetPasswordTokenRoute: AuthResetPasswordTokenRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiImagesNameRoute: ApiImagesNameRoute,
   AccountProfileIndexRoute: AccountProfileIndexRoute,
 }
 export const routeTree = rootRouteImport
