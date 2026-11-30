@@ -5,7 +5,7 @@ import { z } from "zod";
 import { authServer } from "@/lib/auth-server";
 import { minPasswordLength } from "@/lib/password";
 import { getIP, hour, isRateLimited } from "@/lib/rate-limit";
-import { isUsernameTaken, usernamePattern } from "@/lib/username";
+import { isUsernameTaken, usernamePattern } from "@/models/users";
 
 export const signupSchema = z.object({
     username: z

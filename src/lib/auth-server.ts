@@ -1,12 +1,14 @@
+import { APIError } from "better-auth/api";
+
+import { createAuthMiddleware } from "better-auth/api";
 import { betterAuth } from "better-auth";
-import { APIError, createAuthMiddleware } from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 import { db } from "./db";
 import { envServer } from "./env-server";
 import { minPasswordLength } from "./password";
 import { enqueue } from "./queue";
-import { isUsernameTaken, usernamePattern } from "./username";
+import { isUsernameTaken, usernamePattern } from "@/models/users";
 import { verificationEmail } from "@/mails/verification";
 import { resetPasswordEmail } from "@/mails/reset-password";
 
