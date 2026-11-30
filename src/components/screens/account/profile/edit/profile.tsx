@@ -18,6 +18,7 @@ import type { TProfileInput } from "@/server/profile/update";
 
 import { useRouteContext, useRouter } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
+import { isCountryCode } from "@/lib/countries";
 import { envClient } from "@/lib/env-client";
 import { useForm } from "@/hooks/use-form";
 import { maxBioLength, updateProfile, validateProfile } from "@/server/profile/update";
@@ -40,7 +41,7 @@ export const Profile = () => {
             username: user.username,
             bio: user.bio ?? "",
             keyboard: user.keyboard ?? "",
-            country: (user.country ?? "") as TProfileInput["country"],
+            country: isCountryCode(user.country) ? user.country : "",
         },
         {
             validate: validateProfile,

@@ -252,7 +252,11 @@ export const countries = [
 
 const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 
-export const getCountryName = (code: string) => regionNames.of(code) ?? code;
+export const isCountryCode = (value: unknown): value is (typeof countries)[number] =>
+    typeof value === "string" && (countries as readonly string[]).includes(value);
+
+export const getCountryName = (code: string) =>
+    isCountryCode(code) ? (regionNames.of(code) ?? code) : code;
 
 export const sortedCountries = [...countries].sort((a, b) =>
     getCountryName(a).localeCompare(getCountryName(b)),
