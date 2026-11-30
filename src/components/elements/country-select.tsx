@@ -43,18 +43,21 @@ export const CountrySelect = ({
                     showClear={!!value}
                     aria-invalid={error ? true : undefined}
                     className={cn(
-                        "h-10 w-full rounded-lg border-ink-800 bg-ink-950 px-1 text-sm text-ink-100 has-[[data-slot=input-group-control]:focus-visible]:border-primary [&_input]:text-sm [&_input]:text-ink-100 [&_input]:placeholder:text-ink-600",
-                        error && "border-rose-700",
+                        "h-10 w-full rounded-md border-ink-800 bg-ink-950 pr-1 has-[[data-slot=input-group-control]:focus-visible]:border-primary",
+                        "[&_input]:h-10 [&_input]:pl-3 [&_input]:text-sm [&_input]:text-ink-100 [&_input]:placeholder:text-ink-600",
+                        "[&_button]:text-ink-500 [&_button]:hover:bg-transparent [&_button]:hover:text-ink-200",
+                        error &&
+                            "border-rose-700 has-[[data-slot][aria-invalid=true]]:border-rose-700",
                     )}
                 />
-                <ComboboxContent className="rounded-lg border border-ink-800 bg-ink-950 text-ink-100">
-                    <ComboboxEmpty>No countries found.</ComboboxEmpty>
+                <ComboboxContent className="rounded-md bg-ink-950 text-ink-100 shadow-lg ring-1 ring-ink-800">
+                    <ComboboxEmpty className="text-ink-500">No countries found.</ComboboxEmpty>
                     <ComboboxList>
                         {(code: string) => (
                             <ComboboxItem
                                 key={code}
                                 value={code}
-                                className="rounded-md data-highlighted:bg-ink-900 data-highlighted:text-ink-100"
+                                className="rounded-md text-ink-300 data-highlighted:bg-ink-900 data-highlighted:text-ink-100"
                             >
                                 {getCountryName(code)}
                             </ComboboxItem>
