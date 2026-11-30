@@ -1,12 +1,3 @@
-import { accessPrivate } from "@/lib/access";
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from "@/components/ui/card";
-
 import {
     AlertDialog,
     AlertDialogCancel,
@@ -21,9 +12,10 @@ import {
 
 import { createFileRoute } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
+import { accessPrivate } from "@/lib/access";
 
 import { Button } from "@/components/ui/button";
-
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -91,9 +83,14 @@ function ProfileEdit() {
                 <div className="flex flex-col gap-6">
                     <Profile />
 
-                    <Card id="account" className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0">
+                    <Card
+                        id="account"
+                        className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0"
+                    >
                         <CardHeader className="px-0">
-                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">Account</CardTitle>
+                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">
+                                Account
+                            </CardTitle>
                         </CardHeader>
                         <CardContent className="mt-6 divide-y divide-ink-900 px-0">
                             {accountRows.map(([label, value, action]) => (
@@ -108,7 +105,7 @@ function ProfileEdit() {
                                     <Button
                                         variant="outline"
                                         size="xs"
-                                        className="font-normal tracking-normal normal-case rounded-lg border-ink-800 text-sm text-ink-300 hover:bg-ink-900 h-auto px-3 py-1.5"
+                                        className="h-auto rounded-lg border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                                     >
                                         {action}
                                     </Button>
@@ -117,9 +114,14 @@ function ProfileEdit() {
                         </CardContent>
                     </Card>
 
-                    <Card id="privacy" className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0">
+                    <Card
+                        id="privacy"
+                        className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0"
+                    >
                         <CardHeader className="px-0">
-                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">Privacy</CardTitle>
+                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">
+                                Privacy
+                            </CardTitle>
                         </CardHeader>
                         <CardContent className="mt-6 flex flex-col gap-4 px-0">
                             {privacyRows.map(([label, hint, on]) => (
@@ -140,9 +142,14 @@ function ProfileEdit() {
                         </CardContent>
                     </Card>
 
-                    <Card id="connections" className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0">
+                    <Card
+                        id="connections"
+                        className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0"
+                    >
                         <CardHeader className="px-0">
-                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">Connections</CardTitle>
+                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">
+                                Connections
+                            </CardTitle>
                         </CardHeader>
                         <CardContent className="mt-6 flex items-center justify-between gap-4 px-0">
                             <div className="flex items-center gap-3">
@@ -163,7 +170,7 @@ function ProfileEdit() {
                             <Button
                                 variant="outline"
                                 size="xs"
-                                className="font-normal tracking-normal normal-case rounded-lg border-ink-800 text-sm text-ink-300 hover:bg-ink-900 h-auto px-3 py-1.5"
+                                className="h-auto rounded-lg border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                             >
                                 Disconnect
                             </Button>
@@ -172,10 +179,10 @@ function ProfileEdit() {
 
                     <Card
                         id="danger"
-                        className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0 border-rose-500/20 bg-rose-500/5"
+                        className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 border-rose-500/20 bg-ink-900/30 bg-rose-500/5 p-6 shadow-none ring-0"
                     >
                         <CardHeader className="px-0">
-                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case text-rose-300">
+                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 text-rose-300 normal-case">
                                 Delete account
                             </CardTitle>
                             <CardDescription className="text-sm text-ink-400">
@@ -184,7 +191,11 @@ function ProfileEdit() {
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="mt-5 flex flex-wrap gap-2 px-0">
-                            <Button variant="outline" size="sm" className="font-normal tracking-normal normal-case rounded-lg border-ink-800 text-sm text-ink-300 hover:bg-ink-900">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                className="rounded-lg border-ink-800 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
+                            >
                                 Export my data
                             </Button>
                             <AlertDialog>
@@ -214,7 +225,7 @@ function ProfileEdit() {
                                             entries will be removed for good.
                                         </AlertDialogDescription>
                                     </AlertDialogHeader>
-                                    <Label className="flex-col items-stretch gap-1.5 font-normal tracking-normal normal-case select-auto text-sm text-ink-400">
+                                    <Label className="flex-col items-stretch gap-1.5 text-sm font-normal tracking-normal text-ink-400 normal-case select-auto">
                                         <span>
                                             Type{" "}
                                             <span className="font-mono text-ink-100">shihab</span>{" "}
