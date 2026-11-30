@@ -1,14 +1,14 @@
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { currentTimestampMs } from "./helpers";
-import { users } from "./0001_users";
+
+export const fileableTypes = ["users"] as const;
 
 export const files = sqliteTable(
     "files",
     {
         id: text().primaryKey(),
-        user_id: text()
-            .notNull()
-            .references(() => users.id, { onDelete: "cascade" }),
+        fileable_type: text({ enum: fileableTypes }).notNull(),
+        fileable_id: text().notNull(),
         name: text().notNull(),
         type: text().notNull(),
         size: integer().notNull(),
@@ -18,5 +18,5 @@ export const files = sqliteTable(
             .$onUpdate(() => new Date())
             .notNull(),
     },
-    (table) => [index("files_user_id_idx").on(table.user_id)],
+    (table) => [index("files_fileable_idx").on(table.fileable_type, table.fileable_id)],
 );

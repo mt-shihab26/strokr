@@ -17,6 +17,7 @@ export const uploadPhoto = createServerFn({ method: "POST" })
         return file;
     })
     .handler(async ({ data: file, context: { user } }): Promise<TResult<TPhotoInput>> => {
+        const owner = { type: "users", id: user.id } as const;
         if (isRateLimited(`photo:${user.id}`, limits.photoUpload)) {
             return { ok: false, errors: { form: "Too many uploads. Try again later." } };
         }
@@ -24,16 +25,16 @@ export const uploadPhoto = createServerFn({ method: "POST" })
             return { ok: false, errors: { photo: messages.imageTooLarge } };
         }
 
-        const id = await saveImage(user.id, file);
+        const id = await saveImage(owner, file);
         if (!id) return { ok: false, errors: { photo: messages.imageType } };
 
         try {
             await updateUserImage(user.id, fileUrl(id));
         } catch (error) {
-            await deleteFile(id, user.id);
+            await deleteFile(id, owner);
             throw error;
         }
-        await deleteFile(fileIdFromUrl(user.image), user.id);
+        await deleteFile(fileIdFromUrl(user.image), owner);
 
         return { ok: true };
     });
@@ -41,6 +42,7 @@ export const uploadPhoto = createServerFn({ method: "POST" })
 export const removePhoto = createServerFn({ method: "POST" })
     .middleware([authMiddleware])
     .handler(async ({ context: { user } }) => {
+        const owner = { type: "users", id: user.id } as const;
         await updateUserImage(user.id, null);
-        await deleteFile(fileIdFromUrl(user.image), user.id);
+        await deleteFile(fileIdFromUrl(user.image), owner);
     });
