@@ -24,7 +24,7 @@ import { Route as AccountProfileIndexRouteImport } from './routes/_account/profi
 import { Route as AccountProfileEditRouteImport } from './routes/_account/profile/edit'
 import { Route as AuthResetPasswordTokenRouteImport } from './routes/_auth/reset-password.$token'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as ApiImagesNameRouteImport } from './routes/api/images/$name'
+import { Route as ApiFilesIdRouteImport } from './routes/api/files/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,9 +100,9 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiImagesNameRoute = ApiImagesNameRouteImport.update({
-  id: '/api/images/$name',
-  path: '/api/images/$name',
+const ApiFilesIdRoute = ApiFilesIdRouteImport.update({
+  id: '/api/files/$id',
+  path: '/api/files/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -120,7 +120,7 @@ export interface FileRoutesByFullPath {
   '/profile/edit': typeof AccountProfileEditRoute
   '/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/images/$name': typeof ApiImagesNameRoute
+  '/api/files/$id': typeof ApiFilesIdRoute
   '/profile/': typeof AccountProfileIndexRoute
 }
 export interface FileRoutesByTo {
@@ -137,7 +137,7 @@ export interface FileRoutesByTo {
   '/profile/edit': typeof AccountProfileEditRoute
   '/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/images/$name': typeof ApiImagesNameRoute
+  '/api/files/$id': typeof ApiFilesIdRoute
   '/profile': typeof AccountProfileIndexRoute
 }
 export interface FileRoutesById {
@@ -156,7 +156,7 @@ export interface FileRoutesById {
   '/_account/profile/edit': typeof AccountProfileEditRoute
   '/_auth/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/images/$name': typeof ApiImagesNameRoute
+  '/api/files/$id': typeof ApiFilesIdRoute
   '/_account/profile/': typeof AccountProfileIndexRoute
 }
 export interface FileRouteTypes {
@@ -175,7 +175,7 @@ export interface FileRouteTypes {
     | '/profile/edit'
     | '/reset-password/$token'
     | '/api/auth/$'
-    | '/api/images/$name'
+    | '/api/files/$id'
     | '/profile/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -192,7 +192,7 @@ export interface FileRouteTypes {
     | '/profile/edit'
     | '/reset-password/$token'
     | '/api/auth/$'
-    | '/api/images/$name'
+    | '/api/files/$id'
     | '/profile'
   id:
     | '__root__'
@@ -210,7 +210,7 @@ export interface FileRouteTypes {
     | '/_account/profile/edit'
     | '/_auth/reset-password/$token'
     | '/api/auth/$'
-    | '/api/images/$name'
+    | '/api/files/$id'
     | '/_account/profile/'
   fileRoutesById: FileRoutesById
 }
@@ -224,7 +224,7 @@ export interface RootRouteChildren {
   AccountProfileEditRoute: typeof AccountProfileEditRoute
   AuthResetPasswordTokenRoute: typeof AuthResetPasswordTokenRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
-  ApiImagesNameRoute: typeof ApiImagesNameRoute
+  ApiFilesIdRoute: typeof ApiFilesIdRoute
   AccountProfileIndexRoute: typeof AccountProfileIndexRoute
 }
 
@@ -335,11 +335,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/images/$name': {
-      id: '/api/images/$name'
-      path: '/api/images/$name'
-      fullPath: '/api/images/$name'
-      preLoaderRoute: typeof ApiImagesNameRouteImport
+    '/api/files/$id': {
+      id: '/api/files/$id'
+      path: '/api/files/$id'
+      fullPath: '/api/files/$id'
+      preLoaderRoute: typeof ApiFilesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -375,7 +375,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountProfileEditRoute: AccountProfileEditRoute,
   AuthResetPasswordTokenRoute: AuthResetPasswordTokenRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
-  ApiImagesNameRoute: ApiImagesNameRoute,
+  ApiFilesIdRoute: ApiFilesIdRoute,
   AccountProfileIndexRoute: AccountProfileIndexRoute,
 }
 export const routeTree = rootRouteImport

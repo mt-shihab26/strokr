@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { authMiddleware } from "@/lib/server/auth-middleware";
-import { deleteImage, saveImage } from "@/lib/server/images";
+import { deleteFile, fileIdFromUrl, fileUrl, saveImage } from "@/lib/server/files";
 import { limits } from "@/lib/server/limits";
 import { isRateLimited } from "@/lib/server/rate-limit";
 import { updateUserImage } from "@/models/users";
@@ -24,16 +24,16 @@ export const uploadPhoto = createServerFn({ method: "POST" })
             return { ok: false, errors: { photo: messages.imageTooLarge } };
         }
 
-        const image = await saveImage(file);
-        if (!image) return { ok: false, errors: { photo: messages.imageType } };
+        const id = await saveImage(user.id, file);
+        if (!id) return { ok: false, errors: { photo: messages.imageType } };
 
         try {
-            await updateUserImage(user.id, image);
+            await updateUserImage(user.id, fileUrl(id));
         } catch (error) {
-            await deleteImage(image);
+            await deleteFile(id, user.id);
             throw error;
         }
-        await deleteImage(user.image);
+        await deleteFile(fileIdFromUrl(user.image), user.id);
 
         return { ok: true };
     });
@@ -42,5 +42,5 @@ export const removePhoto = createServerFn({ method: "POST" })
     .middleware([authMiddleware])
     .handler(async ({ context: { user } }) => {
         await updateUserImage(user.id, null);
-        await deleteImage(user.image);
+        await deleteFile(fileIdFromUrl(user.image), user.id);
     });
