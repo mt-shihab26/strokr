@@ -8,7 +8,8 @@ import { db } from "./db";
 import { envServer } from "./env-server";
 import { minPasswordLength } from "./password";
 import { enqueue } from "./queue";
-import { isUsernameTaken, usernamePattern } from "@/models/users";
+import { usernamePattern } from "@/lib/validation";
+import { isUsernameTaken } from "@/models/users";
 import { verificationEmail } from "@/mails/verification";
 import { resetPasswordEmail } from "@/mails/reset-password";
 
@@ -63,6 +64,9 @@ export const authServer = betterAuth({
                 defaultValue: true,
                 input: true,
             },
+            bio: { type: "string", fieldName: "bio", required: false, input: false },
+            keyboard: { type: "string", fieldName: "keyboard", required: false, input: false },
+            country: { type: "string", fieldName: "country", required: false, input: false },
         },
     },
     session: {

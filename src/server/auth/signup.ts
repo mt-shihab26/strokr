@@ -5,7 +5,8 @@ import { z } from "zod";
 import { authServer } from "@/lib/auth-server";
 import { minPasswordLength } from "@/lib/password";
 import { getIP, hour, isRateLimited } from "@/lib/rate-limit";
-import { isUsernameTaken, usernamePattern } from "@/models/users";
+import { usernamePattern } from "@/lib/validation";
+import { isUsernameTaken } from "@/models/users";
 
 export const signupSchema = z.object({
     username: z.string().trim().regex(usernamePattern, "Use 3–20 letters, numbers, - or _."),
