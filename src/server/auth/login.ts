@@ -3,6 +3,7 @@ import { getRequestHeaders } from "@tanstack/react-start/server";
 import { APIError } from "better-auth/api";
 import { z } from "zod";
 import { authServer } from "@/lib/auth-server";
+import { getIP, isRateLimited, minute } from "@/lib/rate-limit";
 
 export const loginSchema = z.object({
     email: z
@@ -35,6 +36,13 @@ export const validateLogin = (input: TLoginInput) => {
 export const login = createServerFn({ method: "POST" })
     .validator(loginSchema)
     .handler(async ({ data }): Promise<TLoginResult> => {
+        if (
+            isRateLimited(`login:email:${data.email}`, 10, 15 * minute) ||
+            isRateLimited(`login:ip:${getIP()}`, 30, 15 * minute)
+        ) {
+            return { ok: false, errors: { form: "Too many attempts. Try again in a few minutes." } };
+        }
+
         try {
             await authServer.api.signInEmail({
                 body: { email: data.email, password: data.password, rememberMe: data.remember },

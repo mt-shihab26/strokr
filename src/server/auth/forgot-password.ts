@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { authServer } from "@/lib/auth-server";
+import { getIP, hour, isRateLimited } from "@/lib/rate-limit";
 
 export const forgotPasswordSchema = z.object({
     email: z
@@ -22,6 +23,13 @@ export const validateForgotPassword = (input: TForgotPasswordInput) => {
 export const forgotPassword = createServerFn({ method: "POST" })
     .validator(forgotPasswordSchema)
     .handler(async ({ data }) => {
+        if (
+            isRateLimited(`forgot:email:${data.email}`, 3, hour) ||
+            isRateLimited(`forgot:ip:${getIP()}`, 10, hour)
+        ) {
+            throw new Error("Too many requests");
+        }
+
         await authServer.api.requestPasswordReset({
             body: { email: data.email },
             headers: getRequestHeaders(),

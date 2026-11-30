@@ -1,14 +1,25 @@
 import { betterAuth } from "better-auth";
+import { APIError, createAuthMiddleware } from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 import { db } from "./db";
 import { envServer } from "./env-server";
 import { minPasswordLength } from "./password";
 import { enqueue } from "./queue";
+import { isUsernameTaken, usernamePattern } from "./username";
 import { verificationEmail } from "@/mails/verification";
 import { resetPasswordEmail } from "@/mails/reset-password";
 
 import * as schema from "@/schemas";
+
+const checkUsername = async (username: unknown, exceptId?: string) => {
+    if (typeof username !== "string" || !usernamePattern.test(username)) {
+        throw new APIError("BAD_REQUEST", { message: "Use 3–20 letters, numbers, - or _." });
+    }
+    if (await isUsernameTaken(username, exceptId)) {
+        throw new APIError("BAD_REQUEST", { message: "This username is already taken." });
+    }
+};
 
 export const authServer = betterAuth({
     secret: envServer.AUTH_SECRET,
@@ -81,6 +92,28 @@ export const authServer = betterAuth({
             createdAt: "created_at",
             updatedAt: "updated_at",
             expiresAt: "expires_at",
+        },
+    },
+    hooks: {
+        before: createAuthMiddleware(async (ctx) => {
+            if (ctx.path === "/update-user" && ctx.body && "image" in ctx.body) {
+                throw new APIError("BAD_REQUEST", { message: "Use the photo upload instead." });
+            }
+        }),
+    },
+    databaseHooks: {
+        user: {
+            create: {
+                before: async (user) => {
+                    await checkUsername(user.name);
+                },
+            },
+            update: {
+                before: async (user, ctx) => {
+                    if (user.name === undefined) return;
+                    await checkUsername(user.name, ctx?.context.session?.user.id);
+                },
+            },
         },
     },
     plugins: [tanstackStartCookies()],

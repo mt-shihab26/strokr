@@ -1,18 +1,17 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { APIError } from "better-auth/api";
-import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { authServer } from "@/lib/auth-server";
-import { db } from "@/lib/db";
-import { users } from "@/schemas";
 import { minPasswordLength } from "@/lib/password";
+import { getIP, hour, isRateLimited } from "@/lib/rate-limit";
+import { isUsernameTaken, usernamePattern } from "@/lib/username";
 
 export const signupSchema = z.object({
     username: z
         .string()
         .trim()
-        .regex(/^[a-z0-9_-]{3,20}$/i, "Use 3–20 letters, numbers, - or _."),
+        .regex(usernamePattern, "Use 3–20 letters, numbers, - or _."),
     email: z
         .string()
         .trim()
@@ -43,12 +42,11 @@ export const validateSignup = (input: TSignupInput) => {
 export const signup = createServerFn({ method: "POST" })
     .validator(signupSchema)
     .handler(async ({ data }): Promise<TSignupResult> => {
-        const [taken] = await db
-            .select({ id: users.id })
-            .from(users)
-            .where(eq(users.username, data.username))
-            .limit(1);
-        if (taken) {
+        if (isRateLimited(`signup:${getIP()}`, 5, hour)) {
+            return { ok: false, errors: { form: "Too many sign ups. Try again later." } };
+        }
+
+        if (await isUsernameTaken(data.username)) {
             return { ok: false, errors: { username: "This username is already taken." } };
         }
 
