@@ -17,3 +17,13 @@ export const getInitials = (name: string) => {
     const initials = words.length > 1 ? words[0][0] + words[1][0] : (words[0] ?? "").slice(0, 2);
     return initials.toUpperCase();
 };
+
+const monthYearFormat = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+});
+
+export const formatMonthYear = (date: Date) => {
+    return monthYearFormat.format(date);
+};

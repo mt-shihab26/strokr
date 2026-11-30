@@ -1,7 +1,6 @@
 import { accessPrivate } from "@/lib/access";
 import { createFileRoute } from "@tanstack/react-router";
-import { cn, getInitials } from "@/lib/utils";
-import { formatMonthYear } from "@/lib/dates";
+import { cn, formatMonthYear, getInitials } from "@/lib/utils";
 
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";

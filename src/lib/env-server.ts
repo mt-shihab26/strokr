@@ -5,7 +5,6 @@ expand(dotenv.config({ quiet: true }));
 
 export const envServer = {
     APP_NAME: process.env.APP_NAME ?? "strokr",
-    DB_FILE_NAME: process.env.DB_FILE_NAME!,
     AUTH_SECRET: process.env.AUTH_SECRET!,
     APP_URL: process.env.APP_URL!,
     MAIL_HOST: process.env.MAIL_HOST || "smtp.gmail.com",
