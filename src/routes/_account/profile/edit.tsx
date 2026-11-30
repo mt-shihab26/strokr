@@ -6,6 +6,15 @@ import {
 } from "@/components/ui/input-group";
 
 import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card";
+
+import {
     AlertDialog,
     AlertDialogCancel,
     AlertDialogContent,
@@ -22,7 +31,7 @@ import { cn } from "@/lib/utils";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
@@ -81,33 +90,11 @@ export const Route = createFileRoute("/_account/profile/edit")({
 function ProfileEdit() {
     return (
         <>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                    <a href="/profile" className="text-sm text-ink-500 hover:text-ink-200">
-                        ← Back to profile
-                    </a>
-                    <h1 className="mt-2 text-2xl font-semibold text-ink-100">Edit profile</h1>
-                </div>
-                <div className="flex gap-2">
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        nativeButton={false}
-                        render={<a href="/profile" />}
-                        className={outlineButtonClassName}
-                    >
-                        Cancel
-                    </Button>
-                    <Button
-                        size="sm"
-                        className={cn(
-                            buttonClassName,
-                            "rounded-lg text-sm font-medium text-ink-950 hover:bg-primary hover:opacity-90",
-                        )}
-                    >
-                        Save changes
-                    </Button>
-                </div>
+            <div>
+                <a href="/profile" className="text-sm text-ink-500 hover:text-ink-200">
+                    ← Back to profile
+                </a>
+                <h1 className="mt-2 text-2xl font-semibold text-ink-100">Edit profile</h1>
             </div>
             <div className="grid items-start gap-8 lg:grid-cols-[12rem_1fr]">
                 <nav className="flex gap-1 overflow-x-auto lg:sticky lg:top-28 lg:flex-col">
@@ -225,6 +212,17 @@ function ProfileEdit() {
                                 </Label>
                             </div>
                         </CardContent>
+                        <CardFooter className="mt-6 gap-2 px-0">
+                            <Button
+                                size="sm"
+                                className={cn(
+                                    buttonClassName,
+                                    "rounded-lg text-sm font-medium text-ink-950 hover:bg-primary hover:opacity-90",
+                                )}
+                            >
+                                Save changes
+                            </Button>
+                        </CardFooter>
                     </Card>
 
                     <Card id="account" className={sectionCardClassName}>
