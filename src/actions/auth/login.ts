@@ -11,7 +11,7 @@ export const login = createServerFn({ method: "POST" })
     .validator(loginSchema)
     .handler(async ({ data }): Promise<TResult<TLoginInput>> => {
         if (
-            isRateLimited(`login:email:${data.email}`, limits.loginEmail) ||
+            isRateLimited(`login:email:${data.email}:${getIP()}`, limits.loginEmail) ||
             isRateLimited(`login:ip:${getIP()}`, limits.loginIp)
         ) {
             return {

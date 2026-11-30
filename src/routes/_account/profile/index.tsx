@@ -54,7 +54,7 @@ function Profile() {
         <div className="flex flex-col gap-10">
             <section className="flex flex-wrap items-center gap-5">
                 <Avatar className="size-16 after:hidden">
-                    {user.image && <AvatarImage src={user.image} alt="shihab" />}
+                    {user.image && <AvatarImage src={user.image} alt={user.username} />}
                     <AvatarFallback className="bg-ink-800 font-mono text-xl text-ink-100">
                         {getInitials(user.username)}
                     </AvatarFallback>

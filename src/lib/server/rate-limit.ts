@@ -1,4 +1,5 @@
 import { getRequestIP } from "@tanstack/react-start/server";
+import { envServer } from "./env-server";
 import type { TLimit } from "./limits";
 
 const hits = new Map<string, { count: number; resetAt: number }>();
@@ -19,4 +20,4 @@ export const isRateLimited = (key: string, { limit, window }: TLimit) => {
     return hit.count > limit;
 };
 
-export const getIP = () => getRequestIP() ?? "unknown";
+export const getIP = () => getRequestIP({ xForwardedFor: envServer.TRUST_PROXY }) ?? "unknown";

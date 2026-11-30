@@ -8,6 +8,7 @@ const envSchema = z.object({
     APP_NAME: z.string().min(1).default("strokr"),
     APP_URL: z.url(),
     AUTH_SECRET: z.string().min(32, "Generate one with: openssl rand -base64 32"),
+    TRUST_PROXY: z.stringbool().default(false),
     MAIL_HOST: z.string().min(1).default("smtp.gmail.com"),
     MAIL_PORT: z.coerce.number().int().positive().default(587),
     MAIL_USERNAME: z.string().min(1),

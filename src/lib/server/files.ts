@@ -36,7 +36,11 @@ export const fileUrlOf = async (fileable: TFileable) => {
     return file ? fileUrl(file.id) : null;
 };
 
-export const saveImage = async (fileable: TFileable, file: File) => {
+export const saveImage = async (
+    fileable: TFileable,
+    file: File,
+    options: { public: boolean },
+) => {
     const bytes = new Uint8Array(await file.arrayBuffer());
     const extension = detectImage(bytes);
     if (!extension) return null;
@@ -45,31 +49,34 @@ export const saveImage = async (fileable: TFileable, file: File) => {
     const name = `${id}.${extension}`;
     await writeFile(join(filesDir, name), bytes);
     try {
-        await insertFile({
+        return await insertFile({
             id,
             fileable_type: fileable.type,
             fileable_id: fileable.id,
             name,
             type: imageTypes[extension],
             size: bytes.length,
+            public: options.public,
         });
     } catch (error) {
         await unlink(join(filesDir, name)).catch(() => {});
         throw error;
     }
-    return id;
 };
 
 export const readStoredFile = async (id: string) => {
     const file = await findFile(id);
-    if (!file) return null;
+    if (!file?.public) return null;
     const data = await readFile(join(filesDir, file.name)).catch(() => null);
     if (!data) return null;
     return { data, type: file.type };
 };
 
-export const deleteFilesFor = async (fileable: TFileable, exceptId?: string) => {
-    const deleted = await deleteFilesOf(fileable, exceptId);
+export const deleteFilesFor = async (
+    fileable: TFileable,
+    olderThan?: Parameters<typeof deleteFilesOf>[1],
+) => {
+    const deleted = await deleteFilesOf(fileable, olderThan);
     await Promise.all(
         deleted.map((file) => unlink(join(filesDir, file.name)).catch(() => {})),
     );

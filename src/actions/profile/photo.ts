@@ -24,10 +24,10 @@ export const uploadPhoto = createServerFn({ method: "POST" })
         }
 
         const owner = { type: "users", id: user.id } as const;
-        const id = await saveImage(owner, file);
-        if (!id) return { ok: false, errors: { photo: messages.imageType } };
+        const saved = await saveImage(owner, file, { public: true });
+        if (!saved) return { ok: false, errors: { photo: messages.imageType } };
 
-        await deleteFilesFor(owner, id);
+        await deleteFilesFor(owner, saved);
 
         return { ok: true };
     });

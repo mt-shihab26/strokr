@@ -8,6 +8,7 @@ import { db } from "./db";
 import { envServer } from "./env-server";
 import { minPasswordLength } from "@/lib/password";
 import { enqueue } from "./queue";
+import { deleteFilesFor } from "./files";
 import { usernamePattern } from "@/rules/fields";
 import { messages } from "@/rules/messages";
 import { isUsernameTaken } from "@/models/users";
@@ -15,6 +16,8 @@ import { verificationEmail } from "@/mails/verification";
 import { resetPasswordEmail } from "@/mails/reset-password";
 
 import * as schema from "@/schemas";
+
+const httpPaths = ["/get-session", "/sign-out", "/verify-email"];
 
 const checkUsername = async (username: unknown, exceptId?: string) => {
     if (typeof username !== "string" || !usernamePattern.test(username)) {
@@ -103,8 +106,8 @@ export const authServer = betterAuth({
     },
     hooks: {
         before: createAuthMiddleware(async (ctx) => {
-            if (ctx.path === "/update-user" && ctx.body && "image" in ctx.body) {
-                throw new APIError("BAD_REQUEST", { message: "Use the photo upload instead." });
+            if (ctx.request && !httpPaths.includes(ctx.path)) {
+                throw new APIError("NOT_FOUND");
             }
         }),
     },
@@ -122,6 +125,16 @@ export const authServer = betterAuth({
                     await checkUsername(user.name, ctx?.context.session?.user.id);
                 },
             },
+            delete: {
+                after: async (user) => {
+                    await deleteFilesFor({ type: "users", id: user.id });
+                },
+            },
+        },
+    },
+    advanced: {
+        ipAddress: {
+            ipAddressHeaders: envServer.TRUST_PROXY ? ["x-forwarded-for"] : [],
         },
     },
     plugins: [tanstackStartCookies()],

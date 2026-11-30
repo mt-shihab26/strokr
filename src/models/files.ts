@@ -1,14 +1,17 @@
-import { and, desc, eq, ne } from "drizzle-orm";
+import { and, desc, eq, lt, or } from "drizzle-orm";
 import { db } from "@/lib/server/db";
 import { files, type fileableTypes } from "@/schemas";
 
 export type TFileable = { type: (typeof fileableTypes)[number]; id: string };
 
+type TFile = typeof files.$inferSelect;
+
 const morph = (fileable: TFileable) =>
     and(eq(files.fileable_type, fileable.type), eq(files.fileable_id, fileable.id));
 
 export const insertFile = async (file: typeof files.$inferInsert) => {
-    await db.insert(files).values(file);
+    const [inserted] = await db.insert(files).values(file).returning();
+    return inserted;
 };
 
 export const findFile = async (id: string) => {
@@ -21,14 +24,27 @@ export const findFileOf = async (fileable: TFileable) => {
         .select()
         .from(files)
         .where(morph(fileable))
-        .orderBy(desc(files.created_at))
+        .orderBy(desc(files.created_at), desc(files.id))
         .limit(1);
     return file;
 };
 
-export const deleteFilesOf = async (fileable: TFileable, exceptId?: string) => {
+export const deleteFilesOf = async (fileable: TFileable, olderThan?: TFile) => {
     return db
         .delete(files)
-        .where(and(morph(fileable), exceptId ? ne(files.id, exceptId) : undefined))
+        .where(
+            and(
+                morph(fileable),
+                olderThan
+                    ? or(
+                          lt(files.created_at, olderThan.created_at),
+                          and(
+                              eq(files.created_at, olderThan.created_at),
+                              lt(files.id, olderThan.id),
+                          ),
+                      )
+                    : undefined,
+            ),
+        )
         .returning();
 };

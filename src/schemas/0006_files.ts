@@ -12,6 +12,7 @@ export const files = sqliteTable(
         name: text().notNull(),
         type: text().notNull(),
         size: integer().notNull(),
+        public: integer({ mode: "boolean" }).default(false).notNull(),
         created_at: integer({ mode: "timestamp_ms" }).default(currentTimestampMs).notNull(),
         updated_at: integer({ mode: "timestamp_ms" })
             .default(currentTimestampMs)
