@@ -5,6 +5,7 @@ import { authServer } from "@/lib/server/auth-server";
 import { getIP, hour, isRateLimited } from "@/lib/server/rate-limit";
 import { isUsernameTaken } from "@/models/users";
 import { signupSchema, type TSignupInput } from "@/validations/signup";
+import { messages } from "@/validations/messages";
 import type { TResult } from "@/validations/validate";
 
 export const signup = createServerFn({ method: "POST" })
@@ -15,7 +16,7 @@ export const signup = createServerFn({ method: "POST" })
         }
 
         if (await isUsernameTaken(data.username)) {
-            return { ok: false, errors: { username: "This username is already taken." } };
+            return { ok: false, errors: { username: messages.usernameTaken } };
         }
 
         try {

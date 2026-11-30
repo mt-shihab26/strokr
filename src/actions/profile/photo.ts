@@ -4,6 +4,7 @@ import { deleteImage, saveImage } from "@/lib/server/images";
 import { isRateLimited, minute } from "@/lib/server/rate-limit";
 import { updateUserImage } from "@/models/users";
 import { maxImageSize, type TPhotoInput } from "@/validations/photo";
+import { messages } from "@/validations/messages";
 import type { TResult } from "@/validations/validate";
 
 export const uploadPhoto = createServerFn({ method: "POST" })
@@ -19,11 +20,11 @@ export const uploadPhoto = createServerFn({ method: "POST" })
             return { ok: false, errors: { form: "Too many uploads. Try again later." } };
         }
         if (file.size > maxImageSize) {
-            return { ok: false, errors: { photo: "Image must be 2 MB or smaller." } };
+            return { ok: false, errors: { photo: messages.imageTooLarge } };
         }
 
         const image = await saveImage(file);
-        if (!image) return { ok: false, errors: { photo: "Use a PNG, JPG or WebP image." } };
+        if (!image) return { ok: false, errors: { photo: messages.imageType } };
 
         try {
             await updateUserImage(user.id, image);

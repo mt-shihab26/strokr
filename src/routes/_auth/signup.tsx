@@ -7,6 +7,7 @@ import { useState } from "react";
 import { cn, getText } from "@/lib/utils";
 import { signup } from "@/actions/auth/signup";
 import { validateSignup } from "@/validations/signup";
+import { messages } from "@/validations/messages";
 import { getStrength, isTooShort, minPasswordLength, strengthColors } from "@/lib/password";
 
 import { Button } from "@/components/ui/button";
@@ -60,7 +61,7 @@ function Signup() {
             }
             setErrors(result.errors);
         } catch {
-            setErrors({ form: "Something went wrong. Try again." });
+            setErrors({ form: messages.somethingWentWrong });
         } finally {
             setPending(false);
         }
@@ -95,7 +96,7 @@ function Signup() {
                         error={
                             errors.password ??
                             (tooShort
-                                ? `Password must be at least ${minPasswordLength} characters.`
+                                ? messages.passwordTooShort
                                 : undefined)
                         }
                     />

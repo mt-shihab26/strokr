@@ -9,6 +9,7 @@ import { envServer } from "./env-server";
 import { minPasswordLength } from "@/lib/password";
 import { enqueue } from "./queue";
 import { usernamePattern } from "@/validations/rules";
+import { messages } from "@/validations/messages";
 import { isUsernameTaken } from "@/models/users";
 import { verificationEmail } from "@/mails/verification";
 import { resetPasswordEmail } from "@/mails/reset-password";
@@ -17,10 +18,10 @@ import * as schema from "@/schemas";
 
 const checkUsername = async (username: unknown, exceptId?: string) => {
     if (typeof username !== "string" || !usernamePattern.test(username)) {
-        throw new APIError("BAD_REQUEST", { message: "Use 3–20 letters, numbers, - or _." });
+        throw new APIError("BAD_REQUEST", { message: messages.usernameFormat });
     }
     if (await isUsernameTaken(username, exceptId)) {
-        throw new APIError("BAD_REQUEST", { message: "This username is already taken." });
+        throw new APIError("BAD_REQUEST", { message: messages.usernameTaken });
     }
 };
 

@@ -1,5 +1,5 @@
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
-import { currentTimestampMs } from "@/lib/utils";
+import { currentTimestampMs } from "./helpers";
 
 export const jobs = sqliteTable(
     "jobs",

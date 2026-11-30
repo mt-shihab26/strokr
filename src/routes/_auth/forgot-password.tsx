@@ -6,6 +6,7 @@ import { useState } from "react";
 import { getText } from "@/lib/utils";
 import { forgotPassword } from "@/actions/auth/forgot-password";
 import { validateForgotPassword } from "@/validations/forgot-password";
+import { messages } from "@/validations/messages";
 
 import { Button } from "@/components/ui/button";
 
@@ -40,7 +41,7 @@ function ForgotPassword() {
             await forgotPassword({ data: input });
             setSent(true);
         } catch {
-            setFormError("Something went wrong. Try again.");
+            setFormError(messages.somethingWentWrong);
         } finally {
             setPending(false);
         }

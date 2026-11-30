@@ -8,6 +8,7 @@ import { cn, getText } from "@/lib/utils";
 import { getStrength, isTooShort, minPasswordLength, strengthColors } from "@/lib/password";
 import { isResetTokenValid, resetPassword } from "@/actions/auth/reset-password";
 import { validateResetPassword } from "@/validations/reset-password";
+import { messages } from "@/validations/messages";
 
 import { Button } from "@/components/ui/button";
 
@@ -60,7 +61,7 @@ function ResetPassword() {
             }
             setErrors(result.errors);
         } catch {
-            setErrors({ form: "Something went wrong. Try again." });
+            setErrors({ form: messages.somethingWentWrong });
         } finally {
             setPending(false);
         }
@@ -88,7 +89,7 @@ function ResetPassword() {
                         error={
                             errors.password ??
                             (tooShort
-                                ? `Password must be at least ${minPasswordLength} characters.`
+                                ? messages.passwordTooShort
                                 : undefined)
                         }
                     />

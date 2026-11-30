@@ -1,5 +1,6 @@
 import type { SubmitEvent } from "react";
 import type { TErrors, TResult } from "@/validations/validate";
+import { messages } from "@/validations/messages";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -53,7 +54,7 @@ export const useForm = <TData extends Record<string, unknown>>(
             clearTimeout(timer.current);
             timer.current = setTimeout(() => setRecentlySuccessful(false), 2000);
         } catch {
-            setErrors({ form: "Something went wrong. Try again." } as TErrors<TData>);
+            setErrors({ form: messages.somethingWentWrong } as TErrors<TData>);
         } finally {
             setProcessing(false);
         }

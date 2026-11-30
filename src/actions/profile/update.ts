@@ -3,6 +3,7 @@ import { authMiddleware } from "@/lib/server/auth-middleware";
 import { isRateLimited, minute } from "@/lib/server/rate-limit";
 import { isUsernameTaken, updateUserProfile } from "@/models/users";
 import { profileSchema, type TProfileInput } from "@/validations/profile";
+import { messages } from "@/validations/messages";
 import type { TResult } from "@/validations/validate";
 
 export const updateProfile = createServerFn({ method: "POST" })
@@ -14,7 +15,7 @@ export const updateProfile = createServerFn({ method: "POST" })
         }
 
         if (await isUsernameTaken(data.username, user.id)) {
-            return { ok: false, errors: { username: "This username is already taken." } };
+            return { ok: false, errors: { username: messages.usernameTaken } };
         }
 
         await updateUserProfile(user.id, {

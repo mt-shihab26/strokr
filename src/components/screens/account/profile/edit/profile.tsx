@@ -37,19 +37,20 @@ export const Profile = () => {
 
     const { user } = useRouteContext({ from: "/_account/profile/edit" });
 
-    const { data, setData, errors, processing, recentlySuccessful, submit } = useForm<TProfileInput>(
-        {
-            username: user.username,
-            bio: user.bio ?? "",
-            keyboard: user.keyboard ?? "",
-            country: isCountryCode(user.country) ? user.country : "",
-        },
-        {
-            validate: validateProfile,
-            submit: (data) => updateProfile({ data }),
-            onSuccess: () => router.invalidate(),
-        },
-    );
+    const { data, setData, errors, processing, recentlySuccessful, submit } =
+        useForm<TProfileInput>(
+            {
+                username: user.username,
+                bio: user.bio ?? "",
+                keyboard: user.keyboard ?? "",
+                country: isCountryCode(user.country) ? user.country : "",
+            },
+            {
+                validate: validateProfile,
+                submit: (data) => updateProfile({ data }),
+                onSuccess: () => router.invalidate(),
+            },
+        );
 
     return (
         <Card
@@ -119,7 +120,9 @@ export const Profile = () => {
                                 value={data.bio}
                                 onChange={(event) => setData("bio", event.target.value)}
                             />
-                            {errors.bio && <span className="text-xs text-rose-400">{errors.bio}</span>}
+                            {errors.bio && (
+                                <span className="text-xs text-rose-400">{errors.bio}</span>
+                            )}
                         </Label>
                         <Field
                             label="Keyboard"

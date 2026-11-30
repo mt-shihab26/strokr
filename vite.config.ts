@@ -56,7 +56,12 @@ export default defineConfig({
                         {
                             patterns: [
                                 {
-                                    group: ["@/lib/server/*", "@/models/*", "@/schemas", "@/schemas/*"],
+                                    group: [
+                                        "@/lib/server/*",
+                                        "@/models/*",
+                                        "@/schemas",
+                                        "@/schemas/*",
+                                    ],
                                     message:
                                         "Server-only code. Call it through a server action in src/actions instead.",
                                 },

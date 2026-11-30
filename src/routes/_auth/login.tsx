@@ -7,6 +7,7 @@ import { useState } from "react";
 import { getText } from "@/lib/utils";
 import { login } from "@/actions/auth/login";
 import { validateLogin } from "@/validations/login";
+import { messages } from "@/validations/messages";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -52,7 +53,7 @@ function Login() {
             }
             setErrors(result.errors);
         } catch {
-            setErrors({ form: "Something went wrong. Try again." });
+            setErrors({ form: messages.somethingWentWrong });
         } finally {
             setPending(false);
         }
