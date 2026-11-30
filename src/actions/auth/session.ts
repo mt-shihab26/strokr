@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { authServer } from "@/lib/server/auth-server";
+import { fileUrlOf } from "@/lib/server/files";
 
 export const getUser = createServerFn({ method: "GET" }).handler(async () => {
     const session = await authServer.api.getSession({ headers: getRequestHeaders() });
@@ -11,7 +12,7 @@ export const getUser = createServerFn({ method: "GET" }).handler(async () => {
         username: user.name,
         email: user.email,
         email_verified: user.emailVerified,
-        image: user.image ?? null,
+        image: await fileUrlOf({ type: "users", id: user.id }),
         bio: user.bio ?? null,
         keyboard: user.keyboard ?? null,
         country: user.country ?? null,

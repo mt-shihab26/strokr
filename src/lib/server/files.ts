@@ -2,10 +2,15 @@ import { mkdirSync } from "fs";
 import { readFile, unlink, writeFile } from "fs/promises";
 import { join } from "path";
 import { randomUUID } from "crypto";
-import { deleteFileOf, findFile, insertFile, type TFileable } from "@/models/files";
+import {
+    deleteFilesOf,
+    findFile,
+    findFileOf,
+    insertFile,
+    type TFileable,
+} from "@/models/files";
 
 const filesDir = ".data/files";
-const urlPrefix = "/api/files/";
 
 mkdirSync(filesDir, { recursive: true });
 
@@ -24,10 +29,12 @@ const detectImage = (bytes: Uint8Array) => {
     return null;
 };
 
-export const fileUrl = (id: string) => `${urlPrefix}${id}`;
+export const fileUrl = (id: string) => `/api/files/${id}`;
 
-export const fileIdFromUrl = (url: string | null | undefined) =>
-    url?.startsWith(urlPrefix) ? url.slice(urlPrefix.length) : null;
+export const fileUrlOf = async (fileable: TFileable) => {
+    const file = await findFileOf(fileable);
+    return file ? fileUrl(file.id) : null;
+};
 
 export const saveImage = async (fileable: TFileable, file: File) => {
     const bytes = new Uint8Array(await file.arrayBuffer());
@@ -61,8 +68,9 @@ export const readStoredFile = async (id: string) => {
     return { data, type: file.type };
 };
 
-export const deleteFile = async (id: string | null, fileable: TFileable) => {
-    if (!id) return;
-    const file = await deleteFileOf(id, fileable);
-    if (file) await unlink(join(filesDir, file.name)).catch(() => {});
+export const deleteFilesFor = async (fileable: TFileable, exceptId?: string) => {
+    const deleted = await deleteFilesOf(fileable, exceptId);
+    await Promise.all(
+        deleted.map((file) => unlink(join(filesDir, file.name)).catch(() => {})),
+    );
 };

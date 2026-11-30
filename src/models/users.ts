@@ -27,7 +27,3 @@ export const updateUserProfile = async (
 ) => {
     await db.update(users).set(profile).where(eq(users.id, id));
 };
-
-export const updateUserImage = async (id: string, image: string | null) => {
-    await db.update(users).set({ image }).where(eq(users.id, id));
-};

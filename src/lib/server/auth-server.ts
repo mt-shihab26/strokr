@@ -113,6 +113,7 @@ export const authServer = betterAuth({
             create: {
                 before: async (user) => {
                     await checkUsername(user.name);
+                    return { data: { ...user, image: null } };
                 },
             },
             update: {
