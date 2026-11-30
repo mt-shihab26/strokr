@@ -7,12 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 import { Keyboard } from "@/components/screens/account/profile/keyboard";
+import { ProgressRing } from "@/components/screens/account/profile/progress-ring";
 import { Stat } from "@/components/screens/account/profile/stat";
-
-export const Route = createFileRoute("/_account/profile/")({
-    head: () => ({ meta: [{ title: "Profile — strokr" }] }),
-    component: Profile,
-});
 
 const activity = Array.from({ length: 26 * 7 }, (_, index) =>
     Math.max(0, Math.round(Math.sin(index * 0.37) * 3 + Math.cos(index * 0.11) * 2)),
@@ -49,6 +45,11 @@ const sectionTitleClassName =
     "font-sans text-sm font-medium tracking-normal text-ink-200 normal-case";
 
 const weakKeys = { e: 0.8, r: 0.5, o: 0.45, t: 0.3, i: 0.2, n: 0.15, b: 0.6, ";": 0.1, m: 0.35 };
+
+export const Route = createFileRoute("/_account/profile/")({
+    head: () => ({ meta: [{ title: "Profile — strokr" }] }),
+    component: Profile,
+});
 
 function Profile() {
     const user = Route.useRouteContext().user!;
@@ -112,36 +113,19 @@ function Profile() {
                     </div>
                 </Card>
                 <Card className="flex-row items-center gap-4 rounded-2xl border border-ink-900 bg-ink-900/40 p-5 ring-0">
-                    <svg viewBox="0 0 36 36" className="size-16 -rotate-90">
-                        <circle
-                            cx="18"
-                            cy="18"
-                            r="15"
-                            fill="none"
-                            stroke="var(--ink-800)"
-                            strokeWidth="4"
-                        />
-                        <circle
-                            pathLength="1"
-                            cx="18"
-                            cy="18"
-                            r="15"
-                            fill="none"
-                            stroke="var(--primary)"
-                            strokeWidth="4"
-                            strokeLinecap="round"
-                            strokeDasharray="0.7 1"
-                        />
-                    </svg>
+                    <ProgressRing value={0.7} className="size-16" />
                     <div>
                         <p className="text-sm text-ink-100">Today's goal</p>
                         <p className="font-mono text-xs text-ink-500">7 of 10 minutes</p>
-                        <a
-                            href="/"
-                            className="mt-2 inline-block text-xs text-primary hover:underline"
+                        <Button
+                            variant="link"
+                            size="xs"
+                            nativeButton={false}
+                            render={<a href="/" />}
+                            className="mt-2 h-auto px-0 text-xs font-normal tracking-normal normal-case no-underline hover:underline"
                         >
                             Finish it →
-                        </a>
+                        </Button>
                     </div>
                 </Card>
                 <a href="/achievements" className="group">
