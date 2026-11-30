@@ -9,7 +9,7 @@ import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/componen
 import { Keyboard } from "@/components/screens/account/profile/keyboard";
 import { Stat } from "@/components/screens/account/profile/stat";
 
-export const Route = createFileRoute("/_account/profile")({
+export const Route = createFileRoute("/_account/profile/")({
     head: () => ({ meta: [{ title: "Profile — strokr" }] }),
     component: Profile,
 });

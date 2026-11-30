@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as InfoRouteRouteImport } from './routes/_info/route'
-import { Route as AccountProfileRouteImport } from './routes/_account/profile'
 import { Route as AuthForgotPasswordRouteImport } from './routes/_auth/forgot-password'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthSignupRouteImport } from './routes/_auth/signup'
@@ -21,6 +20,8 @@ import { Route as InfoPrivacyRouteImport } from './routes/_info/privacy'
 import { Route as InfoSitemapRouteImport } from './routes/_info/sitemap'
 import { Route as InfoSitemapDotxmlRouteImport } from './routes/_info/sitemap[.]xml'
 import { Route as InfoTermsRouteImport } from './routes/_info/terms'
+import { Route as AccountProfileIndexRouteImport } from './routes/_account/profile/index'
+import { Route as AccountProfileEditRouteImport } from './routes/_account/profile/edit'
 import { Route as AuthResetPasswordTokenRouteImport } from './routes/_auth/reset-password.$token'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
@@ -31,11 +32,6 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const InfoRouteRoute = InfoRouteRouteImport.update({
   id: '/_info',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountProfileRoute = AccountProfileRouteImport.update({
-  id: '/_account/profile',
-  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
@@ -83,6 +79,16 @@ const InfoTermsRoute = InfoTermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => InfoRouteRoute,
 } as any)
+const AccountProfileIndexRoute = AccountProfileIndexRouteImport.update({
+  id: '/_account/profile/',
+  path: '/profile/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountProfileEditRoute = AccountProfileEditRouteImport.update({
+  id: '/_account/profile/edit',
+  path: '/profile/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthResetPasswordTokenRoute = AuthResetPasswordTokenRouteImport.update({
   id: '/_auth/reset-password/$token',
   path: '/reset-password/$token',
@@ -96,7 +102,6 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/profile': typeof AccountProfileRoute
   '/forgot-password': typeof AuthForgotPasswordRoute
   '/login': typeof AuthLoginRoute
   '/signup': typeof AuthSignupRoute
@@ -106,12 +111,13 @@ export interface FileRoutesByFullPath {
   '/sitemap': typeof InfoSitemapRoute
   '/sitemap.xml': typeof InfoSitemapDotxmlRoute
   '/terms': typeof InfoTermsRoute
+  '/profile/edit': typeof AccountProfileEditRoute
   '/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/profile/': typeof AccountProfileIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/profile': typeof AccountProfileRoute
   '/forgot-password': typeof AuthForgotPasswordRoute
   '/login': typeof AuthLoginRoute
   '/signup': typeof AuthSignupRoute
@@ -121,14 +127,15 @@ export interface FileRoutesByTo {
   '/sitemap': typeof InfoSitemapRoute
   '/sitemap.xml': typeof InfoSitemapDotxmlRoute
   '/terms': typeof InfoTermsRoute
+  '/profile/edit': typeof AccountProfileEditRoute
   '/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/profile': typeof AccountProfileIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_info': typeof InfoRouteRouteWithChildren
-  '/_account/profile': typeof AccountProfileRoute
   '/_auth/forgot-password': typeof AuthForgotPasswordRoute
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/signup': typeof AuthSignupRoute
@@ -138,14 +145,15 @@ export interface FileRoutesById {
   '/_info/sitemap': typeof InfoSitemapRoute
   '/_info/sitemap.xml': typeof InfoSitemapDotxmlRoute
   '/_info/terms': typeof InfoTermsRoute
+  '/_account/profile/edit': typeof AccountProfileEditRoute
   '/_auth/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_account/profile/': typeof AccountProfileIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/profile'
     | '/forgot-password'
     | '/login'
     | '/signup'
@@ -155,12 +163,13 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/sitemap.xml'
     | '/terms'
+    | '/profile/edit'
     | '/reset-password/$token'
     | '/api/auth/$'
+    | '/profile/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/profile'
     | '/forgot-password'
     | '/login'
     | '/signup'
@@ -170,13 +179,14 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/sitemap.xml'
     | '/terms'
+    | '/profile/edit'
     | '/reset-password/$token'
     | '/api/auth/$'
+    | '/profile'
   id:
     | '__root__'
     | '/'
     | '/_info'
-    | '/_account/profile'
     | '/_auth/forgot-password'
     | '/_auth/login'
     | '/_auth/signup'
@@ -186,20 +196,23 @@ export interface FileRouteTypes {
     | '/_info/sitemap'
     | '/_info/sitemap.xml'
     | '/_info/terms'
+    | '/_account/profile/edit'
     | '/_auth/reset-password/$token'
     | '/api/auth/$'
+    | '/_account/profile/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   InfoRouteRoute: typeof InfoRouteRouteWithChildren
-  AccountProfileRoute: typeof AccountProfileRoute
   AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
   AuthLoginRoute: typeof AuthLoginRoute
   AuthSignupRoute: typeof AuthSignupRoute
   AuthVerifyEmailRoute: typeof AuthVerifyEmailRoute
+  AccountProfileEditRoute: typeof AccountProfileEditRoute
   AuthResetPasswordTokenRoute: typeof AuthResetPasswordTokenRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  AccountProfileIndexRoute: typeof AccountProfileIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -216,13 +229,6 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof InfoRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_account/profile': {
-      id: '/_account/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof AccountProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth/forgot-password': {
@@ -288,6 +294,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InfoTermsRouteImport
       parentRoute: typeof InfoRouteRoute
     }
+    '/_account/profile/': {
+      id: '/_account/profile/'
+      path: '/profile'
+      fullPath: '/profile/'
+      preLoaderRoute: typeof AccountProfileIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_account/profile/edit': {
+      id: '/_account/profile/edit'
+      path: '/profile/edit'
+      fullPath: '/profile/edit'
+      preLoaderRoute: typeof AccountProfileEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_auth/reset-password/$token': {
       id: '/_auth/reset-password/$token'
       path: '/reset-password/$token'
@@ -328,13 +348,14 @@ const InfoRouteRouteWithChildren = InfoRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   InfoRouteRoute: InfoRouteRouteWithChildren,
-  AccountProfileRoute: AccountProfileRoute,
   AuthForgotPasswordRoute: AuthForgotPasswordRoute,
   AuthLoginRoute: AuthLoginRoute,
   AuthSignupRoute: AuthSignupRoute,
   AuthVerifyEmailRoute: AuthVerifyEmailRoute,
+  AccountProfileEditRoute: AccountProfileEditRoute,
   AuthResetPasswordTokenRoute: AuthResetPasswordTokenRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  AccountProfileIndexRoute: AccountProfileIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
