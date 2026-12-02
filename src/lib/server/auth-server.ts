@@ -13,11 +13,21 @@ import { usernamePattern } from "@/rules/fields";
 import { messages } from "@/rules/messages";
 import { isUsernameTaken } from "@/models/users";
 import { verificationEmail } from "@/mails/verification";
+import { changeEmailEmail } from "@/mails/change-email";
 import { resetPasswordEmail } from "@/mails/reset-password";
 
 import * as schema from "@/schemas";
 
 const httpPaths = ["/get-session", "/sign-out", "/verify-email"];
+
+const isEmailChange = (token: string) => {
+    try {
+        const payload = JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString());
+        return payload.requestType === "change-email-verification";
+    } catch {
+        return false;
+    }
+};
 
 const checkUsername = async (username: unknown, exceptId?: string) => {
     if (typeof username !== "string" || !usernamePattern.test(username)) {
@@ -50,11 +60,16 @@ export const authServer = betterAuth({
         sendOnSignUp: true,
         autoSignInAfterVerification: true,
         expiresIn: 24 * 60 * 60,
-        sendVerificationEmail: async ({ user, url }) => {
-            await enqueue("email", await verificationEmail(user.email, url));
+        sendVerificationEmail: async ({ user, url, token }) => {
+            const mail = isEmailChange(token) ? changeEmailEmail : verificationEmail;
+            await enqueue("email", await mail(user.email, url));
         },
     },
     user: {
+        changeEmail: {
+            enabled: true,
+            updateEmailWithoutVerification: true,
+        },
         fields: {
             name: "username",
             createdAt: "created_at",

@@ -23,3 +23,6 @@ const monthYearFormat = new Intl.DateTimeFormat("en-US", {
 export const formatMonthYear = (date: Date) => {
     return monthYearFormat.format(date);
 };
+
+export const minute = 60_000;
+export const hour = 60 * minute;
