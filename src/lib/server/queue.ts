@@ -4,6 +4,7 @@ import {
     insertJob,
     markJobDone,
     markJobFailed,
+    purgeFinishedJobs,
     recoverStuckJobs,
 } from "@/models/jobs";
 
@@ -18,8 +19,10 @@ const handlers: { [K in keyof TJobs]: (payload: TJobs[K]) => Promise<void> } = {
 const maxAttempts = 5;
 const pollIntervalMs = 2000;
 const stuckAfterMs = 5 * 60 * 1000;
+const purgeIntervalMs = 60 * 60 * 1000;
+const keepFinishedMs = 24 * 60 * 60 * 1000;
 
-const retryDelayMs = (attempts: number) => 30_000 * 4 ** (attempts - 1);
+const retryDelayMs = (attempts: number) => 30_000 * 2 ** (attempts - 1);
 
 export const enqueue = async <K extends keyof TJobs>(type: K, payload: TJobs[K]) => {
     const job = await insertJob(type, payload);
@@ -78,6 +81,13 @@ export const startWorker = () => {
         }
     };
 
+    const purge = () =>
+        purgeFinishedJobs(new Date(Date.now() - keepFinishedMs)).catch((error) =>
+            console.error("[queue] purge error", error),
+        );
+
     void recoverStuckJobs(new Date(Date.now() - stuckAfterMs)).then(tick);
+    void purge();
     setInterval(() => void tick(), pollIntervalMs).unref();
+    setInterval(() => void purge(), purgeIntervalMs).unref();
 };

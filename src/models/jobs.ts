@@ -1,4 +1,4 @@
-import { and, eq, lte, sql } from "drizzle-orm";
+import { and, eq, inArray, lte, sql } from "drizzle-orm";
 import { db } from "@/lib/server/db";
 import { jobs } from "@/schemas";
 
@@ -37,4 +37,10 @@ export const recoverStuckJobs = async (before: Date) => {
         .update(jobs)
         .set({ status: "pending" })
         .where(and(eq(jobs.status, "running"), lte(jobs.updated_at, before)));
+};
+
+export const purgeFinishedJobs = async (before: Date) => {
+    await db
+        .delete(jobs)
+        .where(and(inArray(jobs.status, ["done", "failed"]), lte(jobs.updated_at, before)));
 };

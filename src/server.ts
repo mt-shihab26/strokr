@@ -16,7 +16,7 @@ startWorker();
 export default createServerEntry({
     async fetch(request) {
         const length = request.headers.get("content-length");
-        if (request.headers.has("transfer-encoding") && !length) {
+        if (request.body && !length) {
             return new Response("Length required", { status: 411 });
         }
         if (Number(length) > maxBodySize) {

@@ -7,3 +7,5 @@ export const dbFileName = ".data/db/data.sqlite";
 mkdirSync(dirname(dbFileName), { recursive: true });
 
 export const db = drizzle(dbFileName);
+
+db.$client.exec("PRAGMA foreign_keys = ON");

@@ -38,7 +38,12 @@ function ForgotPassword() {
 
         setPending(true);
         try {
-            await forgotPassword({ data: input });
+            const result = await forgotPassword({ data: input });
+            if (!result.ok) {
+                setError(result.errors.email);
+                setFormError(result.errors.form);
+                return;
+            }
             setSent(true);
         } catch {
             setFormError(messages.somethingWentWrong);

@@ -136,14 +136,19 @@ export const authServer = betterAuth({
             },
             update: {
                 before: async (user, ctx) => {
-                    if (user.email !== undefined && (await findUserIdByEmail(user.email))) {
+                    const sessionUserId = ctx?.context.session?.user.id;
+                    const ownerId =
+                        user.email === undefined ? undefined : await findUserIdByEmail(user.email);
+                    if (ownerId && ownerId !== sessionUserId) {
                         if (ctx?.path === "/verify-email") {
-                            throw ctx.redirect(`${ctx.query?.callbackURL ?? "/"}?error=EMAIL_TAKEN`);
+                            const url = new URL(ctx.query?.callbackURL ?? "/", envServer.APP_URL);
+                            url.searchParams.set("error", "EMAIL_TAKEN");
+                            throw ctx.redirect(url.toString());
                         }
                         throw new APIError("BAD_REQUEST", { message: messages.emailTaken });
                     }
                     if (user.name === undefined) return;
-                    await checkUsername(user.name, ctx?.context.session?.user.id);
+                    await checkUsername(user.name, sessionUserId);
                 },
             },
             delete: {

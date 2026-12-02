@@ -11,7 +11,8 @@ import { AuthLayout } from "@/components/layouts/auth-layout";
 export const Route = createFileRoute("/_auth/verify-email")({
     validateSearch: z.object({ error: z.string().optional() }),
     beforeLoad: ({ context }) => {
-        if (!context.user || context.user.email_verified) throw redirect({ to: "/" });
+        if (!context.user) throw redirect({ to: "/login" });
+        if (context.user.email_verified) throw redirect({ to: "/" });
         return { user: context.user };
     },
     head: () => ({ meta: [{ title: "Verify email — strokr" }] }),
@@ -46,7 +47,11 @@ function VerifyEmail() {
         setNotice(undefined);
         setCooldown(resendCooldown);
         try {
-            await resendVerification();
+            const result = await resendVerification();
+            if (!result.ok) {
+                setError(result.errors.form);
+                return;
+            }
             setNotice("We sent you a new link.");
         } catch {
             setCooldown(0);

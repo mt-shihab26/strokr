@@ -48,6 +48,8 @@ export const Route = createFileRoute("/_account/profile/edit")({
 });
 
 function ProfileEdit() {
+    const { user } = Route.useRouteContext();
+
     return (
         <>
             <div>
@@ -190,14 +192,14 @@ function ProfileEdit() {
                                             Delete your account?
                                         </AlertDialogTitle>
                                         <AlertDialogDescription className="text-sm text-ink-400">
-                                            Your profile, 128 tests, achievements and leaderboard
+                                            Your profile, tests, achievements and leaderboard
                                             entries will be removed for good.
                                         </AlertDialogDescription>
                                     </AlertDialogHeader>
                                     <Label className="flex-col items-stretch gap-1.5 text-sm font-normal tracking-normal text-ink-400 normal-case select-auto">
                                         <span>
                                             Type{" "}
-                                            <span className="font-mono text-ink-100">shihab</span>{" "}
+                                            <span className="font-mono text-ink-100">{user.username}</span>{" "}
                                             to confirm
                                         </span>
                                         <Input
