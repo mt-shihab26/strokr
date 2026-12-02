@@ -20,10 +20,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { GitHubIcon } from "@/components/icons/github-icon";
 import { Profile } from "@/components/screens/account/profile/edit/profile";
 import { Account } from "@/components/screens/account/profile/edit/account";
+import { Privacy } from "@/components/screens/account/profile/edit/privacy";
 
 const sections = [
     ["profile", "Profile"],
@@ -31,12 +31,6 @@ const sections = [
     ["privacy", "Privacy"],
     ["connections", "Connections"],
     ["danger", "Delete account"],
-];
-
-const privacyRows: [string, string, boolean][] = [
-    ["Show me on the leaderboard", "Your best scores appear in public rankings.", true],
-    ["Public profile", "Anyone with the link can see your stats.", true],
-    ["Show typing history", "Let others see your past tests, not just your bests.", false],
 ];
 
 export const Route = createFileRoute("/_account/profile/edit")({
@@ -84,34 +78,7 @@ function ProfileEdit() {
                 <div className="flex flex-col gap-6">
                     <Profile />
                     <Account />
-
-                    <Card
-                        id="privacy"
-                        className="scroll-mt-28 gap-0 border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0"
-                    >
-                        <CardHeader className="px-0">
-                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">
-                                Privacy
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent className="mt-6 flex flex-col gap-4 px-0">
-                            {privacyRows.map(([label, hint, on]) => (
-                                <Label
-                                    key={label}
-                                    className="cursor-pointer justify-between gap-4 font-normal tracking-normal normal-case select-auto"
-                                >
-                                    <span>
-                                        <span className="block text-sm text-ink-100">{label}</span>
-                                        <span className="block text-xs text-ink-500">{hint}</span>
-                                    </span>
-                                    <Switch
-                                        defaultChecked={on}
-                                        className="h-5 w-9 data-checked:border-primary data-checked:bg-primary data-unchecked:border-ink-800 data-unchecked:bg-ink-800"
-                                    />
-                                </Label>
-                            ))}
-                        </CardContent>
-                    </Card>
+                    <Privacy />
 
                     <Card
                         id="connections"
@@ -199,7 +166,9 @@ function ProfileEdit() {
                                     <Label className="flex-col items-stretch gap-1.5 text-sm font-normal tracking-normal text-ink-400 normal-case select-auto">
                                         <span>
                                             Type{" "}
-                                            <span className="font-mono text-ink-100">{user.username}</span>{" "}
+                                            <span className="font-mono text-ink-100">
+                                                {user.username}
+                                            </span>{" "}
                                             to confirm
                                         </span>
                                         <Input
