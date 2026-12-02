@@ -27,7 +27,7 @@ export const LogoWideIcon: TIcon = ({ className, ...props }) => {
             >
                 strok<tspan fill="var(--primary)">r</tspan>
             </text>
-            <rect x={115} y={8} width="2.5" height={17} rx="1.25" fill="var(--primary)" />
+            <rect x={115} y={8} width="2.5" height={17} fill="var(--primary)" />
         </svg>
     );
 };
