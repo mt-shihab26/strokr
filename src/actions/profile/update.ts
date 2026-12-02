@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { authMiddleware } from "@/middlewares/auth";
+import { authMiddleware } from "@/middlewares/auth-middleware";
 import { isRateLimited, minute } from "@/lib/server/rate-limit";
 import { isUsernameTaken, updateUserProfile } from "@/models/users";
 import { profileSchema, type TProfileInput } from "@/rules/profile";

@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { authMiddleware } from "@/middlewares/auth";
+import { authMiddleware } from "@/middlewares/auth-middleware";
 import { deleteFilesFor, saveImage } from "@/lib/server/files";
 import { isRateLimited, minute } from "@/lib/server/rate-limit";
 import { maxImageSize, type TPhotoInput } from "@/rules/photo";

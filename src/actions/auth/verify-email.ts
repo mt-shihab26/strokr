@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
-import { authMiddleware } from "@/middlewares/auth";
+import { authMiddleware } from "@/middlewares/auth-middleware";
 import { authServer } from "@/lib/server/auth-server";
 import { hour, isRateLimited, minute } from "@/lib/server/rate-limit";
 

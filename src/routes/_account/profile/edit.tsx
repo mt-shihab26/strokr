@@ -14,6 +14,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { cn } from "@/lib/utils";
 import { accessPrivate } from "@/lib/access";
+import { getPasswordUpdatedAt } from "@/actions/profile/password";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -41,6 +42,7 @@ const privacyRows: [string, string, boolean][] = [
 export const Route = createFileRoute("/_account/profile/edit")({
     validateSearch: z.object({ error: z.string().optional() }),
     beforeLoad: accessPrivate,
+    loader: async () => ({ passwordUpdatedAt: await getPasswordUpdatedAt() }),
     head: () => ({ meta: [{ title: "Edit profile — strokr" }] }),
     component: ProfileEdit,
 });
