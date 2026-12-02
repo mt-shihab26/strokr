@@ -21,6 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { GitHubIcon } from "@/components/icons/github-icon";
 import { Profile } from "@/components/screens/account/profile/edit/profile";
+import { Account } from "@/components/screens/account/profile/edit/account";
 
 const sections = [
     ["profile", "Profile"],
@@ -28,12 +29,6 @@ const sections = [
     ["privacy", "Privacy"],
     ["connections", "Connections"],
     ["danger", "Delete account"],
-];
-
-const accountRows = [
-    ["Email", "shihab@example.com · verified", "Change"],
-    ["Password", "Last changed 3 months ago", "Update"],
-    ["Two-factor authentication", "Not set up", "Enable"],
 ];
 
 const privacyRows: [string, string, boolean][] = [
@@ -82,37 +77,7 @@ function ProfileEdit() {
                 </nav>
                 <div className="flex flex-col gap-6">
                     <Profile />
-
-                    <Card
-                        id="account"
-                        className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0"
-                    >
-                        <CardHeader className="px-0">
-                            <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">
-                                Account
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent className="mt-6 divide-y divide-ink-900 px-0">
-                            {accountRows.map(([label, value, action]) => (
-                                <div
-                                    key={label}
-                                    className="flex flex-wrap items-center justify-between gap-3 py-4 first:pt-0 last:pb-0"
-                                >
-                                    <div>
-                                        <p className="text-sm text-ink-100">{label}</p>
-                                        <p className="text-xs text-ink-500">{value}</p>
-                                    </div>
-                                    <Button
-                                        variant="outline"
-                                        size="xs"
-                                        className="h-auto rounded-lg border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
-                                    >
-                                        {action}
-                                    </Button>
-                                </div>
-                            ))}
-                        </CardContent>
-                    </Card>
+                    <Account />
 
                     <Card
                         id="privacy"
