@@ -1,4 +1,4 @@
-import { useLocation, useRouteContext } from "@tanstack/react-router";
+import { Link, useLocation, useRouteContext } from "@tanstack/react-router";
 
 export const VerifyEmailBar = () => {
     const { pathname } = useLocation();
@@ -15,12 +15,12 @@ export const VerifyEmailBar = () => {
                 Verify <span className="font-medium text-ink-100">{user.email}</span> to save your
                 results and join the leaderboard.
             </span>
-            <a
-                href="/verify-email"
+            <Link
+                to="/verify-email"
                 className="font-medium text-ink-100 underline decoration-warning underline-offset-2 hover:decoration-2"
             >
                 Verify now
-            </a>
+            </Link>
         </div>
     );
 };

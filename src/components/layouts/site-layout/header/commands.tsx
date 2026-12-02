@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/command";
 
 import { useEffect, useState } from "react";
-import { useRouteContext } from "@tanstack/react-router";
+import { useNavigate, useRouteContext } from "@tanstack/react-router";
 import { useLogout } from "@/hooks/use-logout";
 import { Tip, focusTip } from "./tip";
 import { setTheme, themes } from "@/lib/themes";
@@ -61,6 +61,7 @@ const commandGroups: {
 export const Commands = () => {
     const [open, setOpen] = useState<boolean>(false);
     const { user } = useRouteContext({ from: "__root__" });
+    const navigate = useNavigate();
     const logout = useLogout();
 
     const groups = user
@@ -136,7 +137,10 @@ export const Commands = () => {
                                         data-set-theme={item.theme}
                                         onSelect={() => {
                                             if (item.theme) setTheme(item.theme);
-                                            if (item.href) window.location.assign(item.href);
+                                            if (item.href) {
+                                                setOpen(false);
+                                                void navigate({ href: item.href });
+                                            }
                                             if (item.logout) {
                                                 setOpen(false);
                                                 void logout();

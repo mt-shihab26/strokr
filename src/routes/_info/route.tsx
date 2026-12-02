@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 const tabs = [
@@ -24,9 +24,9 @@ function InfoLayout() {
                 {tabs.map((tab) => {
                     const active = tab.href === pathname;
                     return (
-                        <a
+                        <Link
                             key={tab.href}
-                            href={tab.href}
+                            to={tab.href}
                             aria-current={active ? "page" : undefined}
                             className={cn(
                                 "rounded-lg px-4 py-1.5",
@@ -36,7 +36,7 @@ function InfoLayout() {
                             )}
                         >
                             {tab.label}
-                        </a>
+                        </Link>
                     );
                 })}
             </nav>

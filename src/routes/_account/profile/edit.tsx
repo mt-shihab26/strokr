@@ -10,7 +10,7 @@ import {
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { accessPrivate } from "@/lib/access";
 
@@ -52,9 +52,9 @@ function ProfileEdit() {
     return (
         <>
             <div>
-                <a href="/profile" className="text-sm text-ink-500 hover:text-ink-200">
+                <Link to="/profile" className="text-sm text-ink-500 hover:text-ink-200">
                     ← Back to profile
-                </a>
+                </Link>
                 <h1 className="mt-2 text-2xl font-semibold text-ink-100">Edit profile</h1>
             </div>
             <div className="grid items-start gap-8 lg:grid-cols-[12rem_1fr]">

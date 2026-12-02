@@ -6,7 +6,7 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-import { useLocation, useRouteContext } from "@tanstack/react-router";
+import { Link, useLocation, useRouteContext } from "@tanstack/react-router";
 import { cn, getInitials } from "@/lib/utils";
 import { useLogout } from "@/hooks/use-logout";
 
@@ -24,12 +24,12 @@ export const Profile = () => {
 
     if (!user) {
         return (
-            <a
-                href="/login"
+            <Link
+                to="/login"
                 className="rounded-lg px-3 py-1.5 text-sm text-ink-300 hover:bg-ink-900 hover:text-ink-100"
             >
                 Sign in
-            </a>
+            </Link>
         );
     }
 
@@ -63,13 +63,13 @@ export const Profile = () => {
                 </div>
                 <DropdownMenuSeparator className="my-1 bg-ink-800" />
                 <DropdownMenuItem
-                    onClick={() => window.location.assign("/profile")}
+                    render={<Link to="/profile" />}
                     className={itemClassName}
                 >
                     Profile
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                    onClick={() => window.location.assign("/settings")}
+                    render={<Link to={"/settings" as string} />}
                     className={itemClassName}
                 >
                     Settings

@@ -2,7 +2,7 @@ import { accessGuest } from "@/lib/access";
 import type { SubmitEvent } from "react";
 import type { TSignupErrors, TSignupInput } from "@/rules/signup";
 
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { cn, getText } from "@/lib/utils";
 import { signup } from "@/actions/auth/signup";
@@ -94,10 +94,7 @@ function Signup() {
                         value={password}
                         onChange={(event) => setPassword(event.target.value)}
                         error={
-                            errors.password ??
-                            (tooShort
-                                ? messages.passwordTooShort
-                                : undefined)
+                            errors.password ?? (tooShort ? messages.passwordTooShort : undefined)
                         }
                     />
                     <div className="flex gap-1">
@@ -134,21 +131,21 @@ function Signup() {
                 </Button>
                 <p className="text-center text-xs text-ink-600">
                     By signing up you agree to the{" "}
-                    <a href="/terms" className="underline hover:text-ink-300">
+                    <Link to="/terms" className="underline hover:text-ink-300">
                         terms
-                    </a>{" "}
+                    </Link>{" "}
                     and{" "}
-                    <a href="/privacy" className="underline hover:text-ink-300">
+                    <Link to="/privacy" className="underline hover:text-ink-300">
                         privacy policy
-                    </a>
+                    </Link>
                     .
                 </p>
             </form>
             <p className="mt-6 text-center text-sm text-ink-500">
                 Already have one?{" "}
-                <a href="/login" className="text-primary hover:underline">
+                <Link to="/login" className="text-primary hover:underline">
                     Sign in
-                </a>
+                </Link>
             </p>
         </AuthLayout>
     );

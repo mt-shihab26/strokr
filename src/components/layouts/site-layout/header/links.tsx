@@ -1,4 +1,4 @@
-import { useLocation } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Tip, focusTip } from "./tip";
 import { cn } from "@/lib/utils";
 import { headerLinks } from "@/lib/links";
@@ -11,9 +11,9 @@ export const Links = () => {
             {headerLinks.map((link) => {
                 const active = link.href === pathname;
                 return (
-                    <a
+                    <Link
                         key={link.href}
-                        href={link.href}
+                        to={link.href}
                         aria-label={link.label}
                         aria-current={active ? "page" : undefined}
                         className={cn(
@@ -28,7 +28,7 @@ export const Links = () => {
                             <span className="absolute -bottom-0.5 h-0.5 w-4 rounded-full bg-primary" />
                         )}
                         <Tip className={focusTip}>{link.label}</Tip>
-                    </a>
+                    </Link>
                 );
             })}
         </nav>

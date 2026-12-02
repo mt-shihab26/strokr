@@ -2,7 +2,7 @@ import { accessGuest } from "@/lib/access";
 import type { SubmitEvent } from "react";
 import type { TResetPasswordErrors } from "@/rules/reset-password";
 
-import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { cn, getText } from "@/lib/utils";
 import { getStrength, isTooShort, minPasswordLength, strengthColors } from "@/lib/password";
@@ -87,10 +87,7 @@ function ResetPassword() {
                         value={password}
                         onChange={(event) => setPassword(event.target.value)}
                         error={
-                            errors.password ??
-                            (tooShort
-                                ? messages.passwordTooShort
-                                : undefined)
+                            errors.password ?? (tooShort ? messages.passwordTooShort : undefined)
                         }
                     />
                     <div className="flex gap-1">
@@ -118,9 +115,9 @@ function ResetPassword() {
                 {errors.form && (
                     <p role="alert" className="text-center text-xs text-rose-400">
                         {errors.form}{" "}
-                        <a href="/forgot-password" className="text-primary hover:underline">
+                        <Link to="/forgot-password" className="text-primary hover:underline">
                             Get a new link
-                        </a>
+                        </Link>
                     </p>
                 )}
                 <Button
@@ -132,9 +129,9 @@ function ResetPassword() {
                 </Button>
             </form>
             <p className="mt-6 text-center text-sm text-ink-500">
-                <a href="/login" className="text-primary hover:underline">
+                <Link to="/login" className="text-primary hover:underline">
                     ← Back to sign in
-                </a>
+                </Link>
             </p>
         </AuthLayout>
     );

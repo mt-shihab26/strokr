@@ -1,4 +1,4 @@
-import { useRouteContext } from "@tanstack/react-router";
+import { Link, useRouteContext } from "@tanstack/react-router";
 import { footerLinks, githubUrl } from "@/lib/links";
 
 import { GitHubIcon } from "@/components/icons/github-icon";
@@ -14,9 +14,9 @@ export const Footer = () => {
                 {footerLinks
                     .filter((link) => !(user && "guest" in link))
                     .map((link) => (
-                        <a key={link.href} href={link.href} className="hover:text-ink-300">
+                        <Link key={link.href} to={link.href} className="hover:text-ink-300">
                             {link.label}
-                        </a>
+                        </Link>
                     ))}
                 <a href={githubUrl} aria-label="GitHub" className="hover:text-ink-300">
                     <GitHubIcon className="size-4" fill="currentColor" />

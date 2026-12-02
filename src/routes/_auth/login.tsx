@@ -2,7 +2,7 @@ import { accessGuest } from "@/lib/access";
 import type { SubmitEvent } from "react";
 import type { TLoginErrors, TLoginInput } from "@/rules/login";
 
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { getText } from "@/lib/utils";
 import { login } from "@/actions/auth/login";
@@ -96,9 +96,9 @@ function Login() {
             </form>
             <p className="mt-6 text-center text-sm text-ink-500">
                 No account?{" "}
-                <a href="/signup" className="text-primary hover:underline">
+                <Link to="/signup" className="text-primary hover:underline">
                     Sign up
-                </a>
+                </Link>
             </p>
         </AuthLayout>
     );

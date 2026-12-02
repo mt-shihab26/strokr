@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 export const NotFound = () => {
     return (
         <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
@@ -8,12 +9,12 @@ export const NotFound = () => {
                     This page doesn't exist. Your fingers may have slipped.
                 </p>
             </div>
-            <a
-                href="/"
+            <Link
+                to="/"
                 className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-ink-950 hover:opacity-90"
             >
                 Back to the test
-            </a>
+            </Link>
         </div>
     );
 };

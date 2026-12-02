@@ -1,5 +1,5 @@
 import { accessPublic } from "@/lib/access";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { sitemapGroups } from "@/lib/sitemap";
 
 export const Route = createFileRoute("/_info/sitemap")({
@@ -39,8 +39,8 @@ function Sitemap() {
                         <ul className="flex flex-col">
                             {group.links.map((link) => (
                                 <li key={link.href}>
-                                    <a
-                                        href={link.href}
+                                    <Link
+                                        to={link.href}
                                         className="group flex items-center justify-between gap-4 rounded-lg px-3 py-2.5 hover:bg-ink-900"
                                     >
                                         <span>
@@ -54,7 +54,7 @@ function Sitemap() {
                                         <span className="text-ink-700 group-hover:text-primary">
                                             →
                                         </span>
-                                    </a>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>

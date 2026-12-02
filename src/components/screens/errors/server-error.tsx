@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 export const ServerError = () => {
     return (
         <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
@@ -10,12 +11,12 @@ export const ServerError = () => {
                 </p>
             </div>
             <div className="flex gap-2">
-                <a
-                    href="/"
+                <Link
+                    to="/"
                     className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-ink-950 hover:opacity-90"
                 >
                     Try again
-                </a>
+                </Link>
                 <a
                     href="https://github.com/mt-shihab26/strokr/issues"
                     className="rounded-lg border border-ink-800 px-4 py-2 text-sm text-ink-300 hover:bg-ink-900"

@@ -1,7 +1,7 @@
 import { accessGuest } from "@/lib/access";
 import type { SubmitEvent } from "react";
 
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { getText } from "@/lib/utils";
 import { forgotPassword } from "@/actions/auth/forgot-password";
@@ -89,9 +89,9 @@ function ForgotPassword() {
                 </div>
             )}
             <p className="mt-6 text-center text-sm text-ink-500">
-                <a href="/login" className="text-primary hover:underline">
+                <Link to="/login" className="text-primary hover:underline">
                     ← Back to sign in
-                </a>
+                </Link>
             </p>
         </AuthLayout>
     );

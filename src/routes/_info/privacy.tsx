@@ -1,5 +1,5 @@
 import { accessPublic } from "@/lib/access";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { issuesUrl } from "@/lib/links";
 
 import { ProseLayout } from "@/components/layouts/prose-layout";
@@ -41,9 +41,13 @@ function Privacy() {
                     body: [
                         <>
                             You can export or delete all your data from{" "}
-                            <a href="/profile-edit#danger" className="text-primary hover:underline">
+                            <Link
+                                to="/profile/edit"
+                                hash="danger"
+                                className="text-primary hover:underline"
+                            >
                                 account settings
-                            </a>{" "}
+                            </Link>{" "}
                             at any time.
                         </>,
                     ],

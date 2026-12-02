@@ -1,5 +1,5 @@
 import { accessPrivate } from "@/lib/access";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { cn, formatMonthYear, getInitials } from "@/lib/utils";
 
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar";
@@ -69,7 +69,7 @@ function Profile() {
                     variant="outline"
                     size="sm"
                     nativeButton={false}
-                    render={<a href="/profile/edit" />}
+                    render={<Link to="/profile/edit" />}
                     className="rounded-md border-ink-800 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                 >
                     Edit profile
@@ -117,14 +117,14 @@ function Profile() {
                             variant="link"
                             size="xs"
                             nativeButton={false}
-                            render={<a href="/" />}
+                            render={<Link to="/" />}
                             className="mt-2 h-auto px-0 text-xs font-normal tracking-normal normal-case no-underline hover:underline"
                         >
                             Finish it →
                         </Button>
                     </div>
                 </Card>
-                <a href="/achievements" className="group">
+                <Link to={"/achievements" as string} className="group">
                     <Card className="h-full flex-row items-center gap-4 rounded-2xl border border-ink-900 bg-ink-900/40 p-5 ring-0 group-hover:border-ink-800">
                         <AvatarGroup className="*:data-[slot=avatar]:ring-ink-950">
                             {badges.map((badge) => (
@@ -140,7 +140,7 @@ function Profile() {
                             <p className="text-xs text-ink-500">6 of 12 unlocked →</p>
                         </div>
                     </Card>
-                </a>
+                </Link>
             </section>
 
             <section>
@@ -212,7 +212,7 @@ function Profile() {
                             variant="link"
                             size="xs"
                             nativeButton={false}
-                            render={<a href="/practice" />}
+                            render={<Link to={"/practice" as string} />}
                             className="h-auto px-0 text-xs font-normal tracking-normal text-ink-500 normal-case no-underline hover:text-primary hover:no-underline"
                         >
                             Practice these →

@@ -1,5 +1,5 @@
 import { accessPublic } from "@/lib/access";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { githubUrl } from "@/lib/links";
 
 import { ChartIcon } from "@/components/icons/chart-icon";
@@ -88,12 +88,12 @@ function About() {
                     keyboard.
                 </p>
                 <div className="flex gap-3">
-                    <a
-                        href="/"
+                    <Link
+                        to="/"
                         className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-ink-950 hover:opacity-90"
                     >
                         Start typing
-                    </a>
+                    </Link>
                     <a
                         href={githubUrl}
                         className="rounded-lg border border-ink-800 px-5 py-2.5 text-sm text-ink-300 hover:bg-ink-900"
