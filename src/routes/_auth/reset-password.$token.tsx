@@ -77,7 +77,7 @@ function ResetPassword() {
                 method="post"
                 noValidate
                 onSubmit={handleSubmit}
-                className="flex flex-col gap-4 rounded-2xl border border-ink-900 bg-ink-900/40 p-6 shadow-sm"
+                className="flex flex-col gap-4 border border-ink-900 bg-ink-900/40 p-6 shadow-sm"
             >
                 <div className="flex flex-col gap-2">
                     <PasswordField
@@ -95,7 +95,7 @@ function ResetPassword() {
                             <span
                                 key={index}
                                 className={cn(
-                                    "h-1 flex-1 rounded-full",
+                                    "h-1 flex-1",
                                     index < strength ? strengthColors[strength - 1] : "bg-ink-800",
                                 )}
                             />
@@ -123,7 +123,7 @@ function ResetPassword() {
                 <Button
                     type="submit"
                     disabled={pending}
-                    className="h-10 rounded-lg text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
+                    className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                 >
                     {pending ? "Updating…" : "Update password"}
                 </Button>

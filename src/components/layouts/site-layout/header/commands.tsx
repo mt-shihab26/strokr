@@ -96,7 +96,7 @@ export const Commands = () => {
             <DialogTrigger
                 aria-label="Search (ctrl + k)"
                 aria-keyshortcuts="Control+K"
-                className="group/tip relative grid size-9 cursor-pointer place-items-center rounded-lg text-ink-500 hover:bg-ink-900 hover:text-ink-100"
+                className="group/tip relative grid size-9 cursor-pointer place-items-center text-ink-500 hover:bg-ink-900 hover:text-ink-100"
             >
                 <SearchIcon className="size-4.5" stroke="currentColor" />
                 <Tip className={focusTip}>
@@ -109,7 +109,7 @@ export const Commands = () => {
             <DialogContent
                 showCloseButton={false}
                 overlayClassName="bg-ink-950/80 backdrop-blur-sm"
-                className="top-[15vh] block w-[calc(100%-2rem)] max-w-lg translate-y-0 gap-0 overflow-hidden rounded-xl border border-ink-800 bg-ink-900 p-0 text-ink-300 shadow-2xl ring-0 sm:max-w-lg"
+                className="top-[15vh] block w-[calc(100%-2rem)] max-w-lg translate-y-0 gap-0 overflow-hidden border border-ink-800 bg-ink-900 p-0 text-ink-300 shadow-2xl ring-0 sm:max-w-lg"
             >
                 <DialogTitle className="sr-only">Command menu</DialogTitle>
                 <Command className="bg-transparent text-ink-300">
@@ -146,7 +146,7 @@ export const Commands = () => {
                                                 void logout();
                                             }
                                         }}
-                                        className="cursor-pointer justify-between rounded-md px-2 py-2 text-left text-ink-300 in-data-[slot=dialog-content]:rounded-md data-selected:bg-ink-800 data-selected:text-ink-100"
+                                        className="cursor-pointer justify-between px-2 py-2 text-left text-ink-300 data-selected:bg-ink-800 data-selected:text-ink-100"
                                     >
                                         {item.label}
                                         <CommandShortcut className="ml-0 flex gap-1 tracking-normal">

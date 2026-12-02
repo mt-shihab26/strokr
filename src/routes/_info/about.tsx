@@ -90,13 +90,13 @@ function About() {
                 <div className="flex gap-3">
                     <Link
                         to="/"
-                        className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-ink-950 hover:opacity-90"
+                        className="bg-primary px-5 py-2.5 text-sm font-medium text-ink-950 hover:opacity-90"
                     >
                         Start typing
                     </Link>
                     <a
                         href={githubUrl}
-                        className="rounded-lg border border-ink-800 px-5 py-2.5 text-sm text-ink-300 hover:bg-ink-900"
+                        className="border border-ink-800 px-5 py-2.5 text-sm text-ink-300 hover:bg-ink-900"
                     >
                         View on GitHub
                     </a>
@@ -107,9 +107,9 @@ function About() {
                 {features.map((feature) => (
                     <div
                         key={feature.title}
-                        className="rounded-2xl border border-ink-900 bg-ink-900/30 p-6"
+                        className="border border-ink-900 bg-ink-900/30 p-6"
                     >
-                        <span className="grid size-10 place-items-center rounded-xl bg-primary/10">
+                        <span className="grid size-10 place-items-center bg-primary/10">
                             <feature.icon className="size-5 text-primary" stroke="currentColor" />
                         </span>
                         <h2 className="mt-4 font-medium text-ink-100">{feature.title}</h2>
@@ -118,7 +118,7 @@ function About() {
                 ))}
             </section>
 
-            <section className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-ink-900 bg-ink-900 md:grid-cols-4">
+            <section className="grid grid-cols-2 gap-px overflow-hidden border border-ink-900 bg-ink-900 md:grid-cols-4">
                 {numbers.map((number) => (
                     <div key={number.label} className="bg-ink-950 p-6 text-center">
                         <p className="font-mono text-3xl font-bold text-primary">{number.value}</p>
@@ -132,7 +132,7 @@ function About() {
                 {questions.map((item) => (
                     <details
                         key={item.question}
-                        className="group rounded-xl border border-ink-900 bg-ink-900/30 px-5 open:bg-ink-900/60"
+                        className="group border border-ink-900 bg-ink-900/30 px-5 open:bg-ink-900/60"
                     >
                         <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-sm text-ink-100">
                             {item.question}

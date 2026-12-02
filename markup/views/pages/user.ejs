@@ -8,18 +8,18 @@
 
     <!-- Identity -->
     <section class="flex flex-wrap items-center gap-5">
-        <span class="grid size-20 place-items-center rounded-full bg-gradient-to-br from-amber-400 to-ink-700 font-mono text-2xl font-bold text-ink-950 ring-2 ring-amber-300 ring-offset-4 ring-offset-ink-950">KE</span>
+        <span class="grid size-20 place-items-center bg-gradient-to-br from-amber-400 to-ink-700 font-mono text-2xl font-bold text-ink-950 ring-2 ring-amber-300 ring-offset-4 ring-offset-ink-950">KE</span>
         <div class="flex-1">
             <div class="flex items-center gap-2">
                 <h1 class="text-2xl font-semibold text-ink-100">kestrel</h1>
-                <span class="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs text-amber-400">#1 this week</span>
+                <span class="bg-amber-500/15 px-2 py-0.5 text-xs text-amber-400">#1 this week</span>
             </div>
             <p class="mt-1 text-sm text-ink-500">Colemak · Keychron Q1 · Joined Mar 2025 · 🇯🇵</p>
             <p class="mt-2 max-w-md text-sm text-ink-400">Switched to Colemak two years ago. Still chasing 170.</p>
         </div>
         <div class="flex gap-2">
-            <a href="race.html" class="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-ink-950 hover:opacity-90">Challenge to a race</a>
-            <button class="rounded-lg border border-ink-800 px-3 py-2 text-sm text-ink-300 hover:bg-ink-900" aria-label="Copy profile link">🔗</button>
+            <a href="race.html" class="bg-primary px-4 py-2 text-sm font-medium text-ink-950 hover:opacity-90">Challenge to a race</a>
+            <button class="border border-ink-800 px-3 py-2 text-sm text-ink-300 hover:bg-ink-900" aria-label="Copy profile link">🔗</button>
         </div>
     </section>
 
@@ -31,22 +31,22 @@
     </section>
 
     <!-- You vs them -->
-    <section class="rounded-2xl border border-ink-900 p-6">
+    <section class="border border-ink-900 p-6">
         <h2 class="mb-5 text-sm font-medium text-ink-200">You vs kestrel</h2>
         <div class="flex flex-col gap-4">
             <% for (const [label, you, them, max] of [["best wpm", 81, 168, 180], ["average wpm", 67, 151, 180], ["accuracy", 95, 99, 100]]) { %>
             <div class="grid grid-cols-[6rem_1fr] items-center gap-4 text-xs">
                 <span class="text-ink-500"><%= label %></span>
                 <div class="flex flex-col gap-1.5">
-                    <div class="flex items-center gap-2"><div class="h-2 rounded-full bg-primary" style="width: <%= (you / max) * 100 %>%"></div><span class="font-mono text-ink-300"><%= you %></span></div>
-                    <div class="flex items-center gap-2"><div class="h-2 rounded-full bg-ink-600" style="width: <%= (them / max) * 100 %>%"></div><span class="font-mono text-ink-500"><%= them %></span></div>
+                    <div class="flex items-center gap-2"><div class="h-2 bg-primary" style="width: <%= (you / max) * 100 %>%"></div><span class="font-mono text-ink-300"><%= you %></span></div>
+                    <div class="flex items-center gap-2"><div class="h-2 bg-ink-600" style="width: <%= (them / max) * 100 %>%"></div><span class="font-mono text-ink-500"><%= them %></span></div>
                 </div>
             </div>
             <% } %>
         </div>
         <div class="mt-4 flex gap-4 text-xs text-ink-500">
-            <span class="flex items-center gap-1.5"><span class="size-2 rounded-full bg-primary"></span>you</span>
-            <span class="flex items-center gap-1.5"><span class="size-2 rounded-full bg-ink-600"></span>kestrel</span>
+            <span class="flex items-center gap-1.5"><span class="size-2 bg-primary"></span>you</span>
+            <span class="flex items-center gap-1.5"><span class="size-2 bg-ink-600"></span>kestrel</span>
         </div>
     </section>
 
@@ -58,7 +58,7 @@
         </div>
         <div class="flex flex-wrap gap-2">
             <% for (const [icon, name] of [["⚡", "150 club"], ["🎯", "Perfectionist"], ["🔥", "100-day streak"], ["🏆", "Weekly champion"], ["⌨️", "Layout switcher"], ["🌙", "Night owl"]]) { %>
-            <span class="flex items-center gap-2 rounded-full border border-ink-800 bg-ink-900/50 px-3 py-1.5 text-sm text-ink-200"><%= icon %> <%= name %></span>
+            <span class="flex items-center gap-2 border border-ink-800 bg-ink-900/50 px-3 py-1.5 text-sm text-ink-200"><%= icon %> <%= name %></span>
             <% } %>
         </div>
     </section>

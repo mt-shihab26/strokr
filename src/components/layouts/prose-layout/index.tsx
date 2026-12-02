@@ -24,7 +24,7 @@ export const ProseLayout = ({
                         <a
                             key={section.title}
                             href={`#s${index}`}
-                            className="rounded-lg px-3 py-1.5 text-ink-500 hover:bg-ink-900 hover:text-ink-200"
+                            className="px-3 py-1.5 text-ink-500 hover:bg-ink-900 hover:text-ink-200"
                         >
                             {section.title}
                         </a>

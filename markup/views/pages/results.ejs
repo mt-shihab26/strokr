@@ -8,17 +8,17 @@
             <div>
                 <p class="text-sm text-ink-500">wpm</p>
                 <p class="font-mono text-6xl font-bold text-primary">74</p>
-                <p class="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-400">▲ 7 above your average</p>
+                <p class="mt-2 inline-flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-400">▲ 7 above your average</p>
             </div>
             <div>
                 <p class="text-sm text-ink-500">accuracy</p>
                 <p class="font-mono text-6xl font-bold text-primary">97%</p>
-                <p class="mt-2 inline-flex items-center gap-1 rounded-full bg-ink-900 px-2 py-0.5 text-xs text-ink-400">● same as usual</p>
+                <p class="mt-2 inline-flex items-center gap-1 bg-ink-900 px-2 py-0.5 text-xs text-ink-400">● same as usual</p>
             </div>
         </div>
 
         <!-- WPM and accuracy over the test -->
-        <div class="rounded-xl border border-ink-900 bg-ink-900/40 p-5">
+        <div class="border border-ink-900 bg-ink-900/40 p-5">
             <div class="mb-4 flex items-center justify-between text-sm">
                 <h2 class="font-medium text-ink-200">Speed over time</h2>
                 <span class="font-mono text-ink-500">30s · time</span>
@@ -36,7 +36,7 @@
     </section>
 
     <!-- Detail stats -->
-    <section class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-ink-900 bg-ink-900 sm:grid-cols-4 lg:grid-cols-6">
+    <section class="grid grid-cols-2 gap-px overflow-hidden border border-ink-900 bg-ink-900 sm:grid-cols-4 lg:grid-cols-6">
         <% for (const [label, value, hint] of [
             ["test type", "time 30", "english"],
             ["raw", "79", "wpm before errors"],
@@ -54,11 +54,11 @@
     </section>
 
     <!-- Per-key errors -->
-    <section class="rounded-xl border border-ink-900 p-5">
+    <section class="border border-ink-900 p-5">
         <h2 class="mb-4 text-sm font-medium text-ink-200">Most missed keys</h2>
         <div class="flex flex-wrap gap-2 font-mono">
             <% for (const [key, misses] of [["e", 3], ["r", 2], ["o", 2], ["space", 1], ["t", 1]]) { %>
-            <span class="flex items-center gap-2 rounded-md border border-ink-800 bg-ink-900 px-3 py-1.5 text-sm">
+            <span class="flex items-center gap-2 border border-ink-800 bg-ink-900 px-3 py-1.5 text-sm">
                 <span class="text-ink-100"><%= key %></span>
                 <span class="text-rose-500">×<%= misses %></span>
             </span>
@@ -71,10 +71,10 @@
 
     <!-- Actions -->
     <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="index.html" class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-ink-950 hover:opacity-90">Next test</a>
-        <a href="index.html" class="rounded-md border border-ink-800 px-4 py-2 text-sm text-ink-300 hover:bg-ink-900">Repeat this test</a>
-        <a href="history.html" class="rounded-md border border-ink-800 px-4 py-2 text-sm text-ink-300 hover:bg-ink-900">View history</a>
-        <a href="share.html" class="rounded-md border border-ink-800 px-4 py-2 text-sm text-ink-300 hover:bg-ink-900">Share</a>
+        <a href="index.html" class="bg-primary px-4 py-2 text-sm font-medium text-ink-950 hover:opacity-90">Next test</a>
+        <a href="index.html" class="border border-ink-800 px-4 py-2 text-sm text-ink-300 hover:bg-ink-900">Repeat this test</a>
+        <a href="history.html" class="border border-ink-800 px-4 py-2 text-sm text-ink-300 hover:bg-ink-900">View history</a>
+        <a href="share.html" class="border border-ink-800 px-4 py-2 text-sm text-ink-300 hover:bg-ink-900">Share</a>
     </div>
     <p class="flex items-center justify-center gap-1.5 text-xs text-ink-600">
         <%- include("../partials/kbd", { key: "tab" }) %> next test

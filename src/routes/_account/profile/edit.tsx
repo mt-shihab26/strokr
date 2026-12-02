@@ -63,7 +63,7 @@ function ProfileEdit() {
                             render={<a href={`#${id}`} />}
                             className={cn(
                                 "font-normal tracking-normal normal-case",
-                                "h-auto justify-start rounded-lg px-3 py-2 text-sm",
+                                "h-auto justify-start px-3 py-2 text-sm",
                                 i === 0
                                     ? "bg-ink-900 text-ink-100"
                                     : id === "danger"
@@ -81,7 +81,7 @@ function ProfileEdit() {
 
                     <Card
                         id="privacy"
-                        className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0"
+                        className="scroll-mt-28 gap-0 border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0"
                     >
                         <CardHeader className="px-0">
                             <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">
@@ -100,7 +100,7 @@ function ProfileEdit() {
                                     </span>
                                     <Switch
                                         defaultChecked={on}
-                                        className="h-5 w-9 rounded-full data-checked:border-primary data-checked:bg-primary data-unchecked:border-ink-800 data-unchecked:bg-ink-800 [&>span]:rounded-full"
+                                        className="h-5 w-9 data-checked:border-primary data-checked:bg-primary data-unchecked:border-ink-800 data-unchecked:bg-ink-800"
                                     />
                                 </Label>
                             ))}
@@ -109,7 +109,7 @@ function ProfileEdit() {
 
                     <Card
                         id="connections"
-                        className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0"
+                        className="scroll-mt-28 gap-0 border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0"
                     >
                         <CardHeader className="px-0">
                             <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">
@@ -118,7 +118,7 @@ function ProfileEdit() {
                         </CardHeader>
                         <CardContent className="mt-6 flex items-center justify-between gap-4 px-0">
                             <div className="flex items-center gap-3">
-                                <span className="grid size-9 place-items-center rounded-lg bg-ink-800 text-ink-100">
+                                <span className="grid size-9 place-items-center bg-ink-800 text-ink-100">
                                     <GitHubIcon
                                         className="size-4"
                                         fill="currentColor"
@@ -135,7 +135,7 @@ function ProfileEdit() {
                             <Button
                                 variant="outline"
                                 size="xs"
-                                className="h-auto rounded-lg border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
+                                className="h-auto border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                             >
                                 Disconnect
                             </Button>
@@ -144,7 +144,7 @@ function ProfileEdit() {
 
                     <Card
                         id="danger"
-                        className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 border-rose-500/20 bg-ink-900/30 bg-rose-500/5 p-6 shadow-none ring-0"
+                        className="scroll-mt-28 gap-0 border border-ink-900 border-rose-500/20 bg-ink-900/30 bg-rose-500/5 p-6 shadow-none ring-0"
                     >
                         <CardHeader className="px-0">
                             <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 text-rose-300 normal-case">
@@ -159,7 +159,7 @@ function ProfileEdit() {
                             <Button
                                 variant="outline"
                                 size="sm"
-                                className="rounded-lg border-ink-800 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
+                                className="border-ink-800 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                             >
                                 Export my data
                             </Button>
@@ -170,16 +170,16 @@ function ProfileEdit() {
                                             size="sm"
                                             className={cn(
                                                 "font-normal tracking-normal normal-case",
-                                                "rounded-lg bg-rose-600 text-sm font-medium text-white hover:bg-rose-500",
+                                                "bg-rose-600 text-sm font-medium text-white hover:bg-rose-500",
                                             )}
                                         />
                                     }
                                 >
                                     Delete account
                                 </AlertDialogTrigger>
-                                <AlertDialogContent className="rounded-2xl border border-ink-800 bg-ink-900 shadow-2xl ring-0">
+                                <AlertDialogContent className="border border-ink-800 bg-ink-900 shadow-2xl ring-0">
                                     <AlertDialogHeader>
-                                        <AlertDialogMedia className="size-10 rounded-full bg-rose-500/15 text-rose-400">
+                                        <AlertDialogMedia className="size-10 bg-rose-500/15 text-rose-400">
                                             !
                                         </AlertDialogMedia>
                                         <AlertDialogTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">
@@ -199,7 +199,7 @@ function ProfileEdit() {
                                         <Input
                                             autoComplete="off"
                                             className={cn(
-                                                "h-10 rounded-lg border-ink-800 bg-ink-950 px-3 py-0 text-sm text-ink-100 placeholder:text-ink-600 focus-visible:border-primary md:text-sm",
+                                                "h-10 border-ink-800 bg-ink-950 px-3 py-0 text-sm text-ink-100 placeholder:text-ink-600 focus-visible:border-primary md:text-sm",
                                                 "font-mono focus-visible:border-rose-500",
                                             )}
                                         />
@@ -208,7 +208,7 @@ function ProfileEdit() {
                                         <AlertDialogCancel
                                             size="sm"
                                             className={cn(
-                                                "font-normal tracking-normal normal-case rounded-lg border-ink-800 text-sm text-ink-300 hover:bg-ink-900",
+                                                "font-normal tracking-normal normal-case border-ink-800 text-sm text-ink-300 hover:bg-ink-900",
                                                 "hover:bg-ink-800",
                                             )}
                                         >
@@ -218,7 +218,7 @@ function ProfileEdit() {
                                             size="sm"
                                             className={cn(
                                                 "font-normal tracking-normal normal-case",
-                                                "rounded-lg bg-rose-600 text-sm font-medium text-white hover:bg-rose-500",
+                                                "bg-rose-600 text-sm font-medium text-white hover:bg-rose-500",
                                             )}
                                         >
                                             Delete account

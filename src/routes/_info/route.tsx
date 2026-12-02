@@ -18,7 +18,7 @@ function InfoLayout() {
     return (
         <div className="flex flex-col gap-10">
             <nav
-                className="flex w-fit gap-1 rounded-xl bg-ink-900/60 p-1 text-sm"
+                className="flex w-fit gap-1 bg-ink-900/60 p-1 text-sm"
                 aria-label="Info pages"
             >
                 {tabs.map((tab) => {
@@ -29,7 +29,7 @@ function InfoLayout() {
                             to={tab.href}
                             aria-current={active ? "page" : undefined}
                             className={cn(
-                                "rounded-lg px-4 py-1.5",
+                                "px-4 py-1.5",
                                 active
                                     ? "bg-ink-800 text-ink-100 shadow-sm"
                                     : "text-ink-500 hover:text-ink-200",

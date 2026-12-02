@@ -3,7 +3,7 @@
 
 <%# Reference: skeletons shown while data loads, and every toast the app uses. %>
 <%# Grey placeholder block shown while content loads. `c` sets its size/shape, e.g. "h-4 w-32". %>
-<% const sk = (c) => `<span class="block rounded-md bg-ink-900 ${c}" aria-hidden="true"></span>`; %>
+<% const sk = (c) => `<span class="block bg-ink-900 ${c}" aria-hidden="true"></span>`; %>
 
 <main id="main" class="flex flex-1 flex-col gap-12 pb-16">
     <div>
@@ -17,11 +17,11 @@
         <h2 class="text-xs font-medium tracking-wider text-ink-500 uppercase">History</h2>
         <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
             <% for (let i = 0; i < 4; i++) { %>
-            <div class="flex flex-col gap-2 rounded-xl border border-ink-900 p-4"><%- sk("h-3 w-20") %><%- sk("h-8 w-16") %><%- sk("h-3 w-24") %></div>
+            <div class="flex flex-col gap-2 border border-ink-900 p-4"><%- sk("h-3 w-20") %><%- sk("h-8 w-16") %><%- sk("h-3 w-24") %></div>
             <% } %>
         </div>
-        <div class="rounded-xl border border-ink-900 p-5"><%- sk("h-40 w-full rounded-lg") %></div>
-        <div class="divide-y divide-ink-900 rounded-xl border border-ink-900">
+        <div class="border border-ink-900 p-5"><%- sk("h-40 w-full") %></div>
+        <div class="divide-y divide-ink-900 border border-ink-900">
             <% for (let i = 0; i < 4; i++) { %>
             <div class="flex items-center gap-6 px-4 py-3.5"><%- sk("h-3 w-28") %><%- sk("h-3 w-16") %><span class="flex-1"></span><%- sk("h-3 w-10") %><%- sk("h-3 w-10") %><%- sk("h-3 w-12") %></div>
             <% } %>
@@ -33,10 +33,10 @@
         <h2 class="text-xs font-medium tracking-wider text-ink-500 uppercase">Leaderboard</h2>
         <div class="grid items-end gap-4 sm:grid-cols-3">
             <% for (const h of ["h-52", "h-60", "h-48"]) { %>
-            <div class="flex <%= h %> flex-col items-center justify-center gap-3 rounded-2xl border border-ink-900 p-6"><%- sk("size-14 rounded-full") %><%- sk("h-3 w-20") %><%- sk("h-9 w-16") %></div>
+            <div class="flex <%= h %> flex-col items-center justify-center gap-3 border border-ink-900 p-6"><%- sk("size-14") %><%- sk("h-3 w-20") %><%- sk("h-9 w-16") %></div>
             <% } %>
         </div>
-        <div class="divide-y divide-ink-900 rounded-xl border border-ink-900">
+        <div class="divide-y divide-ink-900 border border-ink-900">
             <% for (let i = 0; i < 5; i++) { %>
             <div class="flex items-center gap-4 px-4 py-3.5"><%- sk("h-3 w-6") %><%- sk("h-3 w-32") %><span class="flex-1"></span><%- sk("h-3 w-10") %><%- sk("h-3 w-12") %></div>
             <% } %>
@@ -46,12 +46,12 @@
     <!-- Profile skeleton -->
     <section class="flex flex-col gap-4" aria-busy="true" aria-label="Loading profile">
         <h2 class="text-xs font-medium tracking-wider text-ink-500 uppercase">Profile</h2>
-        <div class="flex items-center gap-5"><%- sk("size-16 rounded-full") %><div class="flex flex-col gap-2"><%- sk("h-6 w-40") %><%- sk("h-3 w-56") %></div></div>
-        <div class="grid grid-cols-2 gap-1 overflow-hidden rounded-xl md:grid-cols-4">
+        <div class="flex items-center gap-5"><%- sk("size-16") %><div class="flex flex-col gap-2"><%- sk("h-6 w-40") %><%- sk("h-3 w-56") %></div></div>
+        <div class="grid grid-cols-2 gap-1 overflow-hidden md:grid-cols-4">
             <% for (let i = 0; i < 8; i++) { %><div class="flex flex-col items-center gap-2 bg-ink-900/30 p-4"><%- sk("h-3 w-14") %><%- sk("h-8 w-12") %></div><% } %>
         </div>
         <div class="grid grid-flow-col grid-rows-7 gap-1 overflow-hidden">
-            <% for (let i = 0; i < 26 * 7; i++) { %><span class="size-3 rounded-sm bg-ink-900"></span><% } %>
+            <% for (let i = 0; i < 26 * 7; i++) { %><span class="size-3 bg-ink-900"></span><% } %>
         </div>
     </section>
 

@@ -56,7 +56,7 @@ export const Keyboard = ({
                         <span
                             key={key}
                             className={cn(
-                                "grid size-10 place-items-center rounded-md border border-ink-800",
+                                "grid size-10 place-items-center border border-ink-800",
                                 keyClass(key, col),
                                 rowIndex === 1 &&
                                     (col === 3 || col === 6) &&
@@ -70,7 +70,7 @@ export const Keyboard = ({
             ))}
             <span
                 className={cn(
-                    "mt-1 grid h-10 w-72 place-items-center rounded-md border border-ink-800",
+                    "mt-1 grid h-10 w-72 place-items-center border border-ink-800",
                     active === "space" ? "bg-primary text-ink-950" : "bg-ink-900 text-ink-500",
                 )}
             >

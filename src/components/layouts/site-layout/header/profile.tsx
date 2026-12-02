@@ -14,7 +14,7 @@ import { Tip } from "./tip";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const itemClassName =
-    "flex w-full cursor-pointer items-center rounded-lg px-2 py-1.5 text-left text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-800 focus:bg-ink-800 focus:text-ink-100";
+    "flex w-full cursor-pointer items-center px-2 py-1.5 text-left text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-800 focus:bg-ink-800 focus:text-ink-100";
 
 export const Profile = () => {
     const { pathname } = useLocation();
@@ -26,7 +26,7 @@ export const Profile = () => {
         return (
             <Link
                 to="/login"
-                className="rounded-lg px-3 py-1.5 text-sm text-ink-300 hover:bg-ink-900 hover:text-ink-100"
+                className="px-3 py-1.5 text-sm text-ink-300 hover:bg-ink-900 hover:text-ink-100"
             >
                 Sign in
             </Link>
@@ -38,7 +38,7 @@ export const Profile = () => {
             <DropdownMenuTrigger
                 aria-label="Account"
                 className={cn(
-                    "group/tip relative cursor-pointer rounded-full ring-2 ring-offset-2 ring-offset-ink-950 data-popup-open:ring-primary",
+                    "group/tip relative cursor-pointer ring-2 ring-offset-2 ring-offset-ink-950 data-popup-open:ring-primary",
                     pathname === "/profile"
                         ? "ring-primary"
                         : "ring-transparent hover:ring-ink-700",
@@ -55,7 +55,7 @@ export const Profile = () => {
             <DropdownMenuContent
                 align="end"
                 sideOffset={8}
-                className="z-40 w-56 min-w-0 rounded-xl border border-ink-800 bg-ink-900 p-1 text-ink-300 shadow-xl ring-0"
+                className="z-40 w-56 min-w-0 border border-ink-800 bg-ink-900 p-1 text-ink-300 shadow-xl ring-0"
             >
                 <div className="px-2 py-1.5">
                     <p className="truncate text-sm text-ink-100">{user.username}</p>

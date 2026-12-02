@@ -19,30 +19,30 @@ const extras = [
 
     <!-- Today: streak, goal and personal best. Quiet context that hides while typing. -->
     <section data-hide-in-focus class="hidden items-center justify-center gap-3 text-xs md:flex">
-        <span class="flex items-center gap-1.5 rounded-full border border-orange-500/20 bg-orange-500/5 px-3 py-1 text-orange-300">🔥 <span class="font-mono">14</span> day streak</span>
-        <span class="flex items-center gap-2 rounded-full border border-ink-900 bg-ink-900/40 px-3 py-1 text-ink-400">
+        <span class="flex items-center gap-1.5 border border-orange-500/20 bg-orange-500/5 px-3 py-1 text-orange-300">🔥 <span class="font-mono">14</span> day streak</span>
+        <span class="flex items-center gap-2 border border-ink-900 bg-ink-900/40 px-3 py-1 text-ink-400">
             <svg viewBox="0 0 36 36" class="size-3.5 -rotate-90"><circle cx="18" cy="18" r="14" fill="none" stroke="var(--ink-800)" stroke-width="6"/><circle cx="18" cy="18" r="14" fill="none" stroke="var(--primary)" stroke-width="6" pathLength="1" stroke-dasharray="0.7 1"/></svg>
             <span class="font-mono text-ink-200">7</span>/10 min today
         </span>
-        <span class="flex items-center gap-1.5 rounded-full border border-ink-900 bg-ink-900/40 px-3 py-1 text-ink-400">best <span class="font-mono text-ink-200">74</span> wpm on time 30</span>
+        <span class="flex items-center gap-1.5 border border-ink-900 bg-ink-900/40 px-3 py-1 text-ink-400">best <span class="font-mono text-ink-200">74</span> wpm on time 30</span>
     </section>
 
     <!-- Mode bar -->
     <div data-hide-in-focus class="mx-auto hidden flex-wrap items-center justify-center gap-2 md:flex">
-        <div class="flex items-center gap-0.5 rounded-xl border border-ink-900 bg-ink-900/60 p-1 text-sm">
+        <div class="flex items-center gap-0.5 border border-ink-900 bg-ink-900/60 p-1 text-sm">
             <% for (const m of modes) { %>
-            <button class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 <%= m.active ? 'bg-ink-800 text-primary shadow-sm' : 'text-ink-500 hover:text-ink-200' %>"><span class="icon size-3.5" style="--icon: url(icons/<%= m.icon %>.svg)"></span><%= m.label %></button>
+            <button class="flex items-center gap-1.5 px-3 py-1.5 <%= m.active ? 'bg-ink-800 text-primary shadow-sm' : 'text-ink-500 hover:text-ink-200' %>"><span class="icon size-3.5" style="--icon: url(icons/<%= m.icon %>.svg)"></span><%= m.label %></button>
             <% } %>
         </div>
-        <div class="flex items-center gap-0.5 rounded-xl border border-ink-900 bg-ink-900/60 p-1 font-mono text-sm">
+        <div class="flex items-center gap-0.5 border border-ink-900 bg-ink-900/60 p-1 font-mono text-sm">
             <% for (const s of [15, 30, 60, 120]) { %>
-            <button class="min-w-11 rounded-lg px-2.5 py-1.5 <%= s === 30 ? 'bg-ink-800 text-primary shadow-sm' : 'text-ink-500 hover:text-ink-200' %>"><%= s %></button>
+            <button class="min-w-11 px-2.5 py-1.5 <%= s === 30 ? 'bg-ink-800 text-primary shadow-sm' : 'text-ink-500 hover:text-ink-200' %>"><%= s %></button>
             <% } %>
-            <button class="rounded-lg px-2.5 py-1.5 text-ink-500 hover:text-ink-200" aria-label="Custom duration"><span class="icon size-3.5" style="--icon: url(icons/pencil.svg)"></span></button>
+            <button class="px-2.5 py-1.5 text-ink-500 hover:text-ink-200" aria-label="Custom duration"><span class="icon size-3.5" style="--icon: url(icons/pencil.svg)"></span></button>
         </div>
-        <div class="flex items-center gap-0.5 rounded-xl border border-ink-900 bg-ink-900/60 p-1 text-sm">
+        <div class="flex items-center gap-0.5 border border-ink-900 bg-ink-900/60 p-1 text-sm">
             <% for (const e of extras) { %>
-            <button aria-pressed="<%= e.on %>" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 <%= e.on ? 'bg-ink-800 text-primary shadow-sm' : 'text-ink-500 hover:text-ink-200' %>"><span class="font-mono text-xs opacity-70"><%= e.short %></span><%= e.label %></button>
+            <button aria-pressed="<%= e.on %>" class="flex items-center gap-1.5 px-3 py-1.5 <%= e.on ? 'bg-ink-800 text-primary shadow-sm' : 'text-ink-500 hover:text-ink-200' %>"><span class="font-mono text-xs opacity-70"><%= e.short %></span><%= e.label %></button>
             <% } %>
         </div>
     </div>
@@ -50,9 +50,9 @@ const extras = [
     <!-- Test card -->
     <section class="relative hidden md:block">
         <!-- Soft glow behind the card -->
-        <div class="pointer-events-none absolute inset-x-10 -inset-y-6 -z-10 rounded-[3rem] bg-primary/5 blur-3xl"></div>
+        <div class="pointer-events-none absolute inset-x-10 -inset-y-6 -z-10 bg-primary/5 blur-3xl"></div>
 
-        <div class="rounded-3xl border border-ink-900 bg-ink-900/30 p-8 shadow-sm">
+        <div class="border border-ink-900 bg-ink-900/30 p-8 shadow-sm">
             <!-- Live stats -->
             <div class="mb-6 flex items-center justify-between">
                 <div class="flex items-center gap-4">
@@ -66,12 +66,12 @@ const extras = [
                     </div>
                     <div class="flex flex-col">
                         <span class="text-xs text-ink-500">seconds left</span>
-                        <span class="flex items-center gap-1.5 text-xs text-ink-400"><span class="size-1.5 rounded-full bg-emerald-400"></span>english · time 30</span>
+                        <span class="flex items-center gap-1.5 text-xs text-ink-400"><span class="size-1.5 bg-emerald-400"></span>english · time 30</span>
                     </div>
                 </div>
                 <div class="flex gap-2 font-mono">
                     <% for (const [value, label] of [["68", "wpm"], ["96%", "acc"], ["2", "errors"]]) { %>
-                    <div class="flex min-w-16 flex-col items-center rounded-xl bg-ink-950/60 px-3 py-1.5">
+                    <div class="flex min-w-16 flex-col items-center bg-ink-950/60 px-3 py-1.5">
                         <span class="text-lg font-bold text-ink-100 tabular-nums"><%= value %></span>
                         <span class="text-[10px] tracking-wider text-ink-500 uppercase"><%= label %></span>
                     </div>
@@ -90,7 +90,7 @@ const extras = [
             -->
             <div class="group relative" tabindex="0" aria-label="Typing area">
                 <p class="pointer-events-none absolute inset-0 z-10 hidden place-items-center group-[.unfocused]:grid">
-                    <span class="flex items-center gap-2 rounded-full border border-ink-800 bg-ink-950/90 px-4 py-2 text-sm text-ink-200 shadow-lg backdrop-blur">
+                    <span class="flex items-center gap-2 border border-ink-800 bg-ink-950/90 px-4 py-2 text-sm text-ink-200 shadow-lg backdrop-blur">
                         <span class="icon size-4" style="--icon: url(icons/pointer.svg)"></span>
                         Click or press any key to start
                     </span>
@@ -103,13 +103,13 @@ const extras = [
     <!-- Actions + hints -->
     <div data-hide-in-focus class="hidden flex-col items-center gap-5 md:flex">
         <div class="flex items-center gap-2">
-            <button class="group/tip relative grid size-11 place-items-center rounded-xl border border-ink-900 text-ink-400 hover:border-ink-700 hover:bg-ink-900 hover:text-ink-100" aria-label="Restart test">
+            <button class="group/tip relative grid size-11 place-items-center border border-ink-900 text-ink-400 hover:border-ink-700 hover:bg-ink-900 hover:text-ink-100" aria-label="Restart test">
                 <span class="icon size-5 group-hover/tip:-rotate-90" style="--icon: url(icons/restart.svg)"></span>
             </button>
-            <button class="grid size-11 place-items-center rounded-xl border border-ink-900 text-ink-400 hover:border-ink-700 hover:bg-ink-900 hover:text-ink-100" aria-label="Next test">
+            <button class="grid size-11 place-items-center border border-ink-900 text-ink-400 hover:border-ink-700 hover:bg-ink-900 hover:text-ink-100" aria-label="Next test">
                 <span class="icon size-5" style="--icon: url(icons/chevron-right.svg)"></span>
             </button>
-            <a href="focus.html" class="grid size-11 place-items-center rounded-xl border border-ink-900 text-ink-400 hover:border-ink-700 hover:bg-ink-900 hover:text-ink-100" aria-label="Focus mode (f)">
+            <a href="focus.html" class="grid size-11 place-items-center border border-ink-900 text-ink-400 hover:border-ink-700 hover:bg-ink-900 hover:text-ink-100" aria-label="Focus mode (f)">
                 <span class="icon size-5" style="--icon: url(icons/focus.svg)"></span>
             </a>
         </div>
@@ -122,8 +122,8 @@ const extras = [
     </div>
 
     <!-- Suggestion -->
-    <a data-hide-in-focus href="practice.html" class="mx-auto hidden max-w-md items-center gap-3 rounded-2xl border border-ink-900 bg-ink-900/30 px-4 py-3 text-sm md:flex">
-        <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-rose-500/10 font-mono text-rose-400">e</span>
+    <a data-hide-in-focus href="practice.html" class="mx-auto hidden max-w-md items-center gap-3 border border-ink-900 bg-ink-900/30 px-4 py-3 text-sm md:flex">
+        <span class="grid size-9 shrink-0 place-items-center bg-rose-500/10 font-mono text-rose-400">e</span>
         <span class="flex-1 text-ink-400">You miss <span class="font-mono text-ink-100">e</span> and <span class="font-mono text-ink-100">r</span> most. A 2-minute drill helps.</span>
         <span class="text-ink-600">→</span>
     </a>

@@ -13,13 +13,13 @@ export const ServerError = () => {
             <div className="flex gap-2">
                 <Link
                     to="/"
-                    className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-ink-950 hover:opacity-90"
+                    className="bg-primary px-4 py-2 text-sm font-medium text-ink-950 hover:opacity-90"
                 >
                     Try again
                 </Link>
                 <a
                     href="https://github.com/mt-shihab26/strokr/issues"
-                    className="rounded-lg border border-ink-800 px-4 py-2 text-sm text-ink-300 hover:bg-ink-900"
+                    className="border border-ink-800 px-4 py-2 text-sm text-ink-300 hover:bg-ink-900"
                 >
                     Report a problem
                 </a>

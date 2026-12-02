@@ -6,7 +6,7 @@ export const Account = () => {
     return (
         <Card
             id="account"
-            className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0"
+            className="scroll-mt-28 gap-0 border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0"
         >
             <CardHeader className="px-0">
                 <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">

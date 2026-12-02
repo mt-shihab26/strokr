@@ -57,7 +57,7 @@ function ForgotPassword() {
                 method="post"
                 noValidate
                 onSubmit={handleSubmit}
-                className="flex flex-col gap-4 rounded-2xl border border-ink-900 bg-ink-900/40 p-6 shadow-sm"
+                className="flex flex-col gap-4 border border-ink-900 bg-ink-900/40 p-6 shadow-sm"
             >
                 <EmailField error={error} />
                 {formError && (
@@ -68,7 +68,7 @@ function ForgotPassword() {
                 <Button
                     type="submit"
                     disabled={pending}
-                    className="h-10 rounded-lg text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
+                    className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                 >
                     {pending ? "Sending…" : "Send reset link"}
                 </Button>
@@ -76,7 +76,7 @@ function ForgotPassword() {
             {sent && (
                 <div
                     role="status"
-                    className="mt-4 flex items-start gap-3 rounded-xl border border-success/30 bg-success/10 p-4 text-sm text-ink-300"
+                    className="mt-4 flex items-start gap-3 border border-success/30 bg-success/10 p-4 text-sm text-ink-300"
                 >
                     <CheckIcon
                         className="mt-0.5 size-4 shrink-0 text-success"

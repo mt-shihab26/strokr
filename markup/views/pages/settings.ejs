@@ -60,16 +60,16 @@ const groups = [
     <% for (const group of groups) { %>
     <section>
         <h2 class="mb-3 text-xs font-medium tracking-wider text-ink-500 uppercase"><%= group.title %></h2>
-        <div class="divide-y divide-ink-900 rounded-xl border border-ink-900">
+        <div class="divide-y divide-ink-900 border border-ink-900">
             <% for (const row of group.rows) { %>
             <div class="flex flex-wrap items-center justify-between gap-4 p-4">
                 <div>
                     <p class="text-sm text-ink-100"><%= row.label %></p>
                     <p class="text-xs text-ink-500"><%= row.hint %></p>
                 </div>
-                <div class="flex gap-1 rounded-lg bg-ink-900 p-1 font-mono text-sm">
+                <div class="flex gap-1 bg-ink-900 p-1 font-mono text-sm">
                     <% for (const option of row.options) { %>
-                    <button class="rounded-md px-3 py-1 <%= option === row.active ? 'bg-ink-800 text-primary' : 'text-ink-500 hover:text-ink-200' %>"><%= option %></button>
+                    <button class="px-3 py-1 <%= option === row.active ? 'bg-ink-800 text-primary' : 'text-ink-500 hover:text-ink-200' %>"><%= option %></button>
                     <% } %>
                 </div>
             </div>
@@ -83,16 +83,16 @@ const groups = [
         <h2 class="mb-3 text-xs font-medium tracking-wider text-ink-500 uppercase">Theme</h2>
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
             <% for (const name of ["system", "dark", "light", "nord", "sepia", "tokyo-night", "matrix"]) { %>
-            <button data-set-theme="<%= name %>" class="flex flex-col gap-2 rounded-xl border-2 border-ink-900 p-1.5 text-left text-sm text-ink-400 hover:border-ink-700">
+            <button data-set-theme="<%= name %>" class="flex flex-col gap-2 border-2 border-ink-900 p-1.5 text-left text-sm text-ink-400 hover:border-ink-700">
                 <% if (name === "system") { %>
-                <span class="grid h-16 grid-cols-2 overflow-hidden rounded-lg">
-                    <span data-theme="light" class="bg-ink-950 p-2"><span class="block h-1.5 w-8 rounded bg-primary"></span></span>
-                    <span data-theme="dark" class="bg-ink-950 p-2"><span class="block h-1.5 w-8 rounded bg-primary"></span></span>
+                <span class="grid h-16 grid-cols-2 overflow-hidden">
+                    <span data-theme="light" class="bg-ink-950 p-2"><span class="block h-1.5 w-8 bg-primary"></span></span>
+                    <span data-theme="dark" class="bg-ink-950 p-2"><span class="block h-1.5 w-8 bg-primary"></span></span>
                 </span>
                 <% } else { %>
-                <span data-theme="<%= name %>" class="flex h-16 flex-col justify-between rounded-lg bg-ink-950 p-2 font-mono text-[10px]">
+                <span data-theme="<%= name %>" class="flex h-16 flex-col justify-between bg-ink-950 p-2 font-mono text-[10px]">
                     <span><span class="text-ink-100">the quick </span><span class="text-rose-500">b</span><span class="text-ink-600">rown fox</span></span>
-                    <span class="flex gap-1"><span class="h-1.5 w-8 rounded bg-primary"></span><span class="h-1.5 w-4 rounded bg-ink-700"></span></span>
+                    <span class="flex gap-1"><span class="h-1.5 w-8 bg-primary"></span><span class="h-1.5 w-4 bg-ink-700"></span></span>
                 </span>
                 <% } %>
                 <span class="px-1 pb-0.5"><%= name %></span>
@@ -104,7 +104,7 @@ const groups = [
     <!-- Keyboard shortcuts -->
     <section id="shortcuts" class="scroll-mt-28">
         <h2 class="mb-3 text-xs font-medium tracking-wider text-ink-500 uppercase">Keyboard shortcuts</h2>
-        <div class="grid gap-px overflow-hidden rounded-xl border border-ink-900 bg-ink-900 sm:grid-cols-2">
+        <div class="grid gap-px overflow-hidden border border-ink-900 bg-ink-900 sm:grid-cols-2">
             <% for (const [keys, action] of [
                 [["tab", "enter"], "Restart test"],
                 [["esc"], "Open command menu"],
@@ -124,12 +124,12 @@ const groups = [
     </section>
 
     <!-- Danger zone -->
-    <section class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-rose-950 bg-rose-950/20 p-4">
+    <section class="flex flex-wrap items-center justify-between gap-4 border border-rose-950 bg-rose-950/20 p-4">
         <div>
             <p class="text-sm text-ink-100">Clear history</p>
             <p class="text-xs text-ink-500">Deletes every saved test. This can't be undone.</p>
         </div>
-        <a href="#confirm-clear-history" class="rounded-md border border-rose-900 px-4 py-2 text-sm text-rose-400 hover:bg-rose-950">Clear history</a>
+        <a href="#confirm-clear-history" class="border border-rose-900 px-4 py-2 text-sm text-rose-400 hover:bg-rose-950">Clear history</a>
         <%- include("../partials/confirm", { id: "confirm-clear-history", title: "Clear all history?", body: "This deletes all 128 saved tests and resets your personal bests. It can't be undone.", confirm: "Clear history" }) %>
     </section>
 </main>

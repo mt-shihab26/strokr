@@ -1,7 +1,7 @@
 <%- include("../partials/head", { title: "Sign in" }) %>
 <%- include("../partials/auth-top", { heading: "Welcome back", subheading: "Sign in to sync your history and join the leaderboard." }) %>
 
-<form class="flex flex-col gap-4 rounded-2xl border border-ink-900 bg-ink-900/40 p-6 shadow-sm">
+<form class="flex flex-col gap-4 border border-ink-900 bg-ink-900/40 p-6 shadow-sm">
     <%- include("../partials/github-button") %>
     <%- include("../partials/field", { label: "Email", type: "email", placeholder: "you@example.com" }) %>
     <%- include("../partials/field", { label: "Password", type: "password", placeholder: "••••••••", aside: "Forgot?", asideHref: "forgot-password.html" }) %>
@@ -9,7 +9,7 @@
         <input type="checkbox" class="accent-primary" checked />
         Keep me signed in
     </label>
-    <button class="h-10 rounded-lg bg-primary text-sm font-medium text-ink-950 hover:opacity-90">Sign in</button>
+    <button class="h-10 bg-primary text-sm font-medium text-ink-950 hover:opacity-90">Sign in</button>
 </form>
 <p class="mt-6 text-center text-sm text-ink-500">No account? <a href="signup.html" class="text-primary hover:underline">Sign up</a></p>
 

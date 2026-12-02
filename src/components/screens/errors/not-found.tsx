@@ -11,7 +11,7 @@ export const NotFound = () => {
             </div>
             <Link
                 to="/"
-                className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-ink-950 hover:opacity-90"
+                className="bg-primary px-4 py-2 text-sm font-medium text-ink-950 hover:opacity-90"
             >
                 Back to the test
             </Link>

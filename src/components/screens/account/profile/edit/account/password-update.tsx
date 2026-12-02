@@ -10,7 +10,7 @@ export const PasswordUpdate = () => {
             <Button
                 variant="outline"
                 size="xs"
-                className="h-auto rounded-lg border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
+                className="h-auto border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
             >
                 Update
             </Button>

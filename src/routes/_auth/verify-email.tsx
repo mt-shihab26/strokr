@@ -70,7 +70,7 @@ function VerifyEmail() {
                 </>
             }
         >
-            <div className="flex flex-col gap-5 rounded-2xl border border-ink-900 bg-ink-900/40 p-6 text-center shadow-sm">
+            <div className="flex flex-col gap-5 border border-ink-900 bg-ink-900/40 p-6 text-center shadow-sm">
                 <p className="text-sm text-ink-400">
                     Open the email and click the link to verify your account. It expires in 24
                     hours.
@@ -89,7 +89,7 @@ function VerifyEmail() {
                     type="button"
                     onClick={handleResend}
                     disabled={cooldown > 0}
-                    className="h-10 rounded-lg text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
+                    className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                 >
                     {cooldown > 0 ? `Resend in ${formatSeconds(cooldown)}` : "Resend link"}
                 </Button>

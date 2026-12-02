@@ -4,7 +4,7 @@ export const TipKeys = ({ keys }: { keys: string[] }) => {
             {keys.map((key) => (
                 <kbd
                     key={key}
-                    className="rounded border border-ink-700 bg-ink-800 px-1 text-ink-300"
+                    className="border border-ink-700 bg-ink-800 px-1 text-ink-300"
                 >
                     {key}
                 </kbd>

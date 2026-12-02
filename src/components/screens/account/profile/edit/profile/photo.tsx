@@ -55,7 +55,7 @@ export const Photo = () => {
                     type="button"
                     onClick={pick}
                     disabled={busy}
-                    className="absolute inset-0 grid place-items-center rounded-full bg-ink-950/70 text-xs text-ink-100 opacity-0 group-hover:opacity-100"
+                    className="absolute inset-0 grid place-items-center bg-ink-950/70 text-xs text-ink-100 opacity-0 group-hover:opacity-100"
                 >
                     Change
                 </button>
@@ -79,7 +79,7 @@ export const Photo = () => {
                         size="xs"
                         onClick={pick}
                         disabled={busy}
-                        className="h-auto rounded-lg border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
+                        className="h-auto border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                     >
                         {upload.processing ? "Uploading…" : "Upload photo"}
                     </Button>
@@ -90,7 +90,7 @@ export const Photo = () => {
                             size="xs"
                             onClick={() => void remove.submit()}
                             disabled={busy}
-                            className="h-auto rounded-lg border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 text-ink-500 normal-case hover:bg-ink-900 hover:bg-transparent hover:text-rose-400"
+                            className="h-auto border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 text-ink-500 normal-case hover:bg-ink-900 hover:bg-transparent hover:text-rose-400"
                         >
                             {remove.processing ? "Removing…" : "Remove"}
                         </Button>

@@ -28,9 +28,9 @@ const keyClass = (key, col) => {
     <% rows.forEach((row, r) => { %>
     <div class="flex gap-1.5" style="margin-left: <%= r * 0.75 %>rem">
         <% row.forEach((key, col) => { %>
-        <span class="grid size-10 place-items-center rounded-md border border-ink-800 <%= keyClass(key, col) %> <%= r === 1 && (col === 3 || col === 6) ? 'underline underline-offset-4' : '' %>"><%= key %></span>
+        <span class="grid size-10 place-items-center border border-ink-800 <%= keyClass(key, col) %> <%= r === 1 && (col === 3 || col === 6) ? 'underline underline-offset-4' : '' %>"><%= key %></span>
         <% }) %>
     </div>
     <% }) %>
-    <span class="mt-1 grid h-10 w-72 place-items-center rounded-md border border-ink-800 <%= active === 'space' ? 'bg-primary text-ink-950' : 'bg-ink-900 text-ink-500' %>">space</span>
+    <span class="mt-1 grid h-10 w-72 place-items-center border border-ink-800 <%= active === 'space' ? 'bg-primary text-ink-950' : 'bg-ink-900 text-ink-500' %>">space</span>
 </div>

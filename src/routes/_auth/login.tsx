@@ -68,7 +68,7 @@ function Login() {
                 method="post"
                 noValidate
                 onSubmit={handleSubmit}
-                className="flex flex-col gap-4 rounded-2xl border border-ink-900 bg-ink-900/40 p-6 shadow-sm"
+                className="flex flex-col gap-4 border border-ink-900 bg-ink-900/40 p-6 shadow-sm"
             >
                 <GitHubButton />
                 <EmailField error={errors.email} />
@@ -77,7 +77,7 @@ function Login() {
                     <Checkbox
                         name="remember"
                         defaultChecked
-                        className="size-3.5 rounded-[3px] border-ink-700 [&_svg]:size-3"
+                        className="size-3.5 border-ink-700 [&_svg]:size-3"
                     />
                     Keep me signed in
                 </Label>
@@ -89,7 +89,7 @@ function Login() {
                 <Button
                     type="submit"
                     disabled={pending}
-                    className="h-10 rounded-lg text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
+                    className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                 >
                     {pending ? "Signing in…" : "Sign in"}
                 </Button>

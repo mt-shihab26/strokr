@@ -55,7 +55,7 @@ export const Profile = () => {
     return (
         <Card
             id="profile"
-            className="scroll-mt-28 gap-0 rounded-2xl border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0"
+            className="scroll-mt-28 gap-0 border border-ink-900 bg-ink-900/30 p-6 shadow-none ring-0"
         >
             <CardHeader className="px-0">
                 <CardTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">
@@ -75,7 +75,7 @@ export const Profile = () => {
                             <span className="text-sm text-ink-300">Username</span>
                             <InputGroup
                                 className={cn(
-                                    "rounded-lg border-ink-800 bg-ink-950 has-[[data-slot=input-group-control]:focus-visible]:border-primary",
+                                    "border-ink-800 bg-ink-950 has-[[data-slot=input-group-control]:focus-visible]:border-primary",
                                     errors.username && "border-rose-700",
                                 )}
                             >
@@ -114,7 +114,7 @@ export const Profile = () => {
                                 rows={3}
                                 aria-invalid={errors.bio ? true : undefined}
                                 className={cn(
-                                    "field-sizing-fixed rounded-lg border-ink-800 bg-ink-950 p-3 text-sm text-ink-100 focus-visible:border-primary md:text-sm",
+                                    "field-sizing-fixed border-ink-800 bg-ink-950 p-3 text-sm text-ink-100 focus-visible:border-primary md:text-sm",
                                     errors.bio && "border-rose-700",
                                 )}
                                 value={data.bio}
@@ -147,7 +147,7 @@ export const Profile = () => {
                         type="submit"
                         size="sm"
                         disabled={processing}
-                        className="rounded-lg border-ink-800 text-sm font-medium font-normal tracking-normal text-ink-300 text-ink-950 normal-case hover:bg-ink-900 hover:bg-primary hover:opacity-90"
+                        className="border-ink-800 text-sm font-medium font-normal tracking-normal text-ink-300 text-ink-950 normal-case hover:bg-ink-900 hover:bg-primary hover:opacity-90"
                     >
                         {processing ? "Saving…" : "Save changes"}
                     </Button>

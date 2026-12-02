@@ -76,7 +76,7 @@ function Signup() {
                 method="post"
                 noValidate
                 onSubmit={handleSubmit}
-                className="flex flex-col gap-4 rounded-2xl border border-ink-900 bg-ink-900/40 p-6 shadow-sm"
+                className="flex flex-col gap-4 border border-ink-900 bg-ink-900/40 p-6 shadow-sm"
             >
                 <GitHubButton />
                 <Field
@@ -102,7 +102,7 @@ function Signup() {
                             <span
                                 key={index}
                                 className={cn(
-                                    "h-1 flex-1 rounded-full",
+                                    "h-1 flex-1",
                                     index < strength ? strengthColors[strength - 1] : "bg-ink-800",
                                 )}
                             />
@@ -113,7 +113,7 @@ function Signup() {
                     <Checkbox
                         name="showOnLeaderboard"
                         defaultChecked
-                        className="mt-0.5 size-3.5 rounded-[3px] border-ink-700 [&_svg]:size-3"
+                        className="mt-0.5 size-3.5 border-ink-700 [&_svg]:size-3"
                     />
                     Show me on the public leaderboard
                 </Label>
@@ -125,7 +125,7 @@ function Signup() {
                 <Button
                     type="submit"
                     disabled={pending}
-                    className="h-10 rounded-lg text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
+                    className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                 >
                     {pending ? "Creating account…" : "Create account"}
                 </Button>

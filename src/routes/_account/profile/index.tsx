@@ -70,7 +70,7 @@ function Profile() {
                     size="sm"
                     nativeButton={false}
                     render={<Link to="/profile/edit" />}
-                    className="rounded-md border-ink-800 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
+                    className="border-ink-800 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                 >
                     Edit profile
                 </Button>
@@ -84,7 +84,7 @@ function Profile() {
             </section>
 
             <section className="grid gap-4 md:grid-cols-3">
-                <Card className="flex-row items-center gap-4 rounded-2xl border border-orange-500/20 bg-orange-500/5 p-5 ring-0">
+                <Card className="flex-row items-center gap-4 border border-orange-500/20 bg-orange-500/5 p-5 ring-0">
                     <span className="text-4xl">🔥</span>
                     <div>
                         <p className="font-mono text-3xl font-bold text-ink-100">14</p>
@@ -94,7 +94,7 @@ function Profile() {
                                 <span
                                     key={index}
                                     className={cn(
-                                        "grid size-5 place-items-center rounded text-[10px]",
+                                        "grid size-5 place-items-center text-[10px]",
                                         index < 5
                                             ? "bg-orange-500 text-ink-950"
                                             : index === 5
@@ -108,7 +108,7 @@ function Profile() {
                         </div>
                     </div>
                 </Card>
-                <Card className="flex-row items-center gap-4 rounded-2xl border border-ink-900 bg-ink-900/40 p-5 ring-0">
+                <Card className="flex-row items-center gap-4 border border-ink-900 bg-ink-900/40 p-5 ring-0">
                     <ProgressRing value={0.7} className="size-16" />
                     <div>
                         <p className="text-sm text-ink-100">Today's goal</p>
@@ -125,7 +125,7 @@ function Profile() {
                     </div>
                 </Card>
                 <Link to={"/achievements" as string} className="group">
-                    <Card className="h-full flex-row items-center gap-4 rounded-2xl border border-ink-900 bg-ink-900/40 p-5 ring-0 group-hover:border-ink-800">
+                    <Card className="h-full flex-row items-center gap-4 border border-ink-900 bg-ink-900/40 p-5 ring-0 group-hover:border-ink-800">
                         <AvatarGroup className="*:data-[slot=avatar]:ring-ink-950">
                             {badges.map((badge) => (
                                 <Avatar key={badge} size="lg" className="after:hidden">
@@ -147,7 +147,7 @@ function Profile() {
                 <h2 className="mb-3 text-xs font-medium tracking-wider text-ink-500 uppercase">
                     Personal bests
                 </h2>
-                <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-ink-900 bg-ink-900 md:grid-cols-4">
+                <div className="grid grid-cols-2 gap-px overflow-hidden border border-ink-900 bg-ink-900 md:grid-cols-4">
                     {personalBests.map((best) => (
                         <div key={best.mode} className="bg-ink-950 p-4 text-center">
                             <p className="text-xs text-ink-500">{best.mode}</p>
@@ -171,7 +171,7 @@ function Profile() {
 
             <Card
                 size="sm"
-                className="rounded-xl border border-ink-900 bg-transparent shadow-none ring-0"
+                className="border border-ink-900 bg-transparent shadow-none ring-0"
             >
                 <CardHeader>
                     <CardTitle className="font-sans text-sm font-medium tracking-normal text-ink-200 normal-case">
@@ -184,7 +184,7 @@ function Profile() {
                         {activity.map((count, index) => (
                             <span
                                 key={index}
-                                className={cn("size-3 rounded-sm", level(count))}
+                                className={cn("size-3", level(count))}
                                 title={`${count} tests`}
                             />
                         ))}
@@ -192,7 +192,7 @@ function Profile() {
                     <div className="mt-3 flex items-center justify-end gap-1 text-xs text-ink-500">
                         less
                         {activityLevels.map((color) => (
-                            <span key={color} className={cn("size-3 rounded-sm", color)} />
+                            <span key={color} className={cn("size-3", color)} />
                         ))}
                         more
                     </div>
@@ -201,7 +201,7 @@ function Profile() {
 
             <Card
                 size="sm"
-                className="rounded-xl border border-ink-900 bg-transparent shadow-none ring-0"
+                className="border border-ink-900 bg-transparent shadow-none ring-0"
             >
                 <CardHeader>
                     <CardTitle className="font-sans text-sm font-medium tracking-normal text-ink-200 normal-case">

@@ -28,7 +28,7 @@ export const Field = ({
                 <Input
                     aria-invalid={error ? true : undefined}
                     className={cn(
-                        "h-10 rounded-md border-ink-800 bg-ink-950 px-3 py-0 text-sm text-ink-100 placeholder:text-ink-600 focus:border-primary focus-visible:border-primary md:text-sm",
+                        "h-10 border-ink-800 bg-ink-950 px-3 py-0 text-sm text-ink-100 placeholder:text-ink-600 focus:border-primary focus-visible:border-primary md:text-sm",
                         error && "border-rose-700",
                         end && "pr-10",
                         className,

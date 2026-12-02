@@ -21,9 +21,9 @@ function Sitemap() {
                 </div>
                 <a
                     href="/sitemap.xml"
-                    className="flex items-center gap-2 rounded-lg border border-ink-800 px-3 py-2 font-mono text-sm text-ink-300 hover:border-primary hover:text-primary"
+                    className="flex items-center gap-2 border border-ink-800 px-3 py-2 font-mono text-sm text-ink-300 hover:border-primary hover:text-primary"
                 >
-                    <span className="rounded bg-ink-900 px-1.5 text-xs">XML</span>
+                    <span className="bg-ink-900 px-1.5 text-xs">XML</span>
                     sitemap.xml
                 </a>
             </div>
@@ -31,7 +31,7 @@ function Sitemap() {
                 {sitemapGroups.map((group) => (
                     <section
                         key={group.title}
-                        className="rounded-2xl border border-ink-900 bg-ink-900/30 p-5"
+                        className="border border-ink-900 bg-ink-900/30 p-5"
                     >
                         <h2 className="mb-3 text-xs font-medium tracking-wider text-ink-500 uppercase">
                             {group.title}
@@ -41,7 +41,7 @@ function Sitemap() {
                                 <li key={link.href}>
                                     <Link
                                         to={link.href}
-                                        className="group flex items-center justify-between gap-4 rounded-lg px-3 py-2.5 hover:bg-ink-900"
+                                        className="group flex items-center justify-between gap-4 px-3 py-2.5 hover:bg-ink-900"
                                     >
                                         <span>
                                             <span className="block text-sm text-ink-100 group-hover:text-primary">

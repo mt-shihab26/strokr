@@ -9,7 +9,7 @@
     <div class="grid items-start gap-10 lg:grid-cols-[12rem_1fr]">
         <nav class="hidden flex-col gap-1 text-sm lg:sticky lg:top-28 lg:flex">
             <% sections.forEach((s, i) => { %>
-            <a href="#s<%= i %>" class="rounded-lg px-3 py-1.5 text-ink-500 hover:bg-ink-900 hover:text-ink-200"><%= s.title %></a>
+            <a href="#s<%= i %>" class="px-3 py-1.5 text-ink-500 hover:bg-ink-900 hover:text-ink-200"><%= s.title %></a>
             <% }) %>
         </nav>
         <article class="flex max-w-2xl flex-col gap-8">

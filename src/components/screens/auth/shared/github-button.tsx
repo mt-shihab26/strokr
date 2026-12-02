@@ -9,7 +9,7 @@ export const GitHubButton = () => {
             <Button
                 type="button"
                 variant="outline"
-                className="h-10 gap-2 rounded-lg border-ink-800 bg-ink-950 text-sm font-normal tracking-normal text-ink-200 normal-case hover:border-ink-700 hover:bg-ink-900 hover:text-ink-200 dark:hover:bg-ink-900"
+                className="h-10 gap-2 border-ink-800 bg-ink-950 text-sm font-normal tracking-normal text-ink-200 normal-case hover:border-ink-700 hover:bg-ink-900 hover:text-ink-200 dark:hover:bg-ink-900"
             >
                 <GitHubIcon className="size-4" fill="currentColor" aria-hidden="true" />
                 Continue with GitHub
