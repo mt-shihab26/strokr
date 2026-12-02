@@ -11,7 +11,7 @@ import { enqueue } from "./queue";
 import { deleteFilesFor } from "./files";
 import { usernamePattern } from "@/rules/fields";
 import { messages } from "@/rules/messages";
-import { isUsernameTaken } from "@/models/users";
+import { findUserIdByEmail, isUsernameTaken } from "@/models/users";
 import { verificationEmail } from "@/mails/verification";
 import { changeEmailEmail } from "@/mails/change-email";
 import { resetPasswordEmail } from "@/mails/reset-password";
@@ -136,6 +136,12 @@ export const authServer = betterAuth({
             },
             update: {
                 before: async (user, ctx) => {
+                    if (user.email !== undefined && (await findUserIdByEmail(user.email))) {
+                        if (ctx?.path === "/verify-email") {
+                            throw ctx.redirect(`${ctx.query?.callbackURL ?? "/"}?error=EMAIL_TAKEN`);
+                        }
+                        throw new APIError("BAD_REQUEST", { message: messages.emailTaken });
+                    }
                     if (user.name === undefined) return;
                     await checkUsername(user.name, ctx?.context.session?.user.id);
                 },

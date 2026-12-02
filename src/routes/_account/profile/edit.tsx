@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/alert-dialog";
 
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { z } from "zod";
 import { cn } from "@/lib/utils";
 import { accessPrivate } from "@/lib/access";
 
@@ -38,6 +39,7 @@ const privacyRows: [string, string, boolean][] = [
 ];
 
 export const Route = createFileRoute("/_account/profile/edit")({
+    validateSearch: z.object({ error: z.string().optional() }),
     beforeLoad: accessPrivate,
     head: () => ({ meta: [{ title: "Edit profile — strokr" }] }),
     component: ProfileEdit,

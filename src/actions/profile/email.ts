@@ -3,6 +3,7 @@ import type { TEmailInput } from "@/rules/email";
 
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
+import { APIError } from "better-auth/api";
 import { authMiddleware } from "@/middlewares/auth";
 import { authServer } from "@/lib/server/auth-server";
 import { hour, isRateLimited } from "@/lib/server/rate-limit";
@@ -26,10 +27,17 @@ export const changeEmail = createServerFn({ method: "POST" })
             return { ok: false, errors: { email: messages.emailTaken } };
         }
 
-        await authServer.api.changeEmail({
-            body: { newEmail: data.email, callbackURL: "/profile/edit" },
-            headers: getRequestHeaders(),
-        });
+        try {
+            await authServer.api.changeEmail({
+                body: { newEmail: data.email, callbackURL: "/profile/edit" },
+                headers: getRequestHeaders(),
+            });
+        } catch (error) {
+            if (error instanceof APIError) {
+                return { ok: false, errors: { email: error.message } };
+            }
+            throw error;
+        }
 
         return { ok: true };
     });
