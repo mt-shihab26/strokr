@@ -105,10 +105,7 @@ function About() {
 
             <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {features.map((feature) => (
-                    <div
-                        key={feature.title}
-                        className="border border-ink-900 bg-ink-900/30 p-6"
-                    >
+                    <div key={feature.title} className="border border-ink-900 bg-ink-900/30 p-6">
                         <span className="grid size-10 place-items-center bg-primary/10">
                             <feature.icon className="size-5 text-primary" stroke="currentColor" />
                         </span>

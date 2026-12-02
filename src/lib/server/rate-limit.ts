@@ -1,13 +1,16 @@
 import { getRequestIP } from "@tanstack/react-start/server";
+import type { TLimit } from "@/types/rate-limit";
 import { envServer } from "./env-server";
-import type { TLimit } from "./limits";
+
+export const minute = 60_000;
+export const hour = 60 * minute;
 
 const hits = new Map<string, { count: number; resetAt: number }>();
 
 setInterval(() => {
     const now = Date.now();
     for (const [key, hit] of hits) if (hit.resetAt <= now) hits.delete(key);
-}, 60_000).unref();
+}, minute).unref();
 
 export const isRateLimited = (key: string, { limit, window }: TLimit) => {
     const now = Date.now();

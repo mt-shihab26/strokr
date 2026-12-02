@@ -1,8 +1,5 @@
 import { z } from "zod";
-
-export type TErrors<TInput> = Partial<Record<keyof TInput | "form", string>>;
-
-export type TResult<TInput> = { ok: true } | { ok: false; errors: TErrors<TInput> };
+import type { TErrors } from "@/types/validate";
 
 export const validate = <TSchema extends z.ZodType>(schema: TSchema, input: z.input<TSchema>) => {
     const result = schema.safeParse(input);

@@ -2,17 +2,16 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { APIError } from "better-auth/api";
 import { authServer } from "@/lib/server/auth-server";
-import { limits } from "@/lib/server/limits";
-import { getIP, isRateLimited } from "@/lib/server/rate-limit";
+import { getIP, hour, isRateLimited } from "@/lib/server/rate-limit";
 import { isUsernameTaken } from "@/models/users";
 import { signupSchema, type TSignupInput } from "@/rules/signup";
 import { messages } from "@/rules/messages";
-import type { TResult } from "@/rules/validate";
+import type { TResult } from "@/types/validate";
 
 export const signup = createServerFn({ method: "POST" })
     .validator(signupSchema)
     .handler(async ({ data }): Promise<TResult<TSignupInput>> => {
-        if (isRateLimited(`signup:${getIP()}`, limits.signupIp)) {
+        if (isRateLimited(`signup:${getIP()}`, { limit: 5, window: hour })) {
             return { ok: false, errors: { form: "Too many sign ups. Try again later." } };
         }
 

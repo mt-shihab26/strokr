@@ -1,11 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
-import { authMiddleware } from "@/lib/server/auth-middleware";
+import { authMiddleware } from "@/middlewares/auth";
 import { deleteFilesFor, saveImage } from "@/lib/server/files";
-import { limits } from "@/lib/server/limits";
-import { isRateLimited } from "@/lib/server/rate-limit";
+import { isRateLimited, minute } from "@/lib/server/rate-limit";
 import { maxImageSize, type TPhotoInput } from "@/rules/photo";
 import { messages } from "@/rules/messages";
-import type { TResult } from "@/rules/validate";
+import type { TResult } from "@/types/validate";
 
 export const uploadPhoto = createServerFn({ method: "POST" })
     .middleware([authMiddleware])
@@ -16,7 +15,7 @@ export const uploadPhoto = createServerFn({ method: "POST" })
         return file;
     })
     .handler(async ({ data: file, context: { user } }): Promise<TResult<TPhotoInput>> => {
-        if (isRateLimited(`photo:${user.id}`, limits.photoUpload)) {
+        if (isRateLimited(`photo:${user.id}`, { limit: 10, window: 10 * minute })) {
             return { ok: false, errors: { form: "Too many uploads. Try again later." } };
         }
         if (file.size > maxImageSize) {

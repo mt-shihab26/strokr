@@ -24,9 +24,7 @@ export const Links = () => {
                         )}
                     >
                         <link.icon className="size-4.5" stroke="currentColor" />
-                        {active && (
-                            <span className="absolute -bottom-0.5 h-0.5 w-4 bg-primary" />
-                        )}
+                        {active && <span className="absolute -bottom-0.5 h-0.5 w-4 bg-primary" />}
                         <Tip className={focusTip}>{link.label}</Tip>
                     </Link>
                 );

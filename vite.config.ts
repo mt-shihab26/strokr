@@ -59,6 +59,7 @@ export default defineConfig({
                                     group: [
                                         "@/lib/server/*",
                                         "@/models/*",
+                                        "@/middlewares/*",
                                         "@/schemas",
                                         "@/schemas/*",
                                     ],

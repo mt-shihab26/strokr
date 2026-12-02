@@ -169,10 +169,7 @@ function Profile() {
                 </div>
             </section>
 
-            <Card
-                size="sm"
-                className="border border-ink-900 bg-transparent shadow-none ring-0"
-            >
+            <Card size="sm" className="border border-ink-900 bg-transparent shadow-none ring-0">
                 <CardHeader>
                     <CardTitle className="font-sans text-sm font-medium tracking-normal text-ink-200 normal-case">
                         Activity
@@ -199,10 +196,7 @@ function Profile() {
                 </CardContent>
             </Card>
 
-            <Card
-                size="sm"
-                className="border border-ink-900 bg-transparent shadow-none ring-0"
-            >
+            <Card size="sm" className="border border-ink-900 bg-transparent shadow-none ring-0">
                 <CardHeader>
                     <CardTitle className="font-sans text-sm font-medium tracking-normal text-ink-200 normal-case">
                         Weak keys

@@ -29,10 +29,7 @@ function Sitemap() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
                 {sitemapGroups.map((group) => (
-                    <section
-                        key={group.title}
-                        className="border border-ink-900 bg-ink-900/30 p-5"
-                    >
+                    <section key={group.title} className="border border-ink-900 bg-ink-900/30 p-5">
                         <h2 className="mb-3 text-xs font-medium tracking-wider text-ink-500 uppercase">
                             {group.title}
                         </h2>

@@ -1,11 +1,14 @@
+import type { TResult } from "@/types/validate";
+import type { TEmailInput } from "@/rules/email";
+
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
-import { authMiddleware } from "@/lib/server/auth-middleware";
+import { authMiddleware } from "@/middlewares/auth";
 import { authServer } from "@/lib/server/auth-server";
-import { hour } from "@/lib/utils";
-import { isRateLimited } from "@/lib/server/rate-limit";
-import { emailSchema, type TEmailInput } from "@/rules/email";
-import type { TResult } from "@/rules/validate";
+import { hour, isRateLimited } from "@/lib/server/rate-limit";
+import { emailSchema } from "@/rules/email";
+import { messages } from "@/rules/messages";
+import { findUserIdByEmail } from "@/models/users";
 
 export const changeEmail = createServerFn({ method: "POST" })
     .middleware([authMiddleware])
@@ -15,8 +18,12 @@ export const changeEmail = createServerFn({ method: "POST" })
             return { ok: false, errors: { form: "Too many requests. Try again later." } };
         }
 
-        if (data.email === user.email.toLowerCase()) {
+        const ownerId = await findUserIdByEmail(data.email);
+        if (ownerId === user.id) {
             return { ok: false, errors: { email: "This is already your email." } };
+        }
+        if (ownerId) {
+            return { ok: false, errors: { email: messages.emailTaken } };
         }
 
         await authServer.api.changeEmail({

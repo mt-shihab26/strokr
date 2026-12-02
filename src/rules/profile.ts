@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { countries } from "@/lib/countries";
 import { username } from "./fields";
-import { validate, type TErrors } from "./validate";
+import type { TErrors } from "@/types/validate";
+import { validate } from "./validate";
 
 export const maxBioLength = 160;
 

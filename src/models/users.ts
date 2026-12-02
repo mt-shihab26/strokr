@@ -16,6 +16,15 @@ export const isUsernameTaken = async (username: string, exceptId?: string) => {
     return !!taken;
 };
 
+export const findUserIdByEmail = async (email: string) => {
+    const [user] = await db
+        .select({ id: users.id })
+        .from(users)
+        .where(sql`lower(${users.email}) = ${email.toLowerCase()}`)
+        .limit(1);
+    return user?.id;
+};
+
 export const updateUserProfile = async (
     id: string,
     profile: {

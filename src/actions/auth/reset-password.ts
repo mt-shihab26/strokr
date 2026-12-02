@@ -8,7 +8,7 @@ import {
     resetTokenSchema,
     type TResetPasswordInput,
 } from "@/rules/reset-password";
-import type { TResult } from "@/rules/validate";
+import type { TResult } from "@/types/validate";
 
 export const isResetTokenValid = createServerFn({ method: "GET" })
     .validator(resetTokenSchema)

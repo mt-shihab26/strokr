@@ -1,17 +1,16 @@
 import { createServerFn } from "@tanstack/react-start";
-import { authMiddleware } from "@/lib/server/auth-middleware";
-import { limits } from "@/lib/server/limits";
-import { isRateLimited } from "@/lib/server/rate-limit";
+import { authMiddleware } from "@/middlewares/auth";
+import { isRateLimited, minute } from "@/lib/server/rate-limit";
 import { isUsernameTaken, updateUserProfile } from "@/models/users";
 import { profileSchema, type TProfileInput } from "@/rules/profile";
 import { messages } from "@/rules/messages";
-import type { TResult } from "@/rules/validate";
+import type { TResult } from "@/types/validate";
 
 export const updateProfile = createServerFn({ method: "POST" })
     .middleware([authMiddleware])
     .validator(profileSchema)
     .handler(async ({ data, context: { user } }): Promise<TResult<TProfileInput>> => {
-        if (isRateLimited(`profile:${user.id}`, limits.profileUpdate)) {
+        if (isRateLimited(`profile:${user.id}`, { limit: 20, window: 10 * minute })) {
             return { ok: false, errors: { form: "Too many changes. Try again later." } };
         }
 

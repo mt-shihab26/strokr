@@ -1,5 +1,5 @@
 import type { SubmitEvent } from "react";
-import type { TErrors, TResult } from "@/rules/validate";
+import type { TErrors, TResult } from "@/types/validate";
 import { messages } from "@/rules/messages";
 
 import { useEffect, useRef, useState } from "react";

@@ -2,13 +2,7 @@ import { mkdirSync } from "fs";
 import { readFile, unlink, writeFile } from "fs/promises";
 import { join } from "path";
 import { randomUUID } from "crypto";
-import {
-    deleteFilesOf,
-    findFile,
-    findFileOf,
-    insertFile,
-    type TFileable,
-} from "@/models/files";
+import { deleteFilesOf, findFile, findFileOf, insertFile, type TFileable } from "@/models/files";
 
 const filesDir = ".data/files";
 
@@ -36,11 +30,7 @@ export const fileUrlOf = async (fileable: TFileable) => {
     return file ? fileUrl(file.id) : null;
 };
 
-export const saveImage = async (
-    fileable: TFileable,
-    file: File,
-    options: { public: boolean },
-) => {
+export const saveImage = async (fileable: TFileable, file: File, options: { public: boolean }) => {
     const bytes = new Uint8Array(await file.arrayBuffer());
     const extension = detectImage(bytes);
     if (!extension) return null;
@@ -77,7 +67,5 @@ export const deleteFilesFor = async (
     olderThan?: Parameters<typeof deleteFilesOf>[1],
 ) => {
     const deleted = await deleteFilesOf(fileable, olderThan);
-    await Promise.all(
-        deleted.map((file) => unlink(join(filesDir, file.name)).catch(() => {})),
-    );
+    await Promise.all(deleted.map((file) => unlink(join(filesDir, file.name)).catch(() => {})));
 };

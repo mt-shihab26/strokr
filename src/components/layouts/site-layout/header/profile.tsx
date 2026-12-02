@@ -62,10 +62,7 @@ export const Profile = () => {
                     <p className="truncate text-xs text-ink-500">{user.email}</p>
                 </div>
                 <DropdownMenuSeparator className="my-1 bg-ink-800" />
-                <DropdownMenuItem
-                    render={<Link to="/profile" />}
-                    className={itemClassName}
-                >
+                <DropdownMenuItem render={<Link to="/profile" />} className={itemClassName}>
                     Profile
                 </DropdownMenuItem>
                 <DropdownMenuItem

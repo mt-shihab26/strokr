@@ -1,5 +1,5 @@
 import { messages } from "./messages";
-import type { TErrors } from "./validate";
+import type { TErrors } from "@/types/validate";
 
 export const maxImageSize = 2 * 1024 * 1024;
 

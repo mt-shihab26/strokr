@@ -17,10 +17,7 @@ function InfoLayout() {
 
     return (
         <div className="flex flex-col gap-10">
-            <nav
-                className="flex w-fit gap-1 bg-ink-900/60 p-1 text-sm"
-                aria-label="Info pages"
-            >
+            <nav className="flex w-fit gap-1 bg-ink-900/60 p-1 text-sm" aria-label="Info pages">
                 {tabs.map((tab) => {
                     const active = tab.href === pathname;
                     return (

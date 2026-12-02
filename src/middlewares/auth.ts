@@ -1,6 +1,6 @@
 import { createMiddleware } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
-import { authServer } from "./auth-server";
+import { authServer } from "@/lib/server/auth-server";
 
 export const authMiddleware = createMiddleware({ type: "function" }).server(async ({ next }) => {
     const session = await authServer.api.getSession({ headers: getRequestHeaders() });
