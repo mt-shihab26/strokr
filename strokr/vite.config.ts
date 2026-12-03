@@ -56,7 +56,17 @@ export default defineConfig({
         semi: true,
         singleAttributePerLine: false,
         htmlWhitespaceSensitivity: "css",
-        ignorePatterns: ["**/*.md", "resources/views/**"],
+        ignorePatterns: [
+            "AGENTS.md",
+            "**/storage/**",
+            "**/target/**",
+            "**/.agents/**",
+            "**/.claude/**",
+            "**/.cursor/**",
+            "**/.junie/**",
+            "resources/views/**",
+            "resources/js/components/ui/**",
+        ],
         sortTailwindcss: { stylesheet: "resources/css/app.css" },
         overrides: [
             {
