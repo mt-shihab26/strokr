@@ -23,20 +23,20 @@
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "tailwindcss": "^4.3.5",
-        "typescript": "^5.9.3",
+        "typescript": "^7.0.2",
         "vgpu": "^0.6.0",
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+        "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.0"
     },
     "devDependencies": {
         "@types/node": "^26.6.11",
         "@vgpu/wgsl": "^0.6.0",
         "concurrently": "^10.1.0",
         "laravel-vite-plugin": "^3.2.1",
-        "nodemon": "3.1.11",
-        "vite-plus": "1.8.0"
+        "nodemon": "^3.1.14",
+        "vite-plus": "^1.9.0"
     },
     "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+        "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.0"
     },
     "engines": {
         "node": ">=26.0.0"
