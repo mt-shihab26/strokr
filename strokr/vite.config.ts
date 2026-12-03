@@ -1,4 +1,3 @@
-import { wgslVitePlugin } from "@vgpu/wgsl/loader-vite";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
 import inertia from "@inertiajs/vite";
@@ -17,7 +16,6 @@ export default defineConfig({
         inertia(),
         tailwindcss(),
         react(),
-        wgslVitePlugin(),
     ]),
     server: {
         host: "localhost",
