@@ -22,9 +22,9 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 - Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `cargo run -- <command>` if the `laravel` CLI is not installed
 - Lint Rust: `cargo clippy --all-targets`
 - Format Rust: `cargo fmt`
-- Typecheck + lint frontend: `npm run lint`
-- Format frontend: `npm run format`
-- Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
+- Typecheck + lint frontend: `bun run lint`
+- Format frontend: `bun run format`
+- Build frontend assets: `bun run build` (or `bun run build:ssr` for SSR)
 
 ## Conventions
 
