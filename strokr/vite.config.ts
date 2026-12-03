@@ -32,6 +32,11 @@ export default defineConfig({
             ],
         },
     },
+    test: {
+        include: ["resources/js/tests/**/*.test.ts"],
+        environment: "node",
+        passWithNoTests: true,
+    },
     lint: {
         ignorePatterns: [
             "node_modules/**",

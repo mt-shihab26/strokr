@@ -40,8 +40,8 @@ Put reusable components in `resources/js/components/`, layouts in `resources/js/
 ## Verification Commands
 
 ```sh
-npm run types:check   # TypeScript typecheck (tsc --noEmit)
-npm run check         # Vite Plus lint/format check
+npm run lint          # TypeScript typecheck + Vite Plus lint
+npm run format        # Vite Plus format
 npm run build         # Production frontend build
 npm run build:ssr     # Production client + SSR build
 ```
