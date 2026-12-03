@@ -1,15 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
-import laravel from '../../images/laravel.svg';
-import sky from '../../images/sky.webp';
+import laravel from "@assets/laravel.svg";
+import sky from "@assets/sky.webp";
 
-interface Props {
-    laravelVersion: string;
-}
+const docs = "https://laravel.com/rust/docs";
 
-const docs = 'https://laravel.com/rust/docs';
-
-export default function Welcome({ laravelVersion }: Props) {
+const Welcome = ({ laravelVersion }: { laravelVersion: string }) => {
     return (
         <>
             <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white text-[#706f6c]">
@@ -25,7 +21,7 @@ export default function Welcome({ laravelVersion }: Props) {
                     <a
                         href={docs}
                         target="_blank"
-                        className="font-medium text-zinc-400 underline decoration-zinc-500/30 underline-offset-4 transition hover:decoration-zinc-500 text-[11px]"
+                        className="text-[11px] font-medium text-zinc-400 underline decoration-zinc-500/30 underline-offset-4 transition hover:decoration-zinc-500"
                     >
                         Documentation
                     </a>
@@ -33,7 +29,9 @@ export default function Welcome({ laravelVersion }: Props) {
             </div>
         </>
     );
-}
+};
+
+export default Welcome;
 
 /** Draws the WebGPU terrain, keeping the sky image for browsers without WebGPU. */
 function Terrain() {
@@ -44,7 +42,7 @@ function Terrain() {
         let stop: (() => void) | undefined;
         let cancelled = false;
 
-        import('../welcome/terrain')
+        import("../welcome/terrain")
             .then(({ renderTerrain }) => {
                 if (cancelled || !canvas.current) return;
                 return renderTerrain(canvas.current);
@@ -71,7 +69,11 @@ function Terrain() {
                     style={{ backgroundImage: `url(${sky})` }}
                 />
             )}
-            <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 size-full" />
+            <canvas
+                ref={canvas}
+                aria-hidden
+                className="pointer-events-none absolute inset-0 size-full"
+            />
         </>
     );
 }
