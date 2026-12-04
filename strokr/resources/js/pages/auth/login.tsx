@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { useForm } from "@inertiajs/react";
 
-import { Head, Link } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -27,10 +27,11 @@ const Login = () => {
 
     return (
         <AuthLayout
+            title="Sign in — strokr"
+            description="Sign in to strokr to sync your typing history and join the leaderboard."
             heading="Welcome back"
             subheading="Sign in to sync your history and join the leaderboard."
         >
-            <Head title="Sign in — strokr" />
             <From
                 onSubmit={handleSubmit}
                 className="flex flex-col gap-4 border border-ink-900 bg-ink-900/40 p-6 shadow-sm"

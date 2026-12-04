@@ -1,11 +1,17 @@
 import type { ReactNode } from "react";
 
+import { Head } from "@inertiajs/react";
+
 export const AuthLayout = ({
+    title,
+    description,
     heading,
     subheading,
     icon,
     children,
 }: {
+    title: string;
+    description: string;
     heading: string;
     subheading: ReactNode;
     icon?: ReactNode;
@@ -13,6 +19,9 @@ export const AuthLayout = ({
 }) => {
     return (
         <>
+            <Head title={title}>
+                <meta head-key="description" name="description" content={description} />
+            </Head>
             <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
                 <div className="absolute -top-40 left-1/2 size-144 -translate-x-1/2 bg-primary/10 blur-3xl" />
             </div>
