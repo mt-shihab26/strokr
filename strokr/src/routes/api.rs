@@ -1,8 +1,11 @@
-use laravel::prelude::*;
+use laravel::{
+    VERSION, abort,
+    prelude::{Json, Router},
+};
 use serde_json::json;
 
 pub fn routes(route: &mut Router) {
-    route.get("/version", async || Json(json!({ "laravel": laravel::VERSION })));
+    route.get("/version", async || Json(json!({ "laravel": VERSION })));
 
-    route.fallback(async || laravel::abort(404));
+    route.fallback(async || abort(404));
 }

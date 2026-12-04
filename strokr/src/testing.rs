@@ -1,5 +1,4 @@
-use laravel::Application;
-use laravel::foundation::ApplicationBuilder;
+use laravel::{Application, foundation::ApplicationBuilder};
 
 /// Create a fresh application for tests, reading `.env.testing` or `.env` with the overrides below.
 pub fn create() -> Application {

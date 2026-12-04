@@ -3,7 +3,7 @@ import sky from "@assets/sky.webp";
 
 const docs = "https://laravel.com/rust/docs";
 
-const Welcome = ({ laravelVersion }: { laravelVersion: string }) => {
+const Welcome = ({ version }: { version: string }) => {
     return (
         <>
             <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white text-[#706f6c]">
@@ -16,7 +16,7 @@ const Welcome = ({ laravelVersion }: { laravelVersion: string }) => {
                     <img
                         src={laravel}
                         alt="Laravel"
-                        title={`Laravel for Rust v${laravelVersion}`}
+                        title={`Laravel for Rust v${version}`}
                         className="h-6 w-auto opacity-65"
                     />
                     <a
