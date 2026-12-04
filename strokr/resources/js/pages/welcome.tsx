@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { RootLayout } from "@/components/layouts/root-layout";
+import { SiteLayout } from "@/components/layouts/site-layout";
 
 import laravel from "@assets/laravel.svg";
 import sky from "@assets/sky.webp";
@@ -9,7 +10,10 @@ const docs = "https://laravel.com/rust/docs";
 
 const Welcome = ({ version }: { version: string }) => {
     return (
-        <>
+        <SiteLayout
+            title="strokr — typing speed trainer"
+            description="A keyboard-first typing speed trainer with per-character feedback, charts and history."
+        >
             <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white text-[#706f6c]">
                 <div
                     className="absolute inset-0 bg-cover bg-top bg-no-repeat opacity-20"
@@ -32,7 +36,7 @@ const Welcome = ({ version }: { version: string }) => {
                     </a>
                 </footer>
             </div>
-        </>
+        </SiteLayout>
     );
 };
 
