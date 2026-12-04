@@ -1,5 +1,79 @@
+import type { ReactNode } from "react";
+
+import { useForm } from "@inertiajs/react";
+
+import { Head, Link } from "@inertiajs/react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { EmailField } from "@/components/elements/email-field";
+import { PasswordField } from "@/components/elements/password-field";
+import { AuthLayout } from "@/components/layouts/auth-layout";
+import { RootLayout } from "@/components/layouts/root-layout";
+import { ForgotPasswordLink } from "@/components/screens/auth/shared/forgot-password-link";
+import { GitHubButton } from "@/components/screens/auth/shared/github-button";
+import { From } from "@/components/elements/form";
+
 const Login = () => {
-    return <div>Hello Login</div>;
+    const { data, setData, post, processing, errors } = useForm({
+        email: "",
+        password: "",
+        remember: true,
+    });
+
+    const handleSubmit = () => {
+        post("/login", { onFinish: () => setData("password", "") });
+    };
+
+    return (
+        <AuthLayout
+            heading="Welcome back"
+            subheading="Sign in to sync your history and join the leaderboard."
+        >
+            <Head title="Sign in — strokr" />
+            <From
+                onSubmit={handleSubmit}
+                className="flex flex-col gap-4 border border-ink-900 bg-ink-900/40 p-6 shadow-sm"
+            >
+                <GitHubButton />
+                <EmailField
+                    value={data.email}
+                    onChange={(event) => setData("email", event.target.value)}
+                    error={errors.email}
+                />
+                <PasswordField
+                    aside={<ForgotPasswordLink />}
+                    value={data.password}
+                    onChange={(event) => setData("password", event.target.value)}
+                    error={errors.password}
+                />
+                <Label className="font-normal tracking-normal text-ink-500 normal-case">
+                    <Checkbox
+                        name="remember"
+                        checked={data.remember}
+                        onCheckedChange={(checked) => setData("remember", checked)}
+                        className="size-3.5 border-ink-700 [&_svg]:size-3"
+                    />
+                    Keep me signed in
+                </Label>
+                <Button
+                    type="submit"
+                    disabled={processing}
+                    className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
+                >
+                    {processing ? "Signing in…" : "Sign in"}
+                </Button>
+            </From>
+            <p className="mt-6 text-center text-sm text-ink-500">
+                No account?{" "}
+                <Link href="/signup" className="text-primary hover:underline">
+                    Sign up
+                </Link>
+            </p>
+        </AuthLayout>
+    );
 };
+
+Login.layout = (page: ReactNode) => <RootLayout>{page}</RootLayout>;
 
 export default Login;
