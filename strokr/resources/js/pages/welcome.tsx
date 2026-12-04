@@ -1,3 +1,7 @@
+import type { ReactNode } from "react";
+
+import { RootLayout } from "@/components/layouts/root-layout";
+
 import laravel from "@assets/laravel.svg";
 import sky from "@assets/sky.webp";
 
@@ -31,5 +35,7 @@ const Welcome = ({ version }: { version: string }) => {
         </>
     );
 };
+
+Welcome.layout = (page: ReactNode) => <RootLayout>{page}</RootLayout>;
 
 export default Welcome;
