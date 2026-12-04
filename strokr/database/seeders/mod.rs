@@ -1,5 +1,4 @@
-use laravel::db::seeder;
-use laravel::model::create;
+use laravel::{db::seeder, model::create};
 
 use crate::models::User;
 
