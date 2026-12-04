@@ -93,7 +93,7 @@ export async function loadHighlighter(language: string) {
                     : tokenize(code);
 
             return {
-                lines: tokenSpans,
+                lines: tokenSpans(tokens),
                 state: shiki.getLastGrammarState(tokens),
             };
         },
