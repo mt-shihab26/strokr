@@ -1,7 +1,10 @@
-use laravel::auth::{Authenticatable, RememberToken};
-use laravel::hash::PasswordHash;
-use laravel::model::{Faker, IntoCreate, create, factory, model};
-use laravel::time::Timestamp;
+use laravel::{
+    auth::{Authenticatable, RememberToken},
+    hash::PasswordHash,
+    model::{Faker, IntoCreate, create, factory, model},
+    now,
+    time::Timestamp,
+};
 
 #[model]
 #[derive(Authenticatable)]
@@ -26,7 +29,7 @@ impl UserFactory {
         create!(User {
             name: fake.name(),
             email: fake.unique().email(),
-            email_verified_at: laravel::now(),
+            email_verified_at: now(),
             password: "password",
         })
     }

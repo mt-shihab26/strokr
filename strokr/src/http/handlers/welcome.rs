@@ -1,5 +1,5 @@
-use laravel::inertia::{self, Page, props};
+use laravel::inertia::{Page, props, render};
 
 pub async fn show() -> Page {
-    inertia::render("welcome", props! { laravelVersion => laravel::VERSION })
+    render("welcome", props! { laravelVersion => laravel::VERSION })
 }

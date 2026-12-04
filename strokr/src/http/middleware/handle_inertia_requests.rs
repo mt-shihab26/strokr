@@ -1,10 +1,13 @@
-use laravel::inertia::{self, Props, props};
-use laravel::prelude::*;
+use laravel::{
+    Result,
+    inertia::{Middleware, Props, props},
+    prelude::Request,
+};
 
 pub struct HandleInertiaRequests;
 
-impl inertia::Middleware for HandleInertiaRequests {
-    async fn share(&self, request: &Request) -> laravel::Result<Props> {
+impl Middleware for HandleInertiaRequests {
+    async fn share(&self, request: &Request) -> Result<Props> {
         Ok(props! {
             name => laravel::config().app.name.clone(),
             status => request.session().ok().and_then(|session| session.get::<String>("status")),

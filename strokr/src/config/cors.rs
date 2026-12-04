@@ -1,8 +1,12 @@
-use laravel::config;
-use laravel::config::cors::{Allowed, Cors};
-use laravel::time::ToSpan;
+use laravel::{
+    config::{
+        cors::{Allowed, Cors},
+        section,
+    },
+    time::ToSpan,
+};
 
-#[config::section]
+#[section]
 fn cors() -> Cors {
     Cors {
         paths: vec!["api/*".to_owned()],

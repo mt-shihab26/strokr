@@ -1,7 +1,10 @@
-use laravel::config::database::{ConnectionConfig, Database};
-use laravel::config::{self, Env};
+use laravel::config::{
+    Env,
+    database::{ConnectionConfig, Database},
+    section,
+};
 
-#[config::section]
+#[section]
 fn database(env: &Env) -> Database {
     let mut database = Database::from_env(env);
 
