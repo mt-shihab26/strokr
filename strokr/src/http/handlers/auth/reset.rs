@@ -6,7 +6,6 @@ use laravel::{
     prelude::{Redirect, Valid, *},
 };
 
-use crate::http::handlers::auth::login;
 use crate::models::User;
 
 #[laravel::query]
@@ -45,5 +44,5 @@ pub async fn store(
         .reset(&form.email, &form.token, &form.password)
         .await?;
 
-    Ok(redirect!(login::create).with("success", "Your password has been reset."))
+    Ok(Redirect::to("/login").with("success", "Your password has been reset."))
 }

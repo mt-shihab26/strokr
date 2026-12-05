@@ -15,6 +15,7 @@ import { messages } from "@/lib/messages";
 
 import { Button } from "@/components/ui/button";
 import { PasswordField } from "@/components/elements/password-field";
+import { Form } from "@/components/elements/form";
 import { LockIcon } from "@/components/icons/lock-icon";
 import { AuthLayout } from "@/components/layouts/auth-layout";
 import { RootLayout } from "@/components/layouts/root-layout";
@@ -52,9 +53,7 @@ const ResetPassword = ({ token, email }: { token: string; email: string }) => {
             heading="Choose a new password"
             subheading="Pick something you haven't used here before."
         >
-            <form
-                method="post"
-                noValidate
+            <Form
                 onSubmit={handleSubmit}
                 className="flex flex-col gap-4 border border-ink-900 bg-ink-900/40 p-6 shadow-sm"
             >
@@ -100,7 +99,7 @@ const ResetPassword = ({ token, email }: { token: string; email: string }) => {
                 >
                     {processing ? "Updating…" : "Update password"}
                 </Button>
-            </form>
+            </Form>
             <p className="mt-6 text-center text-sm text-ink-500">
                 <Link href="/login" className="text-primary hover:underline">
                     ← Back to sign in
