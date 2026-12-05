@@ -28,6 +28,11 @@ pub fn routes(route: &mut Router) {
             route.get("/", auth::signup::create);
             route.post("/", auth::signup::store);
         });
+
+        route.prefix("/forgot-password").group(|route| {
+            route.get("/", auth::forgot::create);
+            route.post("/", auth::forgot::store);
+        });
     });
 
     route

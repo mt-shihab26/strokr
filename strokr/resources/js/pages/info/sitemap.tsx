@@ -41,7 +41,7 @@ const Sitemap = () => {
                                 {group.links.map((link) => (
                                     <li key={link.href}>
                                         <Link
-                                            src={link.href}
+                                            href={link.href}
                                             className="group flex items-center justify-between gap-4 px-3 py-2.5 hover:bg-ink-900"
                                         >
                                             <span>
