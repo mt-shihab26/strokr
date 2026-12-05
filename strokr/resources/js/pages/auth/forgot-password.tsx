@@ -1,5 +1,8 @@
+import type { ReactNode } from "react";
+
 import { useForm } from "@inertiajs/react";
 
+import { RootLayout } from "@/components/layouts/root-layout";
 import { Button } from "@/components/ui/button";
 import { EmailField } from "@/components/elements/email-field";
 import { CheckIcon } from "@/components/icons/check-icon";
@@ -67,5 +70,7 @@ const ForgotPassword = () => {
         </AuthLayout>
     );
 };
+
+ForgotPassword.layout = (page: ReactNode) => <RootLayout>{page}</RootLayout>;
 
 export default ForgotPassword;

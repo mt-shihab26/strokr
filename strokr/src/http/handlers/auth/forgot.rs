@@ -1,15 +1,13 @@
 use laravel::{
     Result,
-    auth::{self, Auth},
-    hash::Password,
+    auth::Passwords,
     inertia::{Page, props, render},
     input,
     prelude::{Redirect, Valid},
 };
 
-use crate::{http::handlers::welcome, models::User};
+use crate::models::User;
 
-#[auth::page(login)]
 pub async fn create() -> Page {
     render("auth/forgot-password", props! {})
 }
@@ -20,16 +18,13 @@ pub struct Form {
     #[transform(lowercase)]
     #[validate(required, email)]
     email: String,
-    #[validate(required)]
-    password: Password,
-    #[serde(default)]
-    remember: bool,
 }
 
-pub async fn store(auth: Auth<User>, form: Valid<Form>) -> Result<Redirect> {
-    auth.attempt(&form.email, &form.password)
-        .remember(form.remember)
-        .await?;
+pub async fn store(passwords: Passwords<User>, Valid(form): Valid<Form>) -> Result<Redirect> {
+    passwords.send_reset_link(&form.email).await?;
 
-    Ok(Redirect::intended(welcome::show, ()))
+    Ok(Redirect::back().with(
+        "success",
+        "If that email has an account, we've sent it a reset link.",
+    ))
 }

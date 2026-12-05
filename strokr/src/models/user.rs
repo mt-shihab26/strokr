@@ -1,6 +1,7 @@
 use laravel::{
     auth::{Authenticatable, RememberToken},
     hash::PasswordHash,
+    mail::Address,
     model::{Faker, IntoCreate, create, factory, model},
     now,
     time::Timestamp,
@@ -20,6 +21,12 @@ pub struct User {
     pub show_on_leaderboard: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+}
+
+impl From<&User> for Address {
+    fn from(user: &User) -> Self {
+        Address::new(&user.email).with_name(&user.username)
+    }
 }
 
 #[factory(User)]

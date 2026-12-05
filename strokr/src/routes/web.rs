@@ -33,6 +33,11 @@ pub fn routes(route: &mut Router) {
             route.get("/", auth::forgot::create);
             route.post("/", auth::forgot::store);
         });
+
+        route.prefix("/reset-password").group(|route| {
+            route.get("/{token}", auth::reset::create);
+            route.post("/", auth::reset::store);
+        });
     });
 
     route
