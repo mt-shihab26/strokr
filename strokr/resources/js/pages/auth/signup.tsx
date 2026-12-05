@@ -1,6 +1,13 @@
+import {
+    getStrength,
+    getStrengthColor,
+    isTooShort,
+    minPasswordLength,
+    strengthColors,
+} from "@/lib/password";
+
 import { cn } from "@/lib/utils";
 import { messages } from "@/lib/messages";
-import { getStrength, isTooShort, minPasswordLength, strengthColors } from "@/lib/password";
 import { useForm } from "@inertiajs/react";
 
 import { Form } from "@/components/elements/form";
@@ -82,15 +89,17 @@ const Signup = () => {
                                 key={index}
                                 className={cn(
                                     "h-1 flex-1",
-                                    index < strength ? strengthColors[strength - 1] : "bg-ink-800",
+                                    index < strength ? getStrengthColor(strength) : "bg-ink-800",
                                 )}
                             />
                         ))}
                     </div>
                 </div>
                 <PasswordField
+                    label="Confirm password"
+                    name="confirm"
                     autoComplete="new-password"
-                    placeholder={`At least ${minPasswordLength} characters`}
+                    placeholder="Type it again"
                     value={data.password_confirmation}
                     onChange={(v) => setData("password_confirmation", v)}
                     error={errors.password_confirmation}

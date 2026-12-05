@@ -7,6 +7,10 @@ export const strengthColors = [
     "bg-emerald-500",
 ];
 
+export const getStrengthColor = (index: number) => {
+    return strengthColors[index - 1];
+};
+
 export const isTooShort = (password: string): boolean => {
     return password.length > 0 && password.length < minPasswordLength;
 };
@@ -20,4 +24,10 @@ export const getStrength = (password: string): number => {
         /[^A-Za-z0-9]/.test(password),
     ];
     return Math.max(1, checks.filter(Boolean).length);
+};
+
+const strengthLabels = ["Weak password", "Fair password", "Good password", "Strong password"];
+
+export const getStrengthLabel = (index: number) => {
+    return strengthLabels[index - 1];
 };
