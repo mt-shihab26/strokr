@@ -6,14 +6,20 @@ export const useFlash = () => {
     const { success, error, info } = usePage().props.shared.flash;
 
     useEffect(() => {
-        toast.add({ type: "success", title: success });
+        if (success) {
+            toast.add({ type: "success", title: success });
+        }
     }, [success]);
 
     useEffect(() => {
-        toast.add({ type: "error", title: error });
+        if (error) {
+            toast.add({ type: "error", title: error });
+        }
     }, [error]);
 
     useEffect(() => {
-        toast.add({ type: "info", title: info });
+        if (info) {
+            toast.add({ type: "info", title: info });
+        }
     }, [info]);
 };
