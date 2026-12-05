@@ -23,7 +23,7 @@ pub struct Form {
     #[transform(lowercase)]
     #[validate(required, email, unique(User::email))]
     email: String,
-    #[validate(required, confirmed)]
+    #[validate(required, password, confirmed)]
     password: Password,
     #[fill(skip)]
     password_confirmation: String,

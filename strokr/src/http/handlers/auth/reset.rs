@@ -1,25 +1,48 @@
 use laravel::{
     Result,
-    auth::Auth,
+    auth::{self, Passwords},
+    hash::Password,
     inertia::{Page, props, render},
-    input,
-    prelude::{Redirect, Valid},
+    prelude::{Redirect, Valid, *},
 };
 
 use crate::models::User;
 
-pub async fn create() -> Page {
-    render("auth/reset-password", props! {})
-}
-
-#[input]
-#[validate(anyone)]
-pub struct Form {
-    #[transform(lowercase)]
-    #[validate(required, email)]
+#[laravel::query]
+pub struct ResetLink {
+    #[default]
     email: String,
 }
 
-pub async fn store(_auth: Auth<User>, _form: Valid<Form>) -> Result<Redirect> {
-    Ok(Redirect::back())
+#[auth::page(reset_password)]
+pub async fn create(
+    Params(token): Params<String>,
+    Query(ResetLink { email }): Query<ResetLink>,
+) -> Page {
+    render(
+        "auth/reset-password",
+        props! {"token" => token, "email" => email},
+    )
+}
+
+#[laravel::input]
+#[validate(anyone)]
+pub struct ResetPassword {
+    #[validate(required)]
+    token: String,
+    #[validate(required, email)]
+    email: String,
+    #[validate(required, password, confirmed)]
+    password: Password,
+}
+
+pub async fn store(
+    passwords: Passwords<User>,
+    Valid(form): Valid<ResetPassword>,
+) -> Result<Redirect> {
+    passwords
+        .reset(&form.email, &form.token, &form.password)
+        .await?;
+
+    Ok(redirect!(auth::show_login).with("success", "Your password has been reset."))
 }
