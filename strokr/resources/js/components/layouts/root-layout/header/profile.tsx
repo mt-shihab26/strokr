@@ -6,12 +6,13 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-import { Link, usePage } from "@inertiajs/react";
+import { usePage } from "@inertiajs/react";
 import { useUser } from "@/hooks/use-user";
 import { cn, getInitials } from "@/lib/utils";
 import { useLogout } from "@/hooks/use-logout";
 
 import { Tip } from "./tip";
+import { Link } from "@inertiajs/react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const itemClassName =
@@ -19,7 +20,7 @@ const itemClassName =
 
 export const Profile = () => {
     const { url } = usePage();
-    const user = useUser();
+    const { user } = useUser();
 
     const logout = useLogout();
 
@@ -40,9 +41,7 @@ export const Profile = () => {
                 aria-label="Account"
                 className={cn(
                     "group/tip relative cursor-pointer ring-2 ring-offset-2 ring-offset-ink-950 data-popup-open:ring-primary",
-                    url === "/profile"
-                        ? "ring-primary"
-                        : "ring-transparent hover:ring-ink-700",
+                    url === "/profile" ? "ring-primary" : "ring-transparent hover:ring-ink-700",
                 )}
             >
                 <Avatar className="size-9 after:hidden">
@@ -66,10 +65,7 @@ export const Profile = () => {
                 <DropdownMenuItem render={<Link href="/profile" />} className={itemClassName}>
                     Profile
                 </DropdownMenuItem>
-                <DropdownMenuItem
-                    render={<Link href="/settings" />}
-                    className={itemClassName}
-                >
+                <DropdownMenuItem render={<Link href="/settings" />} className={itemClassName}>
                     Settings
                 </DropdownMenuItem>
                 <DropdownMenuSeparator className="my-1 bg-ink-800" />

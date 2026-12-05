@@ -4,6 +4,8 @@ use laravel::{
     prelude::Request,
 };
 
+use crate::models::User;
+
 pub struct HandleInertiaRequests;
 
 impl Middleware for HandleInertiaRequests {
@@ -11,6 +13,7 @@ impl Middleware for HandleInertiaRequests {
         Ok(props! {
             name => laravel::config().app.name.clone(),
             status => request.session().ok().and_then(|session| session.get::<String>("status")),
+            user => request.user::<User>().await?,
         })
     }
 
