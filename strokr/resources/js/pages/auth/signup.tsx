@@ -20,13 +20,13 @@ const Signup = () => {
         email: string;
         password: string;
         password_confirmation: string;
-        profile_public: boolean;
+        show_on_leaderboard: boolean;
     }>({
         username: "",
         email: "",
         password: "",
         password_confirmation: "",
-        profile_public: false,
+        show_on_leaderboard: false,
     });
 
     const handleSubmit = () => {
@@ -97,8 +97,8 @@ const Signup = () => {
                     <Checkbox
                         name="showOnLeaderboard"
                         className="mt-0.5 size-3.5 border-ink-700 [&_svg]:size-3"
-                        checked={data.profile_public}
-                        onCheckedChange={(checked) => setData("profile_public", checked)}
+                        checked={data.show_on_leaderboard}
+                        onCheckedChange={(checked) => setData("show_on_leaderboard", checked)}
                     />
                     Show me on the public leaderboard
                 </Label>

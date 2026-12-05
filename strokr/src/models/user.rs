@@ -17,6 +17,7 @@ pub struct User {
     pub password: PasswordHash,
     #[serde(skip)]
     pub remember_token: Option<RememberToken>,
+    pub show_on_leaderboard: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 }
@@ -31,6 +32,7 @@ impl UserFactory {
             email: fake.unique().email(),
             email_verified_at: now(),
             password: "password",
+            show_on_leaderboard: false,
         })
     }
 
