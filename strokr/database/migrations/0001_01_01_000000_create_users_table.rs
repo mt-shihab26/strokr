@@ -14,6 +14,10 @@ pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
         })
         .await?;
 
+    tx.query("UPDATE users SET email_verified_at = NULL WHERE email_verified_at LIKE '$2%'")
+        .statement()
+        .await?;
+
     tx.schema()
         .create("sessions", |table| {
             table.string("id").primary();
