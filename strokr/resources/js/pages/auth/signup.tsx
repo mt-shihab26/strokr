@@ -31,7 +31,9 @@ const Signup = () => {
 
     const handleSubmit = () => {
         post("/signup", {
-            onFinish: () => setData({ password: "", password_confirmation: "" }),
+            onFinish: () => {
+                setData((data) => ({ ...data, password: "", password_confirmation: "" }));
+            },
         });
     };
 
