@@ -1,5 +1,5 @@
 use laravel::{
-    Result, VERSION,
+    Result,
     auth::Auth,
     hash::Password,
     inertia::{Page, props, render},
@@ -11,7 +11,7 @@ use laravel::{
 use crate::{http::handlers::welcome, models::User};
 
 pub async fn create() -> Page {
-    render("auth/signup", props! { version => VERSION })
+    render("auth/signup", props! {})
 }
 
 #[input(fills = User)]

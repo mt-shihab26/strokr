@@ -5,10 +5,14 @@ use laravel::{
     prelude::Router,
 };
 
-use crate::http::handlers::{auth, welcome};
+use crate::http::handlers::{auth, info, welcome};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
+
+    route.group(|route| {
+        route.get("/sitemap", info::sitemap);
+    });
 
     route.middleware(Authenticate).group(|route| {
         route.post("/logout", auth::logout::action);
