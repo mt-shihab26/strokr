@@ -6,7 +6,7 @@ import { GitHubIcon } from "@/components/icons/github-icon";
 import { KeyboardShortcuts } from "./keyboard-shortcuts";
 
 export const Footer = () => {
-    const user = useUser();
+    const { user } = useUser();
 
     return (
         <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-ink-900 py-6 text-xs text-ink-600">

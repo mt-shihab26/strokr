@@ -3,7 +3,7 @@ import { useUser } from "@/hooks/use-user";
 
 export const VerifyEmailBar = () => {
     const { url } = usePage();
-    const user = useUser();
+    const { user } = useUser();
 
     if (!user || user.email_verified || url.startsWith("/verify-email")) return null;
 

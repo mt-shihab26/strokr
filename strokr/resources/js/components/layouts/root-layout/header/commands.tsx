@@ -61,7 +61,7 @@ const commandGroups: {
 
 export const Commands = () => {
     const [open, setOpen] = useState<boolean>(false);
-    const user = useUser();
+    const { user } = useUser();
     const logout = useLogout();
 
     const groups = user
