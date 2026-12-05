@@ -17,7 +17,7 @@ pub async fn create() -> Page {
 #[validate(anyone)]
 pub struct Form {
     #[transform(lowercase)]
-    #[validate(required, email, unique(User::username))]
+    #[validate(required, unique(User::username))]
     username: String,
     #[transform(lowercase)]
     #[validate(required, email, unique(User::email))]
@@ -28,6 +28,8 @@ pub struct Form {
 }
 
 pub async fn store(auth: Auth<User>, form: Valid<Form>) -> Result<Redirect> {
+    dbg!(&form.username);
+
     auth.attempt(&form.email, &form.password).await?;
 
     Ok(Redirect::intended(welcome::show, ()))
