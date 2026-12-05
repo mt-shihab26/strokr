@@ -4,19 +4,23 @@ import { useState } from "react";
 
 import { EyeIcon } from "@/components/icons/eye-icon";
 import { EyeOffIcon } from "@/components/icons/eye-off-icon";
-import { Field } from "./field";
+import { InputField } from "./input-field";
+
+type TProps = Omit<ComponentProps<typeof InputField>, "type" | "label" | "end" | "onChange">;
 
 export const PasswordField = ({
     label = "Password",
+    onChange,
     ...props
-}: Omit<ComponentProps<typeof Field>, "type" | "label" | "end"> & {
+}: TProps & {
     label?: ReactNode;
+    onChange: (v: string) => void;
 }) => {
     const [visible, setVisible] = useState(false);
     const Icon = visible ? EyeOffIcon : EyeIcon;
 
     return (
-        <Field
+        <InputField
             label={label}
             type={visible ? "text" : "password"}
             name="password"
@@ -33,6 +37,7 @@ export const PasswordField = ({
                     <Icon className="size-4" stroke="currentColor" />
                 </button>
             }
+            onChange={e => onChange(String(e.target.value))}
             {...props}
         />
     );

@@ -1,20 +1,22 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { Field } from "./field";
+import { InputField } from "./input-field";
+
+type TProps = Omit<ComponentProps<typeof InputField>, "type" | "label" | "onChange">;
 
 export const EmailField = ({
     label = "Email",
+    onChange,
     ...props
-}: Omit<ComponentProps<typeof Field>, "type" | "label"> & {
-    label?: ReactNode;
-}) => {
+}: TProps & { label?: ReactNode; onChange: (v: string) => void }) => {
     return (
-        <Field
+        <InputField
             label={label}
             type="email"
             name="email"
             autoComplete="email"
             placeholder="you@example.com"
+            onChange={(e) => onChange(String(e.target.value))}
             {...props}
         />
     );

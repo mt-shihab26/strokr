@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export const From = ({
+export const Form = ({
     onSubmit,
     children,
     className,

@@ -10,7 +10,7 @@ use laravel::{
 use crate::{http::handlers::welcome, models::User};
 
 #[auth::page(login)]
-pub async fn show() -> Page {
+pub async fn create() -> Page {
     render("auth/login", props! { version => VERSION })
 }
 

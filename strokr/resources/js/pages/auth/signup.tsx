@@ -1,0 +1,134 @@
+import { cn } from "@/lib/utils";
+import { messages } from "@/lib/messages";
+import { getStrength, isTooShort, minPasswordLength, strengthColors } from "@/lib/password";
+import { useForm } from "@inertiajs/react";
+
+import { Form } from "@/components/elements/form";
+import { Link } from "@inertiajs/react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { EmailField } from "@/components/elements/email-field";
+import { GitHubButton } from "@/components/screens/auth/shared/github-button";
+import { PasswordField } from "@/components/elements/password-field";
+import { AuthLayout } from "@/components/layouts/auth-layout";
+import { TextField } from "@/components/elements/text-field";
+
+const Signup = () => {
+    const { data, setData, post, processing, errors } = useForm<{
+        username: string;
+        email: string;
+        password: string;
+        password_confirmation: string;
+        profile_public: boolean;
+    }>({
+        username: "",
+        email: "",
+        password: "",
+        password_confirmation: "",
+        profile_public: false,
+    });
+
+    const handleSubmit = () => {
+        post("/signup", {
+            onFinish: () => setData({ password: "", password_confirmation: "" }),
+        });
+    };
+
+    const strength = getStrength(data.password);
+
+    return (
+        <AuthLayout
+            title="Sign up — strokr"
+            description="Keep your history across devices. Tests you've already taken come with you."
+            heading="Create an account"
+            subheading="Keep your history across devices. Tests you've already taken come with you."
+        >
+            <Form
+                onSubmit={handleSubmit}
+                className="flex flex-col gap-4 border border-ink-900 bg-ink-900/40 p-6 shadow-sm"
+            >
+                <GitHubButton />
+                <TextField
+                    label="Username"
+                    name="username"
+                    autoComplete="username"
+                    placeholder="fastfingers"
+                    value={data.username}
+                    onChange={(v) => setData("username", v)}
+                    error={errors.username}
+                />
+                <EmailField
+                    value={data.email}
+                    onChange={(v) => setData("email", v)}
+                    error={errors.email}
+                />
+                <div className="flex flex-col gap-2">
+                    <PasswordField
+                        autoComplete="new-password"
+                        placeholder={`At least ${minPasswordLength} characters`}
+                        value={data.password}
+                        onChange={(v) => setData("password", v)}
+                        error={
+                            errors.password ??
+                            (isTooShort(data.password) ? messages.passwordTooShort : undefined)
+                        }
+                    />
+                    <div className="flex gap-1">
+                        {strengthColors.map((_, index) => (
+                            <span
+                                key={index}
+                                className={cn(
+                                    "h-1 flex-1",
+                                    index < strength ? strengthColors[strength - 1] : "bg-ink-800",
+                                )}
+                            />
+                        ))}
+                    </div>
+                </div>
+                <PasswordField
+                    autoComplete="new-password"
+                    placeholder={`At least ${minPasswordLength} characters`}
+                    value={data.password_confirmation}
+                    onChange={(v) => setData("password_confirmation", v)}
+                    error={errors.password_confirmation}
+                />
+                <Label className="items-start font-normal tracking-normal text-ink-500 normal-case">
+                    <Checkbox
+                        name="showOnLeaderboard"
+                        className="mt-0.5 size-3.5 border-ink-700 [&_svg]:size-3"
+                        checked={data.profile_public}
+                        onCheckedChange={(checked) => setData("profile_public", checked)}
+                    />
+                    Show me on the public leaderboard
+                </Label>
+                <Button
+                    type="submit"
+                    disabled={processing}
+                    className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
+                >
+                    {processing ? "Creating account…" : "Create account"}
+                </Button>
+                <p className="text-center text-xs text-ink-600">
+                    By signing up you agree to the{" "}
+                    <Link src="/terms" className="underline hover:text-ink-300">
+                        terms
+                    </Link>{" "}
+                    and{" "}
+                    <Link src="/privacy" className="underline hover:text-ink-300">
+                        privacy policy
+                    </Link>
+                    .
+                </p>
+            </Form>
+            <p className="mt-6 text-center text-sm text-ink-500">
+                Already have one?{" "}
+                <Link src="/login" className="text-primary hover:underline">
+                    Sign in
+                </Link>
+            </p>
+        </AuthLayout>
+    );
+};
+
+export default Signup;

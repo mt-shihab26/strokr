@@ -10,7 +10,7 @@ use laravel::{
 #[derive(Authenticatable)]
 pub struct User {
     pub id: u64,
-    pub name: String,
+    pub username: String,
     pub email: String,
     pub email_verified_at: Option<Timestamp>,
     #[serde(skip)]
@@ -27,7 +27,7 @@ pub struct UserFactory;
 impl UserFactory {
     fn definition(fake: &mut Faker) -> impl IntoCreate<User> {
         create!(User {
-            name: fake.name(),
+            username: fake.name(),
             email: fake.unique().email(),
             email_verified_at: now(),
             password: "password",

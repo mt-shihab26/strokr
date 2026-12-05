@@ -5,8 +5,15 @@ use crate::http::handlers::{auth, welcome};
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
 
-    route.get("/login", auth::login::show);
-    route.post("/login", auth::login::store);
+    route.prefix("/login").group(|route| {
+        route.get("/", auth::login::create);
+        route.post("/", auth::login::store);
+    });
+
+    route.prefix("/signup").group(|route| {
+        route.get("/", auth::signup::create);
+        route.post("/", auth::signup::store);
+    });
 
     route
         .fallback(async || abort(404))

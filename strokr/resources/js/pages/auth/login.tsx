@@ -12,7 +12,7 @@ import { AuthLayout } from "@/components/layouts/auth-layout";
 import { RootLayout } from "@/components/layouts/root-layout";
 import { ForgotPasswordLink } from "@/components/screens/auth/shared/forgot-password-link";
 import { GitHubButton } from "@/components/screens/auth/shared/github-button";
-import { From } from "@/components/elements/form";
+import { Form } from "@/components/elements/form";
 
 const Login = () => {
     const { data, setData, post, processing, errors } = useForm({
@@ -22,7 +22,9 @@ const Login = () => {
     });
 
     const handleSubmit = () => {
-        post("/login", { onFinish: () => setData("password", "") });
+        post("/login", {
+            onFinish: () => setData("password", ""),
+        });
     };
 
     return (
@@ -32,20 +34,20 @@ const Login = () => {
             heading="Welcome back"
             subheading="Sign in to sync your history and join the leaderboard."
         >
-            <From
+            <Form
                 onSubmit={handleSubmit}
                 className="flex flex-col gap-4 border border-ink-900 bg-ink-900/40 p-6 shadow-sm"
             >
                 <GitHubButton />
                 <EmailField
                     value={data.email}
-                    onChange={(event) => setData("email", event.target.value)}
+                    onChange={(v) => setData("email", v)}
                     error={errors.email}
                 />
                 <PasswordField
                     aside={<ForgotPasswordLink />}
                     value={data.password}
-                    onChange={(event) => setData("password", event.target.value)}
+                    onChange={(v) => setData("password", v)}
                     error={errors.password}
                 />
                 <Label className="font-normal tracking-normal text-ink-500 normal-case">
@@ -64,7 +66,7 @@ const Login = () => {
                 >
                     {processing ? "Signing in…" : "Sign in"}
                 </Button>
-            </From>
+            </Form>
             <p className="mt-6 text-center text-sm text-ink-500">
                 No account?{" "}
                 <Link href="/signup" className="text-primary hover:underline">
