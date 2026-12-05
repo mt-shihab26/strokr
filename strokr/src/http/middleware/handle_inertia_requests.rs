@@ -1,5 +1,5 @@
 use laravel::{
-    Result,
+    Result, config,
     inertia::{Middleware, Props, props},
     prelude::Request,
 };
@@ -12,12 +12,16 @@ pub struct HandleInertiaRequests;
 impl Middleware for HandleInertiaRequests {
     async fn share(&self, request: &Request) -> Result<Props> {
         Ok(props! {
-            name => laravel::config().app.name.clone(),
-            user => request.user::<User>().await?,
-            flash => json!({
-                "success": request.session().ok().and_then(|session| session.get::<String>("success")),
-                "error": request.session().ok().and_then(|session| session.get::<String>("error")),
-                "info": request.session().ok().and_then(|session| session.get::<String>("info")),
+            shared => json!({
+                "name": config().app.name.clone(),
+                "auth" :{
+                    "user": request.user::<User>().await?,
+                },
+                "flash": {
+                    "success": request.session().ok().and_then(|session| session.get::<String>("success")),
+                    "error": request.session().ok().and_then(|session| session.get::<String>("error")),
+                    "info": request.session().ok().and_then(|session| session.get::<String>("info")),
+                }
             }),
         })
     }
