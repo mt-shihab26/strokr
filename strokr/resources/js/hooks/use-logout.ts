@@ -1,5 +1,7 @@
 import { router } from "@inertiajs/react";
 
 export const useLogout = () => {
-    return () => router.post("/logout");
+    const logout = () => router.post("/logout");
+
+    return { logout };
 };

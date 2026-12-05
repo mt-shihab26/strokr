@@ -12,9 +12,10 @@ import { useEffect, useState } from "react";
 import { router } from "@inertiajs/react";
 import { useUser } from "@/hooks/use-user";
 import { useLogout } from "@/hooks/use-logout";
-import { Tip, focusTip } from "./tip";
+import { focusTip } from "./tip";
 import { setTheme, themes } from "@/lib/themes";
 
+import { Tip } from "./tip";
 import { SearchIcon } from "@/components/icons/search-icon";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Kbd } from "@/components/ui/kbd";
@@ -61,8 +62,9 @@ const commandGroups: {
 
 export const Commands = () => {
     const [open, setOpen] = useState<boolean>(false);
+
     const { user } = useUser();
-    const logout = useLogout();
+    const { logout } = useLogout();
 
     const groups = user
         ? [

@@ -21,8 +21,7 @@ const itemClassName =
 export const Profile = () => {
     const { url } = usePage();
     const { user } = useUser();
-
-    const logout = useLogout();
+    const { logout } = useLogout();
 
     if (!user) {
         return (
