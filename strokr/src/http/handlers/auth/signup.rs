@@ -32,6 +32,7 @@ pub struct Form {
 
 pub async fn store(auth: Auth<User>, Valid(form): Valid<Form>) -> Result<Redirect> {
     let user = create!(User { ..form }).await?;
+
     auth.login(&user).await?;
 
     Ok(Redirect::intended(welcome::show, ()))

@@ -1,6 +1,6 @@
 use laravel::{
     abort,
-    auth::RedirectIfAuthenticated,
+    auth::{Authenticate, RedirectIfAuthenticated},
     http::middleware::PreventRequestForgery,
     prelude::Router,
 };
@@ -9,6 +9,10 @@ use crate::http::handlers::{auth, welcome};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
+
+    route.middleware(Authenticate).group(|route| {
+        route.post("/logout", auth::logout::action);
+    });
 
     route.middleware(RedirectIfAuthenticated).group(|route| {
         route.prefix("/login").group(|route| {
