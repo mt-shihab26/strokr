@@ -7,6 +7,8 @@ import {
     strengthColors,
 } from "@/lib/password";
 
+import type { ReactNode } from "react";
+
 import { cn } from "@/lib/utils";
 import { useForm } from "@inertiajs/react";
 import { messages } from "@/lib/messages";
@@ -15,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { PasswordField } from "@/components/elements/password-field";
 import { LockIcon } from "@/components/icons/lock-icon";
 import { AuthLayout } from "@/components/layouts/auth-layout";
+import { RootLayout } from "@/components/layouts/root-layout";
 import { Link } from "@inertiajs/react";
 
 const ResetPassword = ({ token, email }: { token: string; email: string }) => {
@@ -106,5 +109,7 @@ const ResetPassword = ({ token, email }: { token: string; email: string }) => {
         </AuthLayout>
     );
 };
+
+ResetPassword.layout = (page: ReactNode) => <RootLayout>{page}</RootLayout>;
 
 export default ResetPassword;

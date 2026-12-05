@@ -6,10 +6,13 @@ import {
     strengthColors,
 } from "@/lib/password";
 
+import type { ReactNode } from "react";
+
 import { cn } from "@/lib/utils";
 import { messages } from "@/lib/messages";
 import { useForm } from "@inertiajs/react";
 
+import { RootLayout } from "@/components/layouts/root-layout";
 import { Form } from "@/components/elements/form";
 import { Link } from "@inertiajs/react";
 import { Button } from "@/components/ui/button";
@@ -141,5 +144,7 @@ const Signup = () => {
         </AuthLayout>
     );
 };
+
+Signup.layout = (page: ReactNode) => <RootLayout>{page}</RootLayout>;
 
 export default Signup;
