@@ -1,17 +1,20 @@
+import type { ReactNode } from "react";
+
+import { router, useForm, usePage } from "@inertiajs/react";
 import { useEffect, useState } from "react";
-import { useLogout } from "@/hooks/use-logout";
-import { useUser } from "@/hooks/use-user";
+import { formatSeconds } from "@/lib/utils";
 
 import { Button } from "@/components/ui/button";
+import { RootLayout } from "@/components/layouts/root-layout";
 import { MailIcon } from "@/components/icons/mail-icon";
 import { AuthLayout } from "@/components/layouts/auth-layout";
 
 const resendCooldown = 60;
 
-const VerifyEmail = () => {
-    const { user } = useUser();
+const VerifyEmail = ({ email }: { email: string }) => {
+    const { post, processing } = useForm({});
 
-    const logout = useLogout();
+    const linkError = new URLSearchParams(usePage().url.split("?")[1] ?? "").has("error");
 
     const [error, setError] = useState(
         linkError ? "That link is invalid or has expired. Send a new one." : undefined,
@@ -25,38 +28,33 @@ const VerifyEmail = () => {
         return () => clearTimeout(id);
     }, [cooldown]);
 
-    const handleResend = async () => {
+    const handleResend = () => {
         setError(undefined);
         setNotice(undefined);
         setCooldown(resendCooldown);
-        try {
-            const result = await resendVerification();
-            if (!result.ok) {
-                setError(result.errors.form);
-                return;
-            }
-            setNotice("We sent you a new link.");
-        } catch {
-            setCooldown(0);
-            setError("Couldn't send a new link. Try again.");
-        }
+        post("/verify-email", {
+            preserveScroll: true,
+            onSuccess: () => setNotice("We sent you a new link."),
+            onError: () => {
+                setCooldown(0);
+                setError("Couldn't send a new link. Try again.");
+            },
+        });
     };
 
-    const handleChangeEmail = async () => {
-        await logout();
-        await navigate({ to: "/signup" });
+    const handleChangeEmail = () => {
+        router.post("/logout", {}, { onSuccess: () => router.visit("/signup") });
     };
 
     return (
         <AuthLayout
             title="Verify email — strokr"
-            description={`We sent a verification link to ${user.email}`}
+            description={`We sent a verification link to ${email}`}
             icon={<MailIcon className="size-6 text-primary" stroke="currentColor" />}
             heading="Check your inbox"
             subheading={
                 <>
-                    We sent a verification link to{" "}
-                    <span className="text-ink-300">{user.email}</span>
+                    We sent a verification link to <span className="text-ink-300">{email}</span>
                 </>
             }
         >
@@ -78,7 +76,7 @@ const VerifyEmail = () => {
                 <Button
                     type="button"
                     onClick={handleResend}
-                    disabled={cooldown > 0}
+                    disabled={cooldown > 0 || processing}
                     className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                 >
                     {cooldown > 0 ? `Resend in ${formatSeconds(cooldown)}` : "Resend link"}
@@ -97,5 +95,7 @@ const VerifyEmail = () => {
         </AuthLayout>
     );
 };
+
+VerifyEmail.layout = (page: ReactNode) => <RootLayout>{page}</RootLayout>;
 
 export default VerifyEmail;
