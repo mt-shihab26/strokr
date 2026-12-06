@@ -1,6 +1,6 @@
 use laravel::{
     Result,
-    auth::Auth,
+    auth::{Auth, EmailVerification},
     hash::Password,
     inertia::{Page, props, render},
     input,
@@ -30,10 +30,16 @@ pub struct Form {
     show_on_leaderboard: bool,
 }
 
-pub async fn store(auth: Auth<User>, Valid(form): Valid<Form>) -> Result<Redirect> {
+pub async fn store(
+    auth: Auth<User>,
+    verification: EmailVerification<User>,
+    Valid(form): Valid<Form>,
+) -> Result<Redirect> {
     let user = create!(User { ..form }).await?;
 
     auth.login(&user).await?;
+
+    verification.send_link(&user).await?;
 
     Ok(Redirect::intended(welcome::show, ()))
 }

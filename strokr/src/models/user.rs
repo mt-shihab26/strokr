@@ -1,5 +1,5 @@
 use laravel::{
-    auth::{Authenticatable, RememberToken},
+    auth::{Authenticatable, MustVerifyEmail, RememberToken},
     hash::PasswordHash,
     mail::Address,
     model::{Faker, IntoCreate, create, factory, model},
@@ -8,7 +8,7 @@ use laravel::{
 };
 
 #[model]
-#[derive(Authenticatable)]
+#[derive(Authenticatable, MustVerifyEmail)]
 pub struct User {
     pub id: u64,
     pub username: String,

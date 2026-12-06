@@ -1,7 +1,7 @@
 use laravel::{
     abort,
     auth::{Authenticate, RedirectIfAuthenticated},
-    http::middleware::PreventRequestForgery,
+    http::middleware::{PreventRequestForgery, Throttle},
     prelude::Router,
 };
 
@@ -15,6 +15,14 @@ pub fn routes(route: &mut Router) {
     });
 
     route.middleware(Authenticate).group(|route| {
+        route.get("/verify-email", auth::verify_email::notice);
+        route
+            .post("/verify-email", auth::verify_email::resend)
+            .middleware(Throttle::per_minute(6).bucket("verification-resend"));
+        route
+            .get("/verify-email/{id}/{hash}", auth::verify_email::verify)
+            .middleware(Throttle::per_minute(6).bucket("verification-verify"));
+
         route.post("/logout", auth::logout::action);
     });
 
