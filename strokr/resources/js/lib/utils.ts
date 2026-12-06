@@ -8,3 +8,7 @@ export const getInitials = (name: string) => {
     const initials = words.length > 1 ? words[0][0] + words[1][0] : (words[0] ?? "").slice(0, 2);
     return initials.toUpperCase();
 };
+
+export const formatSeconds = (seconds: number) => {
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+};

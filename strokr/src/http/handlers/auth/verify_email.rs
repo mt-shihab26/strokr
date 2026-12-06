@@ -13,7 +13,7 @@ pub async fn notice(user: Authenticated<User>) -> Response {
     if user.has_verified_email() {
         return Redirect::intended(welcome::show, ()).into_response();
     }
-    render("auth/VerifyEmail", props! { "email" => &user.email }).into_response()
+    render("auth/verify-email", props! { "email" => &user.email }).into_response()
 }
 
 pub async fn resend(
