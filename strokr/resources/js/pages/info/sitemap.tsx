@@ -24,6 +24,8 @@ const Sitemap = ({
                     </div>
                     <a
                         href="/sitemap.xml"
+                        target="_blank"
+                        rel="noreferrer"
                         className="flex items-center gap-2 border border-ink-800 px-3 py-2 font-mono text-sm text-ink-300 hover:border-primary hover:text-primary"
                     >
                         <span className="bg-ink-900 px-1.5 text-xs">XML</span>

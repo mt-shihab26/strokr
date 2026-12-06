@@ -33,7 +33,9 @@ pub async fn xml() -> Response {
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{urls}\n</urlset>"
     );
 
-    Response::new(xml).with_header("content-type", "application/xml; charset=utf-8")
+    Response::new(xml)
+        .with_header("content-type", "text/xml; charset=utf-8")
+        .with_header("content-disposition", "inline")
 }
 
 fn xml_escape(value: &str) -> String {
