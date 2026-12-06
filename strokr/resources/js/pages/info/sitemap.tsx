@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 
-import { sitemapGroups } from "@/lib/sitemap";
-
 import { RootLayout } from "@/components/layouts/root-layout";
 import { SiteLayout } from "@/components/layouts/site-layout";
 import { Link } from "@inertiajs/react";
 
-const Sitemap = () => {
+const Sitemap = ({
+    groups,
+}: {
+    groups: { title: string; links: { href: string; label: string; hint: string }[] }[];
+}) => {
     return (
         <SiteLayout title="Sitemap — strokr" description="Lost? Everything is one click away.">
             <div className="flex flex-col gap-10">
@@ -29,7 +31,7 @@ const Sitemap = () => {
                     </a>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
-                    {sitemapGroups.map((group) => (
+                    {groups.map((group) => (
                         <section
                             key={group.title}
                             className="border border-ink-900 bg-ink-900/30 p-5"
