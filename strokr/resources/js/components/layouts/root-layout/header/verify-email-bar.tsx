@@ -1,11 +1,14 @@
-import { Link, usePage } from "@inertiajs/react";
+import { usePage } from "@inertiajs/react";
 import { useUser } from "@/hooks/use-user";
+
+import { Link } from "@inertiajs/react";
+
 
 export const VerifyEmailBar = () => {
     const { url } = usePage();
     const { user } = useUser();
 
-    if (!user || user.email_verified || url.startsWith("/verify-email")) return null;
+    if (!user || user.email_verified_at || url.startsWith("/verify-email")) return null;
 
     return (
         <div
