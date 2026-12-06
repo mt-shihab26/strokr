@@ -5,11 +5,11 @@ use laravel::{
 
 use crate::config::sitemap::groups;
 
-pub async fn sitemap() -> Page {
+pub async fn page() -> Page {
     render("info/sitemap", props! {  groups => groups() })
 }
 
-pub async fn sitemap_xml() -> Response {
+pub async fn xml() -> Response {
     let app_url = std::env::var("APP_URL").unwrap_or_else(|_| "".into());
 
     let urls = groups()

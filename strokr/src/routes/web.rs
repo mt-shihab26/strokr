@@ -11,8 +11,8 @@ pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
 
     route.group(|route| {
-        route.get("/sitemap", info::sitemap);
-        route.get("/sitemap.xml", info::sitemap_xml);
+        route.get("/sitemap", info::sitemap::page);
+        route.get("/sitemap.xml", info::sitemap::xml);
     });
 
     route.middleware(Authenticate).group(|route| {
