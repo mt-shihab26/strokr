@@ -24,7 +24,7 @@ import { TextField } from "@/components/elements/text-field";
 export const DeleteAccount = ({ user }: { user: TUser }) => {
     const [open, setOpen] = useState(false);
 
-    const { data, setData, errors, post, processing } = useForm({
+    const { data, setData, errors, delete: destroy, processing } = useForm({
         username: "",
     });
 
@@ -33,7 +33,7 @@ export const DeleteAccount = ({ user }: { user: TUser }) => {
     const handleSubmit = () => {
         if (!confirmed) return;
 
-        post(routes.profile_delete, {
+        destroy(routes.profile, {
             preserveScroll: true,
             onSuccess: () => setOpen(false),
         });

@@ -32,9 +32,7 @@ pub fn routes(route: &mut Router) {
             route
                 .post("/export", profile::export)
                 .middleware(Throttle::per_hour(3).bucket("profile-export"));
-            route
-                .post("/delete", profile::delete)
-                .middleware(Throttle::per_hour(3).bucket("profile-delete"));
+            route.delete("/", profile::destroy);
         });
     });
 

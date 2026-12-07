@@ -1,7 +1,11 @@
 use laravel::{
     Result,
+    auth::Auth,
+    db::{self, col},
     inertia::{Page, props, render},
-    prelude::{Authenticated, Redirect},
+    input,
+    prelude::{Authenticated, Redirect, Valid},
+    validation::invalid,
 };
 
 use crate::{jobs::ExportUserData, models::User};
@@ -25,13 +29,28 @@ pub async fn export(Authenticated(user): Authenticated<User>) -> Result<Redirect
     Ok(Redirect::back().with("success", message))
 }
 
-pub async fn delete(Authenticated(user): Authenticated<User>) -> Result<Redirect> {
-    let message = format!(
-        "We're preparing your data. It'll arrive at {} shortly.",
-        user.email
-    );
+#[input]
+#[validate(anyone)]
+pub struct DeleteForm {
+    #[validate(required)]
+    username: String,
+}
 
-    ExportUserData { user }.dispatch().await?;
+pub async fn destroy(
+    auth: Auth<User>,
+    Authenticated(user): Authenticated<User>,
+    form: Valid<DeleteForm>,
+) -> Result<Redirect> {
+    if form.username != user.username {
+        invalid!(username => "That doesn't match your username.");
+    }
 
-    Ok(Redirect::back().with("success", message))
+    auth.logout().await?;
+    db::table("sessions")
+        .filter(col("user_id").eq(user.id))
+        .delete()
+        .await?;
+    user.delete().await?;
+
+    Ok(Redirect::to("/").with("success", "Your account has been deleted."))
 }
