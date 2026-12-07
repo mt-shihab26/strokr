@@ -37,7 +37,7 @@ export const PasswordField = ({
                     <Icon className="size-4" stroke="currentColor" />
                 </button>
             }
-            onChange={e => onChange(String(e.target.value))}
+            onChange={(e) => onChange(String(e.target.value))}
             {...props}
         />
     );

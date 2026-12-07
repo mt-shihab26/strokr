@@ -2,6 +2,7 @@ import type { TUser } from "@/types/models";
 import type { ReactNode } from "react";
 
 import { cn, formatMonthYear, getInitials } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar";
 import { Link } from "@inertiajs/react";
@@ -66,7 +67,7 @@ const Profile = ({ user }: { user: TUser }) => {
                         variant="outline"
                         size="sm"
                         nativeButton={false}
-                        render={<Link href="/profile/edit" />}
+                        render={<Link href={routes.profileEdit} />}
                         className="border-ink-800 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                     >
                         Edit profile
@@ -114,7 +115,7 @@ const Profile = ({ user }: { user: TUser }) => {
                                 variant="link"
                                 size="xs"
                                 nativeButton={false}
-                                render={<Link href="/" />}
+                                render={<Link href={routes.home} />}
                                 className="mt-2 h-auto px-0 text-xs font-normal tracking-normal normal-case no-underline hover:underline"
                             >
                                 Finish it →

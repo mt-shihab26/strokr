@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { router, useForm, usePage } from "@inertiajs/react";
 import { useEffect, useState } from "react";
 import { formatSeconds } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 import { Button } from "@/components/ui/button";
 import { RootLayout } from "@/components/layouts/root-layout";
@@ -32,7 +33,7 @@ const VerifyEmail = ({ email }: { email: string }) => {
         setError(undefined);
         setNotice(undefined);
         setCooldown(resendCooldown);
-        post("/verify-email", {
+        post(routes.verifyEmail, {
             preserveScroll: true,
             onSuccess: () => setNotice("We sent you a new link."),
             onError: () => {
@@ -43,7 +44,7 @@ const VerifyEmail = ({ email }: { email: string }) => {
     };
 
     const handleChangeEmail = () => {
-        router.post("/logout", {}, { onSuccess: () => router.visit("/signup") });
+        router.post(routes.logout, {}, { onSuccess: () => router.visit(routes.signup) });
     };
 
     return (

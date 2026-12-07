@@ -6,12 +6,14 @@ import { TargetIcon } from "@/components/icons/target-icon";
 import { TextIcon } from "@/components/icons/text-icon";
 import { TrophyIcon } from "@/components/icons/trophy-icon";
 
+import { routes } from "@/lib/routes";
+
 export const githubUrl = "https://github.com/mt-shihab26/strokr";
 export const issuesUrl = `${githubUrl}/issues`;
 
 export const headerLinks = [
     { href: "/leaderboard", label: "Leaderboard", icon: TrophyIcon },
-    { href: "/", label: "Typing test", icon: KeyboardIcon },
+    { href: routes.home, label: "Typing test", icon: KeyboardIcon },
     { href: "/practice", label: "Practice", icon: TargetIcon },
     { href: "/custom", label: "Custom text", icon: TextIcon },
     { href: "/race", label: "Race", icon: FlagIcon },
@@ -20,10 +22,10 @@ export const headerLinks = [
 ];
 
 export const footerLinks = [
-    { href: "/login", label: "Sign in", guest: true },
-    { href: "/signup", label: "Sign up", guest: true },
+    { href: routes.login, label: "Sign in", guest: true },
+    { href: routes.signup, label: "Sign up", guest: true },
     { href: "/about", label: "About" },
     { href: "/privacy", label: "Privacy" },
     { href: "/terms", label: "Terms" },
-    { href: "/sitemap", label: "Sitemap" },
+    { href: routes.sitemap, label: "Sitemap" },
 ];

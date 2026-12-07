@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { RootLayout } from "@/components/layouts/root-layout";
 import { SiteLayout } from "@/components/layouts/site-layout";
 import { Link } from "@inertiajs/react";
+import { routes } from "@/lib/routes";
 
 const Sitemap = ({
     groups,
@@ -23,7 +24,7 @@ const Sitemap = ({
                         </p>
                     </div>
                     <a
-                        href="/sitemap.xml"
+                        href={routes.sitemapXml}
                         target="_blank"
                         rel="noreferrer"
                         className="flex items-center gap-2 border border-ink-800 px-3 py-2 font-mono text-sm text-ink-300 hover:border-primary hover:text-primary"

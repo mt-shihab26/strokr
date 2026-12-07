@@ -14,7 +14,9 @@ export const SiteLayout = ({
     return (
         <>
             <Head title={title}>
-                {description && <meta head-key="description" name="description" content={description} />}
+                {description && (
+                    <meta head-key="description" name="description" content={description} />
+                )}
             </Head>
             {children}
         </>

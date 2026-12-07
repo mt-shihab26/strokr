@@ -14,6 +14,7 @@ import type { TUser } from "@/types/models";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 import { Link } from "@inertiajs/react";
 import { Button } from "@/components/ui/button";
@@ -39,7 +40,7 @@ const ProfileEdit = ({ user }: { user: TUser }) => {
     return (
         <SiteLayout title="Edit profile — strokr">
             <div>
-                <Link href="/profile" className="text-sm text-ink-500 hover:text-ink-200">
+                <Link href={routes.profile} className="text-sm text-ink-500 hover:text-ink-200">
                     ← Back to profile
                 </Link>
                 <h1 className="mt-2 text-2xl font-semibold text-ink-100">Edit profile</h1>

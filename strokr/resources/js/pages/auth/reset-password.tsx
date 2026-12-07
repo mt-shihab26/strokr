@@ -12,6 +12,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useForm } from "@inertiajs/react";
 import { messages } from "@/lib/messages";
+import { routes } from "@/lib/routes";
 
 import { Button } from "@/components/ui/button";
 import { PasswordField } from "@/components/elements/password-field";
@@ -38,7 +39,7 @@ const ResetPassword = ({ token, email }: { token: string; email: string }) => {
     const tooShort = isTooShort(data.password);
 
     const handleSubmit = () => {
-        post("/reset-password", {
+        post(routes.resetPassword, {
             onFinish: () => {
                 setData((data) => ({ ...data, password: "", password_confirmation: "" }));
             },
@@ -100,7 +101,7 @@ const ResetPassword = ({ token, email }: { token: string; email: string }) => {
                 </Button>
             </Form>
             <p className="mt-6 text-center text-sm text-ink-500">
-                <Link href="/login" className="text-primary hover:underline">
+                <Link href={routes.login} className="text-primary hover:underline">
                     ← Back to sign in
                 </Link>
             </p>

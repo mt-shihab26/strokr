@@ -1,14 +1,14 @@
 import { usePage } from "@inertiajs/react";
 import { useUser } from "@/hooks/use-user";
+import { routes } from "@/lib/routes";
 
 import { Link } from "@inertiajs/react";
-
 
 export const VerifyEmailBar = () => {
     const { url } = usePage();
     const { user } = useUser();
 
-    if (!user || user.email_verified_at || url.startsWith("/verify-email")) return null;
+    if (!user || user.email_verified_at || url.startsWith(routes.verifyEmail)) return null;
 
     return (
         <div
@@ -20,7 +20,7 @@ export const VerifyEmailBar = () => {
                 results and join the leaderboard.
             </span>
             <Link
-                href="/verify-email"
+                href={routes.verifyEmail}
                 className="font-medium text-ink-100 underline decoration-warning underline-offset-2 hover:decoration-2"
             >
                 Verify now

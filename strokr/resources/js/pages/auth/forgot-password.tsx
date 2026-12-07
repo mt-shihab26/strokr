@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { useForm } from "@inertiajs/react";
+import { routes } from "@/lib/routes";
 
 import { RootLayout } from "@/components/layouts/root-layout";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,7 @@ const ForgotPassword = () => {
     });
 
     const handleSubmit = async () => {
-        post("/forgot-password");
+        post(routes.forgotPassword);
     };
 
     return (
@@ -62,7 +63,7 @@ const ForgotPassword = () => {
                 </div>
             )}
             <p className="mt-6 text-center text-sm text-ink-500">
-                <Link href="/login" className="text-primary hover:underline">
+                <Link href={routes.login} className="text-primary hover:underline">
                     ← Back to sign in
                 </Link>
             </p>

@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 import { messages } from "@/lib/messages";
+import { routes } from "@/lib/routes";
 import { useForm } from "@inertiajs/react";
 
 import { RootLayout } from "@/components/layouts/root-layout";
@@ -40,7 +41,7 @@ const Signup = () => {
     });
 
     const handleSubmit = () => {
-        post("/signup", {
+        post(routes.signup, {
             onFinish: () => {
                 setData((data) => ({ ...data, password: "", password_confirmation: "" }));
             },
@@ -137,7 +138,7 @@ const Signup = () => {
             </Form>
             <p className="mt-6 text-center text-sm text-ink-500">
                 Already have one?{" "}
-                <Link src="/login" className="text-primary hover:underline">
+                <Link src={routes.login} className="text-primary hover:underline">
                     Sign in
                 </Link>
             </p>

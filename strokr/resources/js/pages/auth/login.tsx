@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { useForm } from "@inertiajs/react";
+import { routes } from "@/lib/routes";
 
 import { Link } from "@inertiajs/react";
 import { Button } from "@/components/ui/button";
@@ -22,7 +23,7 @@ const Login = () => {
     });
 
     const handleSubmit = () => {
-        post("/login", {
+        post(routes.login, {
             onFinish: () => setData("password", ""),
         });
     };
@@ -69,7 +70,7 @@ const Login = () => {
             </Form>
             <p className="mt-6 text-center text-sm text-ink-500">
                 No account?{" "}
-                <Link href="/signup" className="text-primary hover:underline">
+                <Link href={routes.signup} className="text-primary hover:underline">
                     Sign up
                 </Link>
             </p>
