@@ -3,6 +3,7 @@ use laravel::{
     hash::PasswordHash,
     mail::Address,
     model::{Faker, IntoCreate, create, factory, model},
+    notification::ReceivesMail,
     now,
     time::Timestamp,
 };
@@ -31,6 +32,12 @@ pub struct User {
 impl From<&User> for Address {
     fn from(user: &User) -> Self {
         Address::new(&user.email).with_name(&user.username)
+    }
+}
+
+impl ReceivesMail for User {
+    fn mail_address(&self) -> Option<Address> {
+        Some(self.into())
     }
 }
 

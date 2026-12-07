@@ -1,9 +1,9 @@
 use laravel::{
-    mail::Attachment,
+    Result, notification,
     queue::{Queueable, job},
 };
 
-use crate::{mail::UserDataExport, models::User};
+use crate::{models::User, notifications::UserDataExport};
 
 #[derive(Queueable)]
 pub struct ExportUserData {
@@ -12,17 +12,8 @@ pub struct ExportUserData {
 
 #[job]
 impl ExportUserData {
-    async fn handle(self) -> laravel::Result<()> {
-        let json = serde_json::to_vec_pretty(&self.user)?;
-        let data = Attachment::from_bytes(json, format!("{}-data.json", self.user.username))
-            .content_type("application/json");
-
-        laravel::mail::to(&self.user)
-            .send(UserDataExport {
-                username: self.user.username.clone(),
-                data,
-            })
-            .await?;
+    async fn handle(self) -> Result<()> {
+        notification::to(&self.user).send(UserDataExport).await?;
 
         Ok(())
     }

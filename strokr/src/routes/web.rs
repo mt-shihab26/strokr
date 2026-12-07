@@ -30,7 +30,7 @@ pub fn routes(route: &mut Router) {
             route.get("/", profile::index);
             route.get("/edit", profile::edit);
             route
-                .post("/export", profile::export::store)
+                .post("/export", profile::export)
                 .middleware(Throttle::per_hour(3).bucket("profile-export"));
         });
     });
