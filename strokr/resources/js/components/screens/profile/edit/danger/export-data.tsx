@@ -13,7 +13,6 @@ import type { TUser } from "@/types/models";
 
 import { useState } from "react";
 import { useForm } from "@inertiajs/react";
-import { formatMonthYear } from "@/lib/utils";
 import { routes } from "@/lib/routes";
 
 import { Button } from "@/components/ui/button";
@@ -30,16 +29,6 @@ export const ExportData = ({ user }: { user: TUser }) => {
             onSuccess: () => setOpen(false),
         });
     };
-
-    const rows: [string, string][] = [
-        ["Username", user.username],
-        ["Email", `${user.email} · ${user.email_verified_at ? "verified" : "not verified"}`],
-        ["Bio", user.bio || "—"],
-        ["Keyboard", user.keyboard || "—"],
-        ["Leaderboard", user.show_on_leaderboard ? "Shown" : "Hidden"],
-        ["Profile", user.public_profile ? "Public" : "Private"],
-        ["Joined", formatMonthYear(user.created_at)],
-    ];
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
@@ -59,17 +48,22 @@ export const ExportData = ({ user }: { user: TUser }) => {
                     <DialogHeader>
                         <DialogTitle>Export your data</DialogTitle>
                         <DialogDescription>
-                            We'll email a JSON file with everything below to {user.email}.
+                            Get a copy of everything we store about you.
                         </DialogDescription>
                     </DialogHeader>
-                    <dl className="grid grid-cols-[7rem_1fr] gap-x-4 gap-y-2 border border-ink-800 bg-ink-950 p-4 text-sm">
-                        {rows.map(([label, value]) => (
-                            <div key={label} className="contents">
-                                <dt className="text-ink-500">{label}</dt>
-                                <dd className="break-words text-ink-100">{value}</dd>
-                            </div>
-                        ))}
-                    </dl>
+                    <div className="grid gap-3 text-sm text-ink-400">
+                        <p>
+                            Your export includes all the data tied to your account: your profile and
+                            account details, privacy settings, typing test history, personal bests,
+                            achievements and leaderboard entries.
+                        </p>
+                        <p>
+                            We'll prepare it in the background and email it to{" "}
+                            <span className="text-ink-100">{user.email}</span> as a JSON file. It
+                            usually arrives within a few minutes. Check your spam folder if you
+                            don't see it.
+                        </p>
+                    </div>
                     <DialogFooter>
                         <DialogClose render={<Button variant="outline">Cancel</Button>} />
                         <Button type="submit" disabled={processing}>
