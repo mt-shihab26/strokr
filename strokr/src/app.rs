@@ -1,7 +1,10 @@
-use laravel::{Application, foundation::ApplicationBuilder, inertia, model};
+use laravel::{
+    Application, config::mail::MailerConfig, foundation::ApplicationBuilder, inertia, model,
+};
 
 use crate::{
     http::middleware::{HandleInertiaRequests, example_middleware},
+    mail::{Smtp, SmtpTransport},
     models::User,
     routes,
 };
@@ -10,6 +13,14 @@ laravel::db::migrations!(fn migrations = "database/migrations");
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
+        .with_config(|config, _| {
+            config.mail.add_mailer("smtp", MailerConfig::custom("smtp"));
+        })
+        .with_services(|app| {
+            app.mail().extend("smtp", async |app, _| {
+                SmtpTransport::new(app.config().section::<Smtp>())
+            });
+        })
         .with_migrations(migrations())
         .with_schema(laravel::db::schema!("database/schema"))
         .with_auth(|auth, _| {
