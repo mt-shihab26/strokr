@@ -23,7 +23,10 @@ impl<'a> Export<'a> {
     fn to_zip(&self) -> Result<Vec<u8>> {
         let mut zip = ZipWriter::new(Cursor::new(Vec::new()));
 
-        zip.start_file("user.json", SimpleFileOptions::default())?;
+        zip.start_file(
+            self.user.export_entry("user.json"),
+            SimpleFileOptions::default(),
+        )?;
         zip.write_all(&serde_json::to_vec_pretty(self.user)?)?;
 
         Ok(zip.finish()?.into_inner())

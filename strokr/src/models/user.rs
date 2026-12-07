@@ -37,6 +37,10 @@ impl User {
     pub fn export_path(&self) -> String {
         format!("exports/{}.zip", self.id)
     }
+
+    pub fn export_entry(&self, name: &str) -> String {
+        format!("{}/{name}", self.id)
+    }
 }
 
 impl From<&User> for Address {
