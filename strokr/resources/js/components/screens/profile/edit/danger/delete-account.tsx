@@ -1,75 +1,44 @@
 import {
-    AlertDialog,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogMedia,
-    AlertDialogTitle,
-    AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog";
 
 import type { TUser } from "@/types/models";
 
+import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { useForm } from "@inertiajs/react";
+import { routes } from "@/lib/routes";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
+import { Form } from "@/components/elements/form";
+import { TextField } from "@/components/elements/text-field";
 
 export const DeleteAccount = ({ user }: { user: TUser }) => {
+    const [open, setOpen] = useState(false);
+
+    const { data, setData, errors, post, processing } = useForm({
+        username: "",
+    });
+
+    const handleSubmit = () => {
+        post(routes.profile_delete, {
+            preserveScroll: true,
+            onSuccess: () => setOpen(false),
+        });
+    };
+
     return (
-        <AlertDialog>
-            <AlertDialogTrigger
+        <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger
                 render={
-                    <Button
-                        size="sm"
-                        className={cn(
-                            "font-normal tracking-normal normal-case",
-                            "bg-rose-600 text-sm font-medium text-white hover:bg-rose-500",
-                        )}
-                    />
-                }
-            >
-                Delete account
-            </AlertDialogTrigger>
-            <AlertDialogContent className="border border-ink-800 bg-ink-900 shadow-2xl ring-0">
-                <AlertDialogHeader>
-                    <AlertDialogMedia className="size-10 bg-rose-500/15 text-rose-400">
-                        !
-                    </AlertDialogMedia>
-                    <AlertDialogTitle className="font-sans text-base font-medium tracking-normal text-ink-100 normal-case">
-                        Delete your account?
-                    </AlertDialogTitle>
-                    <AlertDialogDescription className="text-sm text-ink-400">
-                        Your profile, tests, achievements and leaderboard entries will be removed
-                        for good.
-                    </AlertDialogDescription>
-                </AlertDialogHeader>
-                <Label className="flex-col items-stretch gap-1.5 text-sm font-normal tracking-normal text-ink-400 normal-case select-auto">
-                    <span>
-                        Type <span className="font-mono text-ink-100">{user.username}</span> to
-                        confirm
-                    </span>
-                    <Input
-                        autoComplete="off"
-                        className={cn(
-                            "h-10 border-ink-800 bg-ink-950 px-3 py-0 text-sm text-ink-100 placeholder:text-ink-600 focus-visible:border-primary md:text-sm",
-                            "font-mono focus-visible:border-rose-500",
-                        )}
-                    />
-                </Label>
-                <AlertDialogFooter>
-                    <AlertDialogCancel
-                        size="sm"
-                        className={cn(
-                            "font-normal tracking-normal normal-case border-ink-800 text-sm text-ink-300 hover:bg-ink-900",
-                            "hover:bg-ink-800",
-                        )}
-                    >
-                        Cancel
-                    </AlertDialogCancel>
                     <Button
                         size="sm"
                         className={cn(
@@ -79,8 +48,44 @@ export const DeleteAccount = ({ user }: { user: TUser }) => {
                     >
                         Delete account
                     </Button>
-                </AlertDialogFooter>
-            </AlertDialogContent>
-        </AlertDialog>
+                }
+            />
+            <DialogContent className="sm:max-w-md">
+                <Form onSubmit={handleSubmit} className="grid gap-4">
+                    <DialogHeader>
+                        <DialogTitle>Delete your account?</DialogTitle>
+                        <DialogDescription>
+                            Your profile, tests, achievements and leaderboard entries will be
+                            removed for good.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <TextField
+                        label={
+                            <span className="text-ink-400">
+                                Type <span className="font-mono text-ink-100">{user.username}</span>{" "}
+                                to confirm
+                            </span>
+                        }
+                        name="username"
+                        autoComplete="off"
+                        className="font-mono focus-visible:border-rose-500"
+                        value={data.username}
+                        onChange={(v) => setData("username", v)}
+                        error={errors.username}
+                    />
+                    <DialogFooter>
+                        <DialogClose render={<Button variant="outline">Cancel</Button>} />
+                        <Button
+                            type="submit"
+                            disabled={processing}
+                            className="bg-rose-600 font-medium text-white hover:bg-rose-500"
+                        >
+                            {processing && <Spinner />}
+                            Delete account
+                        </Button>
+                    </DialogFooter>
+                </Form>
+            </DialogContent>
+        </Dialog>
     );
 };

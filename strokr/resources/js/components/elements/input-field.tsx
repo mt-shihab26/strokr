@@ -13,17 +13,19 @@ export const InputField = ({
     className,
     ...props
 }: ComponentProps<typeof Input> & {
-    label: ReactNode;
+    label?: ReactNode;
     aside?: ReactNode;
     error?: ReactNode;
     end?: ReactNode;
 }) => {
     return (
         <Label className="flex-col items-stretch gap-1.5 font-normal tracking-normal normal-case select-auto">
-            <span className="flex items-center justify-between text-sm text-ink-300">
-                {label}
-                {aside}
-            </span>
+            {(label || aside) && (
+                <span className="flex items-center justify-between text-sm text-ink-300">
+                    {label}
+                    {aside}
+                </span>
+            )}
             <span className="relative flex">
                 <Input
                     aria-invalid={error ? true : undefined}
