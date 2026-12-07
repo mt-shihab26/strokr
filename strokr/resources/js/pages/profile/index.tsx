@@ -47,7 +47,7 @@ const weakKeys = { e: 0.8, r: 0.5, o: 0.45, t: 0.3, i: 0.2, n: 0.15, b: 0.6, ";"
 
 const Profile = ({ user }: { user: TUser }) => {
     return (
-        <SiteLayout title="Profile — strokr" description="">
+        <SiteLayout title="Profile — strokr">
             <div className="flex flex-col gap-10">
                 <section className="flex flex-wrap items-center gap-5">
                     <Avatar className="size-16 after:hidden">

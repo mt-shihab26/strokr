@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/alert-dialog";
 
 import { cn } from "@/lib/utils";
+import { useUser } from "@/hooks/use-user";
 
 import { Link } from "@inertiajs/react";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,7 @@ import { GitHubIcon } from "@/components/icons/github-icon";
 import { Profile } from "@/components/screens/account/profile/edit/profile";
 import { Account } from "@/components/screens/account/profile/edit/account";
 import { Privacy } from "@/components/screens/account/profile/edit/privacy";
+import { SiteLayout } from "@/components/layouts/site-layout";
 
 const sections = [
     ["profile", "Profile"],
@@ -30,19 +32,11 @@ const sections = [
     ["danger", "Delete account"],
 ];
 
-export const Route = createFileRoute("/_account/profile/edit")({
-    validateSearch: z.object({ error: z.string().optional() }),
-    beforeLoad: accessPrivate,
-    loader: async () => ({ passwordUpdatedAt: await getPasswordUpdatedAt() }),
-    head: () => ({ meta: [{ title: "Edit profile — strokr" }] }),
-    component: ProfileEdit,
-});
-
-function ProfileEdit() {
-    const { user } = Route.useRouteContext();
+const ProfileEdit = () => {
+    const { user } = useUser();
 
     return (
-        <>
+        <SiteLayout title="Edit profile — strokr">
             <div>
                 <Link to="/profile" className="text-sm text-ink-500 hover:text-ink-200">
                     ← Back to profile

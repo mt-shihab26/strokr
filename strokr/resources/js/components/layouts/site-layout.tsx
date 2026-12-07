@@ -8,13 +8,13 @@ export const SiteLayout = ({
     children,
 }: {
     title: string;
-    description: string;
+    description?: string;
     children: ReactNode;
 }) => {
     return (
         <>
             <Head title={title}>
-                <meta head-key="description" name="description" content={description} />
+                {description && <meta head-key="description" name="description" content={description} />}
             </Head>
             {children}
         </>

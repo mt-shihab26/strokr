@@ -48,7 +48,6 @@ const ResetPassword = ({ token, email }: { token: string; email: string }) => {
     return (
         <AuthLayout
             title="Reset password — strokr"
-            description="Pick something you haven't used here before."
             icon={<LockIcon className="size-6 text-primary" stroke="currentColor" />}
             heading="Choose a new password"
             subheading="Pick something you haven't used here before."

@@ -49,7 +49,6 @@ const VerifyEmail = ({ email }: { email: string }) => {
     return (
         <AuthLayout
             title="Verify email — strokr"
-            description={`We sent a verification link to ${email}`}
             icon={<MailIcon className="size-6 text-primary" stroke="currentColor" />}
             heading="Check your inbox"
             subheading={
