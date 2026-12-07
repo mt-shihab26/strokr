@@ -1,14 +1,13 @@
 use laravel::{
     Result,
     auth::Auth,
-    db::{self, col},
-    inertia::{Page, props, render},
+    inertia::{Inertia, Page, props, render},
     input,
     prelude::{Authenticated, Redirect, Valid},
     validation::invalid,
 };
 
-use crate::{jobs::ExportUserData, models::User};
+use crate::{http::handlers::home, jobs::ExportUserData, models::User};
 
 pub async fn index(Authenticated(user): Authenticated<User>) -> Page {
     render("profile/index", props! { user => user })
@@ -38,6 +37,7 @@ pub struct DeleteForm {
 
 pub async fn destroy(
     auth: Auth<User>,
+    inertia: Inertia,
     Authenticated(user): Authenticated<User>,
     form: Valid<DeleteForm>,
 ) -> Result<Redirect> {
@@ -46,11 +46,9 @@ pub async fn destroy(
     }
 
     auth.logout().await?;
-    db::table("sessions")
-        .filter(col("user_id").eq(user.id))
-        .delete()
-        .await?;
     user.delete().await?;
 
-    Ok(Redirect::to("/").with("success", "Your account has been deleted."))
+    inertia.clear_history();
+
+    Ok(Redirect::route(home::index, ()).with("success", "Your account has been deleted."))
 }
