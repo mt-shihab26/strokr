@@ -1,0 +1,16 @@
+{% extends "laravel::mail.message" %}
+{% import "laravel::mail.components" as mail %}
+
+{% block content %}
+    <h1>Your data export</h1>
+    <p>Hi {{ username }},</p>
+    <p>
+        As requested, here's a copy of the data {{ app_name }} holds for your account ({{ email }}) as a JSON file:
+        <a href="{{ url }}">download it here</a>. This link expires in 24 hours.
+    </p>
+    <p>If you didn't ask for this, you can ignore this email.</p>
+{% endblock %}
+
+{% block subcopy %}
+    {% call mail.subcopy() %}If the link doesn't work, paste this URL into your browser: <a href="{{ url }}">{{ url }}</a>{% endcall %}
+{% endblock %}

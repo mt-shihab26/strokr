@@ -23,9 +23,11 @@ impl ExportUserData {
 
         storage::put(file_path.to_str().unwrap(), "abc hello").await?;
 
-        let file_url = storage::temporary_url(file_path.to_str().unwrap(), 24.hours()).await?;
+        let url = storage::temporary_url(file_path.to_str().unwrap(), 24.hours()).await?;
 
-        notification::to(&self.user).send(UserDataExport).await?;
+        notification::to(&self.user)
+            .send(UserDataExport { url })
+            .await?;
 
         Ok(())
     }
