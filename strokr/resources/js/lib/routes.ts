@@ -10,6 +10,7 @@ export const routes = {
     profile_email: "/profile/email",
     profile_password: "/profile/password",
     profile_privacy: "/profile/privacy",
+    profile_export: "/profile/export",
     login: "/login",
     signup: "/signup",
     forgot_password: "/forgot-password",
