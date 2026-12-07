@@ -1,7 +1,4 @@
-use std::{
-    io::{Cursor, Write},
-    path::Path,
-};
+use std::io::{Cursor, Write};
 use zip::{ZipWriter, write::SimpleFileOptions};
 
 use laravel::{
@@ -34,22 +31,23 @@ impl<'a> Export<'a> {
 
 #[derive(Queueable)]
 pub struct ExportUserData {
-    pub user: User,
+    pub user_id: u64,
 }
 
 #[job]
 impl ExportUserData {
     async fn handle(self) -> Result<()> {
-        let path = Path::new("exports").join(format!("{}.zip", self.user.id));
-        let path = path.to_str().unwrap();
+        let Some(user) = User::find(self.user_id).await? else {
+            return Ok(());
+        };
 
-        storage::put(path, Export::new(&self.user).to_zip()?).await?;
+        let path = user.export_path();
 
-        let url = storage::temporary_url(path, 24.hours()).await?;
+        storage::put(&path, Export::new(&user).to_zip()?).await?;
 
-        notification::to(&self.user)
-            .send(UserDataExport { url })
-            .await?;
+        let url = storage::temporary_url(&path, 24.hours()).await?;
+
+        notification::to(&user).send(UserDataExport { url }).await?;
 
         Ok(())
     }

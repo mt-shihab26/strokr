@@ -32,6 +32,12 @@ pub struct User {
     pub updated_at: Timestamp,
 }
 
+impl User {
+    pub fn export_path(&self) -> String {
+        format!("exports/{}.zip", self.id)
+    }
+}
+
 impl From<&User> for Address {
     fn from(user: &User) -> Self {
         Address::new(&user.email).with_name(&user.username)

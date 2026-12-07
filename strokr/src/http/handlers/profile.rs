@@ -1,9 +1,11 @@
 use laravel::{
     Result,
     auth::Auth,
+    hash::Password,
     inertia::{Inertia, Page, props, render},
     input,
     prelude::{Authenticated, Redirect, Valid},
+    storage,
     validation::invalid,
 };
 
@@ -23,16 +25,18 @@ pub async fn export(Authenticated(user): Authenticated<User>) -> Result<Redirect
         user.email
     );
 
-    ExportUserData { user }.dispatch().await?;
+    ExportUserData { user_id: user.id }.dispatch().await?;
 
     Ok(Redirect::back().with("success", message))
 }
 
 #[input]
-#[validate(anyone)]
+#[validate(authenticated)]
 pub struct DeleteForm {
     #[validate(required)]
     username: String,
+    #[validate(required, current_password)]
+    current_password: Password,
 }
 
 pub async fn destroy(
@@ -45,8 +49,11 @@ pub async fn destroy(
         invalid!(username => "That doesn't match your username.");
     }
 
-    auth.logout().await?;
+    let path = user.export_path();
+
     user.delete().await?;
+    storage::delete(&path).await?;
+    auth.logout().await?;
 
     inertia.clear_history();
 

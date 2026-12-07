@@ -30,6 +30,7 @@ pub async fn create(
 pub struct ResetPassword {
     #[validate(required)]
     token: String,
+    #[transform(lowercase)]
     #[validate(required, email)]
     email: String,
     #[validate(required, password, confirmed)]

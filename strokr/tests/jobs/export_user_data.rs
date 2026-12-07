@@ -5,7 +5,9 @@ use laravel::testing::prelude::*;
 async fn exporting_user_data_succeeds(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
 
-    app.job(ExportUserData { user }).await.assert_succeeded();
+    app.job(ExportUserData { user_id: user.id })
+        .await
+        .assert_succeeded();
 
     Ok(())
 }

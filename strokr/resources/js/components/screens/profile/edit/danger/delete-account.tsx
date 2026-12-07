@@ -20,15 +20,17 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { Form } from "@/components/elements/form";
 import { TextField } from "@/components/elements/text-field";
+import { PasswordField } from "@/components/elements/password-field";
 
 export const DeleteAccount = ({ user }: { user: TUser }) => {
     const [open, setOpen] = useState(false);
 
     const { data, setData, errors, delete: destroy, processing } = useForm({
         username: "",
+        current_password: "",
     });
 
-    const confirmed = data.username === user.username;
+    const confirmed = data.username === user.username && data.current_password !== "";
 
     const handleSubmit = () => {
         if (!confirmed) return;
@@ -76,6 +78,13 @@ export const DeleteAccount = ({ user }: { user: TUser }) => {
                         value={data.username}
                         onChange={(v) => setData("username", v)}
                         error={errors.username}
+                    />
+                    <PasswordField
+                        label="Current password"
+                        name="current_password"
+                        value={data.current_password}
+                        onChange={(v) => setData("current_password", v)}
+                        error={errors.current_password}
                     />
                     <DialogFooter>
                         <DialogClose render={<Button variant="outline">Cancel</Button>} />

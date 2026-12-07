@@ -1,4 +1,5 @@
 use laravel::{
+    config,
     http::Response,
     inertia::{Page, props, render},
 };
@@ -10,7 +11,8 @@ pub async fn page() -> Page {
 }
 
 pub async fn xml() -> Response {
-    let app_url = std::env::var("APP_URL").unwrap_or_else(|_| "".into());
+    let config = config();
+    let app_url = config.app.url.trim_end_matches('/');
 
     let urls = groups()
         .as_array()
@@ -22,7 +24,7 @@ pub async fn xml() -> Response {
         .map(|href| {
             format!(
                 "    <url><loc>{}{}</loc></url>",
-                xml_escape(&app_url),
+                xml_escape(app_url),
                 xml_escape(href)
             )
         })

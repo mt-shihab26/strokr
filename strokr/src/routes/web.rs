@@ -1,6 +1,6 @@
 use laravel::{
     abort,
-    auth::{Authenticate, RedirectIfAuthenticated},
+    auth::{Authenticate, RedirectIfAuthenticated, RequireVerifiedEmail},
     http::middleware::{PreventRequestForgery, Throttle},
     prelude::Router,
 };
@@ -29,8 +29,13 @@ pub fn routes(route: &mut Router) {
         route.prefix("/profile").group(|route| {
             route.get("/", profile::index);
             route.get("/edit", profile::edit);
-            route.post("/export", profile::export); // .middleware(Throttle::per_hour(3).bucket("profile-export"));
-            route.delete("/", profile::destroy);
+            route
+                .post("/export", profile::export)
+                .middleware(RequireVerifiedEmail)
+                .middleware(Throttle::per_hour(3).bucket("profile-export"));
+            route
+                .delete("/", profile::destroy)
+                .middleware(Throttle::per_minute(5).bucket("profile-destroy"));
         });
     });
 
@@ -42,17 +47,23 @@ pub fn routes(route: &mut Router) {
 
         route.prefix("/signup").group(|route| {
             route.get("/", auth::signup::create);
-            route.post("/", auth::signup::store);
+            route
+                .post("/", auth::signup::store)
+                .middleware(Throttle::per_hour(5).bucket("signup"));
         });
 
         route.prefix("/forgot-password").group(|route| {
             route.get("/", auth::forgot::create);
-            route.post("/", auth::forgot::store);
+            route
+                .post("/", auth::forgot::store)
+                .middleware(Throttle::per_minute(3).bucket("forgot-password"));
         });
 
         route.prefix("/reset-password").group(|route| {
             route.get("/{token}", auth::reset::create);
-            route.post("/", auth::reset::store);
+            route
+                .post("/", auth::reset::store)
+                .middleware(Throttle::per_minute(5).bucket("reset-password"));
         });
     });
 

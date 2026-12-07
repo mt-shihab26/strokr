@@ -18,15 +18,23 @@ pub async fn create() -> Page {
 #[validate(anyone)]
 pub struct Form {
     #[transform(lowercase)]
-    #[validate(required, unique(User::username))]
+    #[validate(
+        required,
+        min_length(3),
+        max_length(32),
+        alpha_dash,
+        ascii,
+        unique(User::username)
+    )]
     username: String,
     #[transform(lowercase)]
-    #[validate(required, email, unique(User::email))]
+    #[validate(required, email, max_length(255), unique(User::email))]
     email: String,
     #[validate(required, password, confirmed)]
     password: Password,
     #[fill(skip)]
     password_confirmation: String,
+    #[serde(default)]
     show_on_leaderboard: bool,
 }
 

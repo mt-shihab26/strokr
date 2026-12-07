@@ -39,12 +39,15 @@ pub struct SmtpTransport {
 
 impl SmtpTransport {
     pub fn new(config: &Smtp) -> Result<Self> {
-        // Like Laravel PHP: `smtps` or port 465 connects over TLS, anything else upgrades with STARTTLS when the server offers it.
+        // Remote servers must use STARTTLS so a MITM can't strip it and read the credentials; local mail catchers often lack TLS.
+        let local = matches!(config.host.as_str(), "127.0.0.1" | "localhost" | "::1");
         let mut builder = if config.scheme == "smtps" || config.port == 465 {
             AsyncSmtpTransport::<Tokio1Executor>::relay(&config.host)?
-        } else {
+        } else if local {
             AsyncSmtpTransport::<Tokio1Executor>::builder_dangerous(&config.host)
                 .tls(Tls::Opportunistic(TlsParameters::new(config.host.clone())?))
+        } else {
+            AsyncSmtpTransport::<Tokio1Executor>::starttls_relay(&config.host)?
         };
 
         if let (Some(username), Some(password)) = (&config.username, &config.password) {
@@ -76,8 +79,9 @@ impl Transport for SmtpTransport {
             message = message.bcc(mailbox(address)?);
         }
 
-        let mut body = MultiPart::alternative()
-            .singlepart(SinglePart::plain(email.text().unwrap_or_default().to_owned()));
+        let mut body = MultiPart::alternative().singlepart(SinglePart::plain(
+            email.text().unwrap_or_default().to_owned(),
+        ));
         if let Some(html) = email.html() {
             body = body.singlepart(SinglePart::html(html.to_owned()));
         }
