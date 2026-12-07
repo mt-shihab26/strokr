@@ -32,14 +32,14 @@ import { Photo } from "./photo";
 const maxBioLength = 160;
 
 export const Profile = ({ user }: { user: TUser }) => {
-    const { data, setData, put, errors, processing, recentlySuccessful } = useForm({
+    const { data, setData, patch, errors, processing, recentlySuccessful } = useForm({
         username: user.username,
         bio: user.bio ?? "",
         keyboard: user.keyboard ?? "",
     });
 
     const handleSubmit = () => {
-        put(routes.profile, { preserveScroll: true });
+        patch(routes.profile, { preserveScroll: true });
     };
 
     return (

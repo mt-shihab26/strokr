@@ -20,7 +20,7 @@ const privacyRows: [keyof TPrivacy, string, string][] = [
 ];
 
 export const Privacy = ({ user }: { user: TUser }) => {
-    const { data, setData, transform, put, processing } = useForm<TPrivacy>({
+    const { data, setData, transform, patch, processing } = useForm<TPrivacy>({
         show_on_leaderboard: user.show_on_leaderboard,
         public_profile: user.public_profile,
         show_history: user.show_history,
@@ -29,7 +29,7 @@ export const Privacy = ({ user }: { user: TUser }) => {
     const toggle = (key: keyof TPrivacy, checked: boolean) => {
         setData(key, checked);
         transform((data) => ({ ...data, [key]: checked }));
-        put(routes.profile_privacy, { preserveScroll: true });
+        patch(routes.profile_privacy, { preserveScroll: true });
     };
 
     return (

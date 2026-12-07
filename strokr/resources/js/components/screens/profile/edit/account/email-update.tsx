@@ -22,12 +22,12 @@ import { Form } from "@/components/elements/form";
 export const EmailUpdate = ({ user }: { user: TUser }) => {
     const [open, setOpen] = useState(false);
 
-    const { data, setData, put, errors, processing, reset, clearErrors } = useForm({
+    const { data, setData, patch, errors, processing, reset, clearErrors } = useForm({
         email: "",
     });
 
     const handleSubmit = () => {
-        put(routes.profile_email, {
+        patch(routes.profile_email, {
             preserveScroll: true,
             onSuccess: () => changeOpen(false),
         });

@@ -20,14 +20,14 @@ import { PasswordField } from "@/components/elements/password-field";
 export const PasswordUpdate = () => {
     const [open, setOpen] = useState(false);
 
-    const { data, setData, put, errors, processing, reset, clearErrors } = useForm({
+    const { data, setData, patch, errors, processing, reset, clearErrors } = useForm({
         current_password: "",
         password: "",
         password_confirmation: "",
     });
 
     const handleSubmit = () => {
-        put(routes.profile_password, {
+        patch(routes.profile_password, {
             preserveScroll: true,
             onSuccess: () => changeOpen(false),
             onError: () => reset("password", "password_confirmation"),
