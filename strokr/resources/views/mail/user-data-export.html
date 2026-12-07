@@ -1,0 +1,11 @@
+{% extends "laravel::mail.message" %}
+
+{% block content %}
+    <h1>Your data export</h1>
+    <p>Hi {{ username }},</p>
+    <p>
+        As requested, we've attached a copy of the data {{ app_name }} holds for your account
+        as a JSON file.
+    </p>
+    <p>If you didn't ask for this, you can ignore this email.</p>
+{% endblock %}

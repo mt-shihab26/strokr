@@ -6,6 +6,8 @@ use laravel::{
 
 use crate::models::User;
 
+pub mod export;
+
 pub async fn index(auth: Auth<User>) -> Result<Page> {
     let user = auth.user().await?;
 
