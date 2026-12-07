@@ -17,13 +17,12 @@ pub struct ExportUserData {
 #[job]
 impl ExportUserData {
     async fn handle(self) -> Result<()> {
-        let file_base = "exports";
-        let file_name = format!("{}.json", self.user.id);
-        let file_path = Path::new(file_base).join(file_name);
+        let path = Path::new("exports").join(format!("{}.json", self.user.id));
+        let path = path.to_str().unwrap();
 
-        storage::put(file_path.to_str().unwrap(), "abc hello").await?;
+        storage::put(path, "abc hello").await?;
 
-        let url = storage::temporary_url(file_path.to_str().unwrap(), 24.hours()).await?;
+        let url = storage::temporary_url(path, 24.hours()).await?;
 
         notification::to(&self.user)
             .send(UserDataExport { url })
