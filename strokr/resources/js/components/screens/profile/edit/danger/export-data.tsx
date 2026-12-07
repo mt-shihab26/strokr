@@ -17,6 +17,7 @@ import { routes } from "@/lib/routes";
 
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/elements/form";
+import { Spinner } from "@/components/ui/spinner";
 
 export const ExportData = ({ user }: { user: TUser }) => {
     const [open, setOpen] = useState(false);
@@ -67,7 +68,8 @@ export const ExportData = ({ user }: { user: TUser }) => {
                     <DialogFooter>
                         <DialogClose render={<Button variant="outline">Cancel</Button>} />
                         <Button type="submit" disabled={processing}>
-                            {processing ? "Sending…" : "Email me my data"}
+                            {processing && <Spinner />}
+                            Email me my data
                         </Button>
                     </DialogFooter>
                 </Form>
