@@ -28,7 +28,11 @@ export const DeleteAccount = ({ user }: { user: TUser }) => {
         username: "",
     });
 
+    const confirmed = data.username === user.username;
+
     const handleSubmit = () => {
+        if (!confirmed) return;
+
         post(routes.profile_delete, {
             preserveScroll: true,
             onSuccess: () => setOpen(false),
@@ -77,7 +81,7 @@ export const DeleteAccount = ({ user }: { user: TUser }) => {
                         <DialogClose render={<Button variant="outline">Cancel</Button>} />
                         <Button
                             type="submit"
-                            disabled={processing}
+                            disabled={!confirmed || processing}
                             className="bg-rose-600 font-medium text-white hover:bg-rose-500"
                         >
                             {processing && <Spinner />}
