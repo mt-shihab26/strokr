@@ -5,13 +5,14 @@ use laravel::{
     model::{Faker, IntoCreate, create, factory, model},
     notification::ReceivesMail,
     now,
+    str::Uuid,
     time::Timestamp,
 };
 
 #[model]
 #[derive(Authenticatable, MustVerifyEmail)]
 pub struct User {
-    pub id: u64,
+    pub id: Uuid,
     pub username: String,
     pub email: String,
     pub email_verified_at: Option<Timestamp>,

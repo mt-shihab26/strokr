@@ -5,6 +5,7 @@ use laravel::{
     Result, notification,
     queue::{Queueable, job},
     storage,
+    str::Uuid,
     time::ToSpan,
 };
 
@@ -31,7 +32,7 @@ impl<'a> Export<'a> {
 
 #[derive(Queueable)]
 pub struct ExportUserData {
-    pub user_id: u64,
+    pub user_id: Uuid,
 }
 
 #[job]
