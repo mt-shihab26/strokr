@@ -7,7 +7,7 @@ use laravel::{
     prelude::{Redirect, Valid},
 };
 
-use crate::{http::handlers::welcome, models::User};
+use crate::{http::handlers::home, models::User};
 
 #[auth::page(login)]
 pub async fn create() -> Page {
@@ -31,5 +31,5 @@ pub async fn store(auth: Auth<User>, form: Valid<Form>) -> Result<Redirect> {
         .remember(form.remember)
         .await?;
 
-    Ok(Redirect::intended(welcome::show, ()))
+    Ok(Redirect::intended(home::index, ()))
 }

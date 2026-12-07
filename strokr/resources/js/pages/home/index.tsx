@@ -8,7 +8,7 @@ import sky from "@assets/sky.webp";
 
 const docs = "https://laravel.com/rust/docs";
 
-const Welcome = ({ version }: { version: string }) => {
+const Home = ({ version }: { version: string }) => {
     return (
         <SiteLayout
             title="strokr — typing speed trainer"
@@ -40,6 +40,6 @@ const Welcome = ({ version }: { version: string }) => {
     );
 };
 
-Welcome.layout = (page: ReactNode) => <RootLayout>{page}</RootLayout>;
+Home.layout = (page: ReactNode) => <RootLayout>{page}</RootLayout>;
 
-export default Welcome;
+export default Home;

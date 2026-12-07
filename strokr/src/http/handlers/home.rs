@@ -4,6 +4,6 @@ use laravel::{
 };
 
 #[auth::page(home)]
-pub async fn show() -> Page {
-    render("welcome", props! { version => VERSION })
+pub async fn index() -> Page {
+    render("home/index", props! { version => VERSION })
 }

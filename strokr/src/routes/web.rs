@@ -5,10 +5,10 @@ use laravel::{
     prelude::Router,
 };
 
-use crate::http::handlers::{auth, info, profile, welcome};
+use crate::http::handlers::{auth, home, info, profile};
 
 pub fn routes(route: &mut Router) {
-    route.get("/", welcome::show);
+    route.get("/", home::index);
 
     route.group(|route| {
         route.get("/sitemap", info::sitemap::page);

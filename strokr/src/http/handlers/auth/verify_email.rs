@@ -6,12 +6,12 @@ use laravel::{
     prelude::{Authenticated, Redirect, Response},
 };
 
-use crate::{http::handlers::welcome, models::User};
+use crate::{http::handlers::home, models::User};
 
 #[auth::page(verification_notice)]
 pub async fn notice(user: Authenticated<User>) -> Response {
     if user.has_verified_email() {
-        return Redirect::intended(welcome::show, ()).into_response();
+        return Redirect::intended(home::index, ()).into_response();
     }
     render("auth/verify-email", props! { "email" => &user.email }).into_response()
 }
@@ -21,7 +21,7 @@ pub async fn resend(
     verification: EmailVerification<User>,
 ) -> Result<Redirect> {
     if user.has_verified_email() {
-        return Ok(Redirect::intended(welcome::show, ()));
+        return Ok(Redirect::intended(home::index, ()));
     }
 
     verification.send_link(&user).await?;
@@ -33,5 +33,5 @@ pub async fn resend(
 pub async fn verify(verification: EmailVerification<User>) -> Result<Redirect> {
     verification.verify().await?;
 
-    Ok(Redirect::intended(welcome::show, ()).with("success", "Your email is verified."))
+    Ok(Redirect::intended(home::index, ()).with("success", "Your email is verified."))
 }

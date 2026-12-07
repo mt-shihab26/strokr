@@ -8,7 +8,7 @@ use laravel::{
     prelude::{Redirect, Valid},
 };
 
-use crate::{http::handlers::welcome, models::User};
+use crate::{http::handlers::home, models::User};
 
 pub async fn create() -> Page {
     render("auth/signup", props! {})
@@ -41,5 +41,5 @@ pub async fn store(
 
     verification.send_link(&user).await?;
 
-    Ok(Redirect::intended(welcome::show, ()))
+    Ok(Redirect::intended(home::index, ()))
 }
