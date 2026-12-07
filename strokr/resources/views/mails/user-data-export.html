@@ -5,8 +5,10 @@
     <h1>Your data export</h1>
     <p>Hi {{ username }},</p>
     <p>
-        As requested, here's a copy of the data {{ app_name }} holds for your account ({{ email }}) as a JSON file:
+        As requested, here's a copy of the data {{ app_name }} holds for your account ({{ email }}) as a ZIP file:
         <a href="{{ url }}">download it here</a>. This link expires in 24 hours.
+    </p>
+    <p>Inside the ZIP, your data is split into JSON files, so you can open it in any text editor or import it elsewhere.
     </p>
     <p>If you didn't ask for this, you can ignore this email.</p>
 {% endblock %}

@@ -1,31 +1,34 @@
-use std::path::Path;
+use std::{
+    io::{Cursor, Write},
+    path::Path,
+};
+use zip::{ZipWriter, write::SimpleFileOptions};
 
 use laravel::{
-    Result, notification, now,
+    Result, notification,
     queue::{Queueable, job},
     storage,
-    time::{Timestamp, ToSpan},
+    time::ToSpan,
 };
-use serde::Serialize;
 
 use crate::{models::User, notifications::UserDataExport};
 
-#[derive(Serialize)]
 struct Export<'a> {
-    exported_at: Timestamp,
     user: &'a User,
 }
 
 impl<'a> Export<'a> {
     fn new(user: &'a User) -> Self {
-        Self {
-            exported_at: now().into(),
-            user,
-        }
+        Self { user }
     }
 
-    fn to_string(&self) -> Result<String> {
-        Ok(serde_json::to_string_pretty(self)?)
+    fn to_zip(&self) -> Result<Vec<u8>> {
+        let mut zip = ZipWriter::new(Cursor::new(Vec::new()));
+
+        zip.start_file("user.json", SimpleFileOptions::default())?;
+        zip.write_all(&serde_json::to_vec_pretty(self.user)?)?;
+
+        Ok(zip.finish()?.into_inner())
     }
 }
 
@@ -37,10 +40,10 @@ pub struct ExportUserData {
 #[job]
 impl ExportUserData {
     async fn handle(self) -> Result<()> {
-        let path = Path::new("exports").join(format!("{}.json", self.user.id));
+        let path = Path::new("exports").join(format!("{}.zip", self.user.id));
         let path = path.to_str().unwrap();
 
-        storage::put(path, Export::new(&self.user).to_string()?).await?;
+        storage::put(path, Export::new(&self.user).to_zip()?).await?;
 
         let url = storage::temporary_url(path, 24.hours()).await?;
 
