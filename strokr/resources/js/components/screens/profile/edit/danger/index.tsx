@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ExportData } from "./export-data";
 
 export const Danger = ({ user }: { user: TUser }) => {
     return (
@@ -35,13 +36,7 @@ export const Danger = ({ user }: { user: TUser }) => {
                 </CardDescription>
             </CardHeader>
             <CardContent className="mt-5 flex flex-wrap gap-2 px-0">
-                <Button
-                    variant="outline"
-                    size="sm"
-                    className="border-ink-800 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
-                >
-                    Export my data
-                </Button>
+                <ExportData user={user} />
                 <AlertDialog>
                     <AlertDialogTrigger
                         render={
