@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { EmailField } from "@/components/elements/email-field";
-import { GitHubButton } from "@/components/screens/auth/shared/github-button";
+import { GitHubButton } from "@/components/screens/auth/github-button";
 import { PasswordField } from "@/components/elements/password-field";
 import { AuthLayout } from "@/components/layouts/auth-layout";
 import { TextField } from "@/components/elements/text-field";

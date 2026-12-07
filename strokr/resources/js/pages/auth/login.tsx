@@ -11,8 +11,8 @@ import { EmailField } from "@/components/elements/email-field";
 import { PasswordField } from "@/components/elements/password-field";
 import { AuthLayout } from "@/components/layouts/auth-layout";
 import { RootLayout } from "@/components/layouts/root-layout";
-import { ForgotPasswordLink } from "@/components/screens/auth/shared/forgot-password-link";
-import { GitHubButton } from "@/components/screens/auth/shared/github-button";
+import { ForgotPasswordLink } from "@/components/screens/auth/forgot-password-link";
+import { GitHubButton } from "@/components/screens/auth/github-button";
 import { Form } from "@/components/elements/form";
 
 const Login = () => {
