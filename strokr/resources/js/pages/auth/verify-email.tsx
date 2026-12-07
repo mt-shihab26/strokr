@@ -33,7 +33,7 @@ const VerifyEmail = ({ email }: { email: string }) => {
         setError(undefined);
         setNotice(undefined);
         setCooldown(resendCooldown);
-        post(routes.verifyEmail, {
+        post(routes.verify_email, {
             preserveScroll: true,
             onSuccess: () => setNotice("We sent you a new link."),
             onError: () => {

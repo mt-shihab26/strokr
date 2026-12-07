@@ -39,7 +39,7 @@ const ResetPassword = ({ token, email }: { token: string; email: string }) => {
     const tooShort = isTooShort(data.password);
 
     const handleSubmit = () => {
-        post(routes.resetPassword, {
+        post(routes.reset_password, {
             onFinish: () => {
                 setData((data) => ({ ...data, password: "", password_confirmation: "" }));
             },

@@ -27,7 +27,7 @@ export const PasswordUpdate = () => {
     });
 
     const handleSubmit = () => {
-        put(routes.profilePassword, {
+        put(routes.profile_password, {
             preserveScroll: true,
             onSuccess: () => changeOpen(false),
             onError: () => reset("password", "password_confirmation"),

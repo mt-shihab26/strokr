@@ -67,7 +67,7 @@ const Profile = ({ user }: { user: TUser }) => {
                         variant="outline"
                         size="sm"
                         nativeButton={false}
-                        render={<Link href={routes.profileEdit} />}
+                        render={<Link href={routes.profile_edit} />}
                         className="border-ink-800 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                     >
                         Edit profile

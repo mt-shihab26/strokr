@@ -20,7 +20,7 @@ const ForgotPassword = () => {
     });
 
     const handleSubmit = async () => {
-        post(routes.forgotPassword);
+        post(routes.forgot_password);
     };
 
     return (

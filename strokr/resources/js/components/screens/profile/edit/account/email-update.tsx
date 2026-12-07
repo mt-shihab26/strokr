@@ -27,7 +27,7 @@ export const EmailUpdate = ({ user }: { user: TUser }) => {
     });
 
     const handleSubmit = () => {
-        put(routes.profileEmail, {
+        put(routes.profile_email, {
             preserveScroll: true,
             onSuccess: () => changeOpen(false),
         });

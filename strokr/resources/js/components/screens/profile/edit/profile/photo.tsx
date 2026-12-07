@@ -22,7 +22,7 @@ export const Photo = ({ user }: { user: TUser }) => {
 
     const handleUpload = (photo: File) => {
         upload.transform(() => ({ photo }));
-        upload.post(routes.profilePhoto, {
+        upload.post(routes.profile_photo, {
             preserveScroll: true,
             forceFormData: true,
             onFinish: () => upload.reset(),
@@ -30,7 +30,7 @@ export const Photo = ({ user }: { user: TUser }) => {
     };
 
     const handleRemove = () => {
-        remove.delete(routes.profilePhoto, { preserveScroll: true });
+        remove.delete(routes.profile_photo, { preserveScroll: true });
     };
 
     return (

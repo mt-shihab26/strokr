@@ -29,7 +29,7 @@ export const Privacy = ({ user }: { user: TUser }) => {
     const toggle = (key: keyof TPrivacy, checked: boolean) => {
         setData(key, checked);
         transform((data) => ({ ...data, [key]: checked }));
-        put(routes.profilePrivacy, { preserveScroll: true });
+        put(routes.profile_privacy, { preserveScroll: true });
     };
 
     return (
