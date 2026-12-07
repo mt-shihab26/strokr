@@ -25,7 +25,7 @@ const ForgotPassword = () => {
 
     return (
         <AuthLayout
-            title="Forgot password — strokr"
+            title="Forgot password"
             icon={<KeyIcon className="size-6 text-primary" stroke="currentColor" />}
             heading="Forgot your password?"
             subheading="Enter your email and we'll send you a link to reset it."

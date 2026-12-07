@@ -11,7 +11,7 @@ const docs = "https://laravel.com/rust/docs";
 const Home = ({ version }: { version: string }) => {
     return (
         <SiteLayout
-            title="strokr — typing speed trainer"
+            title="Typing speed trainer"
             description="A keyboard-first typing speed trainer with per-character feedback, charts and history."
         >
             <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white text-[#706f6c]">

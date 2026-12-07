@@ -11,7 +11,7 @@ const Sitemap = ({
     groups: { title: string; links: { href: string; label: string; hint: string }[] }[];
 }) => {
     return (
-        <SiteLayout title="Sitemap — strokr" description="Lost? Everything is one click away.">
+        <SiteLayout title="Sitemap" description="Lost? Everything is one click away.">
             <div className="flex flex-col gap-10">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>

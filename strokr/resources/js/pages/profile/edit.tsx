@@ -38,7 +38,7 @@ const sections = [
 
 const ProfileEdit = ({ user }: { user: TUser }) => {
     return (
-        <SiteLayout title="Edit profile — strokr">
+        <SiteLayout title="Edit profile">
             <div>
                 <Link href={routes.profile} className="text-sm text-ink-500 hover:text-ink-200">
                     ← Back to profile

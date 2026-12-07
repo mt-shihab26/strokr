@@ -1,15 +1,15 @@
 import "@css/app.css";
 
 import { createInertiaApp, router } from "@inertiajs/react";
+import { env } from "@/lib/env";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "./components/ui/toast";
 
 void createInertiaApp({
+    title: (title) => (title ? `${title} — ${env.APP_NAME}` : env.APP_NAME),
     serverHead: true,
-    progress: {
-        color: "#F53003",
-    },
+    progress: { color: "#F53003" },
     withApp: (app) => (
         <TooltipProvider>
             {app}
@@ -18,7 +18,7 @@ void createInertiaApp({
     ),
 });
 
-if (import.meta.env.DEV && typeof document !== "undefined") {
+if (env.DEV && typeof document !== "undefined") {
     document.addEventListener("laravel:restarted", (event) => {
         event.preventDefault();
         router.reload();

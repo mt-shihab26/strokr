@@ -30,7 +30,7 @@ const Login = () => {
 
     return (
         <AuthLayout
-            title="Sign in — strokr"
+            title="Sign in"
             description="Sign in to strokr to sync your typing history and join the leaderboard."
             heading="Welcome back"
             subheading="Sign in to sync your history and join the leaderboard."

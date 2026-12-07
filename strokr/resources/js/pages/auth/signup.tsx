@@ -52,7 +52,7 @@ const Signup = () => {
 
     return (
         <AuthLayout
-            title="Sign up — strokr"
+            title="Sign up"
             description="Keep your history across devices. Tests you've already taken come with you."
             heading="Create an account"
             subheading="Keep your history across devices. Tests you've already taken come with you."
