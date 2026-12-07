@@ -65,13 +65,14 @@ const Signup = () => {
                 <TextField
                     label="Username"
                     name="username"
-                    autoComplete="username"
+                    autoComplete="nickname"
                     placeholder="fastfingers"
                     value={data.username}
                     onChange={(v) => setData("username", v)}
                     error={errors.username}
                 />
                 <EmailField
+                    autoComplete="username"
                     value={data.email}
                     onChange={(v) => setData("email", v)}
                     error={errors.email}

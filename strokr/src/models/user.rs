@@ -19,8 +19,11 @@ pub struct User {
     pub password: PasswordHash,
     #[serde(skip)]
     pub remember_token: Option<RememberToken>,
+    #[default]
     pub show_on_leaderboard: bool,
+    #[default]
     pub public_profile: bool,
+    #[default]
     pub show_history: bool,
     pub avatar: Option<String>,
     pub bio: Option<String>,
