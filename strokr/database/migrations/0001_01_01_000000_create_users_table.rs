@@ -10,6 +10,11 @@ pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
             table.string("password");
             table.remember_token();
             table.boolean("show_on_leaderboard").default(false);
+            table.boolean("public_profile").default(true);
+            table.boolean("show_history").default(false);
+            table.string("avatar").nullable();
+            table.text("bio").nullable();
+            table.string("keyboard").nullable();
             table.timestamps();
         })
         .await?;

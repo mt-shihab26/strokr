@@ -22,9 +22,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { GitHubIcon } from "@/components/icons/github-icon";
-import { Profile } from "@/components/screens/account/profile/edit/profile";
-import { Account } from "@/components/screens/account/profile/edit/account";
-import { Privacy } from "@/components/screens/account/profile/edit/privacy";
+import { Profile } from "@/components/screens/profile/edit/profile";
+import { Account } from "@/components/screens/profile/edit/account";
+import { Privacy } from "@/components/screens/profile/edit/privacy";
 import { SiteLayout } from "@/components/layouts/site-layout";
 import { RootLayout } from "@/components/layouts/root-layout";
 
@@ -69,9 +69,9 @@ const ProfileEdit = ({ user }: { user: TUser }) => {
                     ))}
                 </nav>
                 <div className="flex flex-col gap-6">
-                    <Profile />
-                    <Account />
-                    <Privacy />
+                    <Profile user={user} />
+                    <Account user={user} />
+                    <Privacy user={user} />
 
                     <Card
                         id="connections"

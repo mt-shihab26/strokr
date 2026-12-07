@@ -1,52 +1,43 @@
+import type { TUser } from "@/types/models";
+
 import { useRef } from "react";
-import { useRouteContext, useRouter } from "@tanstack/react-router";
+import { useForm } from "@inertiajs/react";
 import { getInitials } from "@/lib/utils";
-import { imageTypes, validatePhoto } from "@/rules/photo";
-import { useForm } from "@/hooks/use-form";
-import { removePhoto, uploadPhoto } from "@/actions/profile/photo";
+import { routes } from "@/lib/routes";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
-export const Photo = () => {
-    const router = useRouter();
+const imageTypes = ["image/png", "image/jpeg", "image/webp"];
+
+export const Photo = ({ user }: { user: TUser }) => {
     const inputRef = useRef<HTMLInputElement>(null);
 
-    const { user } = useRouteContext({ from: "/_account/profile/edit" });
-
-    const upload = useForm<{ photo: File | null }>(
-        {
-            photo: null,
-        },
-        {
-            validate: validatePhoto,
-            submit: ({ photo }) => {
-                const data = new FormData();
-                data.append("photo", photo!);
-                return uploadPhoto({ data });
-            },
-            onSuccess: () => router.invalidate(),
-        },
-    );
-
-    const remove = useForm(
-        {},
-        {
-            submit: () => removePhoto(),
-            onSuccess: () => router.invalidate(),
-        },
-    );
+    const upload = useForm<{ photo: File | null }>({ photo: null });
+    const remove = useForm({});
 
     const busy = upload.processing || remove.processing;
-    const error = upload.errors.photo ?? upload.errors.form ?? remove.errors.form;
 
     const pick = () => inputRef.current?.click();
+
+    const handleUpload = (photo: File) => {
+        upload.transform(() => ({ photo }));
+        upload.post(routes.profilePhoto, {
+            preserveScroll: true,
+            forceFormData: true,
+            onFinish: () => upload.reset(),
+        });
+    };
+
+    const handleRemove = () => {
+        remove.delete(routes.profilePhoto, { preserveScroll: true });
+    };
 
     return (
         <div className="mt-6 flex flex-wrap items-center gap-5">
             <div className="group relative">
                 <Avatar className="size-20 after:hidden">
-                    {user.image && <AvatarImage src={user.image} alt={user.username} />}
+                    {user.avatar && <AvatarImage src={user.avatar} alt={user.username} />}
                     <AvatarFallback className="bg-linear-to-br from-primary/80 to-ink-700 font-mono text-2xl font-bold text-ink-950">
                         {getInitials(user.username)}
                     </AvatarFallback>
@@ -67,10 +58,10 @@ export const Photo = () => {
                         type="file"
                         accept={imageTypes.join(",")}
                         className="hidden"
-                        onChange={(event) => {
-                            const photo = event.target.files?.[0];
-                            event.target.value = "";
-                            if (photo) void upload.submit({ photo });
+                        onChange={(e) => {
+                            const photo = e.target.files?.[0];
+                            e.target.value = "";
+                            if (photo) handleUpload(photo);
                         }}
                     />
                     <Button
@@ -83,20 +74,22 @@ export const Photo = () => {
                     >
                         {upload.processing ? "Uploading…" : "Upload photo"}
                     </Button>
-                    {user.image && (
+                    {user.avatar && (
                         <Button
                             type="button"
                             variant="ghost"
                             size="xs"
-                            onClick={() => void remove.submit()}
+                            onClick={handleRemove}
                             disabled={busy}
-                            className="h-auto border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 text-ink-500 normal-case hover:bg-ink-900 hover:bg-transparent hover:text-rose-400"
+                            className="h-auto px-3 py-1.5 text-sm font-normal tracking-normal text-ink-500 normal-case hover:bg-transparent hover:text-rose-400"
                         >
                             {remove.processing ? "Removing…" : "Remove"}
                         </Button>
                     )}
                 </div>
-                {error && <p className="text-xs text-rose-400">{error}</p>}
+                {upload.errors.photo && (
+                    <p className="text-xs text-rose-400">{upload.errors.photo}</p>
+                )}
             </div>
         </div>
     );

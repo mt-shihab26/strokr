@@ -14,43 +14,32 @@ import {
     CardTitle,
 } from "@/components/ui/card";
 
-import type { TProfileInput } from "@/rules/profile";
+import type { TUser } from "@/types/models";
 
-import { useRouteContext, useRouter } from "@tanstack/react-router";
+import { useForm } from "@inertiajs/react";
 import { cn } from "@/lib/utils";
-import { isCountryCode } from "@/lib/countries";
-import { envClient } from "@/lib/env-client";
-import { useForm } from "@/hooks/use-form";
-import { updateProfile } from "@/actions/profile/update";
-import { maxBioLength, validateProfile } from "@/rules/profile";
+import { routes } from "@/lib/routes";
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { CountrySelect } from "@/components/elements/country-select";
-import { Field } from "@/components/elements/field";
+import { Form } from "@/components/elements/form";
+import { TextField } from "@/components/elements/text-field";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { Photo } from "./photo";
 
-export const Profile = () => {
-    const router = useRouter();
+const maxBioLength = 160;
 
-    const { user } = useRouteContext({ from: "/_account/profile/edit" });
+export const Profile = ({ user }: { user: TUser }) => {
+    const { data, setData, put, errors, processing, recentlySuccessful } = useForm({
+        username: user.username,
+        bio: user.bio ?? "",
+        keyboard: user.keyboard ?? "",
+    });
 
-    const { data, setData, errors, processing, recentlySuccessful, submit } =
-        useForm<TProfileInput>(
-            {
-                username: user.username,
-                bio: user.bio ?? "",
-                keyboard: user.keyboard ?? "",
-                country: isCountryCode(user.country) ? user.country : "",
-            },
-            {
-                validate: validateProfile,
-                submit: (data) => updateProfile({ data }),
-                onSuccess: () => router.invalidate(),
-            },
-        );
+    const handleSubmit = () => {
+        put(routes.profile, { preserveScroll: true });
+    };
 
     return (
         <Card
@@ -66,9 +55,9 @@ export const Profile = () => {
                 </CardDescription>
             </CardHeader>
             <CardContent className="px-0">
-                <Photo />
+                <Photo user={user} />
             </CardContent>
-            <form method="post" noValidate onSubmit={submit}>
+            <Form onSubmit={handleSubmit}>
                 <CardContent className="px-0">
                     <div className="mt-6 grid gap-4 sm:grid-cols-2">
                         <Label className="flex-col items-stretch gap-1.5 font-normal tracking-normal normal-case select-auto">
@@ -81,7 +70,7 @@ export const Profile = () => {
                             >
                                 <InputGroupAddon className="pl-3">
                                     <InputGroupText className="text-ink-600">
-                                        {envClient.APP_URL}/
+                                        strokr/
                                     </InputGroupText>
                                 </InputGroupAddon>
                                 <InputGroupInput
@@ -90,7 +79,7 @@ export const Profile = () => {
                                     aria-invalid={errors.username ? true : undefined}
                                     className="pr-3 text-sm text-ink-100 md:text-sm"
                                     value={data.username}
-                                    onChange={(event) => setData("username", event.target.value)}
+                                    onChange={(e) => setData("username", e.target.value)}
                                 />
                             </InputGroup>
                             {errors.username && (
@@ -118,27 +107,19 @@ export const Profile = () => {
                                     errors.bio && "border-rose-700",
                                 )}
                                 value={data.bio}
-                                onChange={(event) => setData("bio", event.target.value)}
+                                onChange={(e) => setData("bio", e.target.value)}
                             />
                             {errors.bio && (
                                 <span className="text-xs text-rose-400">{errors.bio}</span>
                             )}
                         </Label>
-                        <Field
+                        <TextField
                             label="Keyboard"
                             name="keyboard"
                             placeholder="e.g. Keychron Q1, Cherry Brown"
                             value={data.keyboard}
-                            onChange={(event) => setData("keyboard", event.target.value)}
+                            onChange={(v) => setData("keyboard", v)}
                             error={errors.keyboard}
-                        />
-                        <CountrySelect
-                            name="country"
-                            value={data.country}
-                            onChange={(country) =>
-                                setData("country", country as TProfileInput["country"])
-                            }
-                            error={errors.country}
                         />
                     </div>
                 </CardContent>
@@ -147,7 +128,7 @@ export const Profile = () => {
                         type="submit"
                         size="sm"
                         disabled={processing}
-                        className="border-ink-800 text-sm font-medium font-normal tracking-normal text-ink-300 text-ink-950 normal-case hover:bg-ink-900 hover:bg-primary hover:opacity-90"
+                        className="text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                     >
                         {processing ? "Saving…" : "Save changes"}
                     </Button>
@@ -157,13 +138,8 @@ export const Profile = () => {
                             Saved
                         </span>
                     )}
-                    {errors.form && (
-                        <span role="alert" className="text-xs text-rose-400">
-                            {errors.form}
-                        </span>
-                    )}
                 </CardFooter>
-            </form>
+            </Form>
         </Card>
     );
 };

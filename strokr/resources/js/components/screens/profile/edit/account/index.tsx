@@ -1,8 +1,10 @@
+import type { TUser } from "@/types/models";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmailUpdate } from "./email-update";
 import { PasswordUpdate } from "./password-update";
 
-export const Account = () => {
+export const Account = ({ user }: { user: TUser }) => {
     return (
         <Card
             id="account"
@@ -14,7 +16,7 @@ export const Account = () => {
                 </CardTitle>
             </CardHeader>
             <CardContent className="mt-6 divide-y divide-ink-900 px-0">
-                <EmailUpdate />
+                <EmailUpdate user={user} />
                 <PasswordUpdate />
             </CardContent>
         </Card>

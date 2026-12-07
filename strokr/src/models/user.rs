@@ -19,6 +19,11 @@ pub struct User {
     #[serde(skip)]
     pub remember_token: Option<RememberToken>,
     pub show_on_leaderboard: bool,
+    pub public_profile: bool,
+    pub show_history: bool,
+    pub avatar: Option<String>,
+    pub bio: Option<String>,
+    pub keyboard: Option<String>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 }
@@ -40,6 +45,8 @@ impl UserFactory {
             email_verified_at: now(),
             password: "password",
             show_on_leaderboard: false,
+            public_profile: true,
+            show_history: false,
         })
     }
 
