@@ -19,6 +19,7 @@ import type { TUser } from "@/types/models";
 import { useForm } from "@inertiajs/react";
 import { cn } from "@/lib/utils";
 import { routes } from "@/lib/routes";
+import { env } from "@/lib/env";
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -69,8 +70,9 @@ export const Profile = ({ user }: { user: TUser }) => {
                                 )}
                             >
                                 <InputGroupAddon className="pl-3">
-                                    <InputGroupText className="text-ink-600">
-                                        strokr/
+                                    <InputGroupText className="gap-1.5 text-ink-600">
+                                        <div>{env.APP_URL}</div>
+                                        <div>/</div>
                                     </InputGroupText>
                                 </InputGroupAddon>
                                 <InputGroupInput
