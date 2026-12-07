@@ -29,9 +29,7 @@ pub fn routes(route: &mut Router) {
         route.prefix("/profile").group(|route| {
             route.get("/", profile::index);
             route.get("/edit", profile::edit);
-            route
-                .post("/export", profile::export)
-                .middleware(Throttle::per_hour(3).bucket("profile-export"));
+            route.post("/export", profile::export); // .middleware(Throttle::per_hour(3).bucket("profile-export"));
             route.delete("/", profile::destroy);
         });
     });
