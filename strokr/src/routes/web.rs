@@ -5,7 +5,7 @@ use laravel::{
     prelude::Router,
 };
 
-use crate::http::handlers::{auth, info, welcome};
+use crate::http::handlers::{auth, info, profile, welcome};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
@@ -25,6 +25,11 @@ pub fn routes(route: &mut Router) {
             .middleware(Throttle::per_minute(6).bucket("verification-verify"));
 
         route.post("/logout", auth::logout::action);
+
+        route.prefix("/profile").group(|route| {
+            route.get("/", profile::index);
+            route.get("/edit", profile::edit);
+        });
     });
 
     route.middleware(RedirectIfAuthenticated).group(|route| {
