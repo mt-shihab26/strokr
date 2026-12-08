@@ -1,4 +1,7 @@
-use std::io::{Cursor, Write};
+use std::{
+    io::{Cursor, Write},
+    time::Duration,
+};
 use zip::{ZipWriter, write::SimpleFileOptions};
 
 use laravel::{
@@ -6,11 +9,13 @@ use laravel::{
     queue::{Queueable, job},
     storage,
     str::Uuid,
-    time::ToSpan,
+    stream::TryStreamExt,
     url,
 };
 
 use crate::{http::handlers::profile, models::User, notifications::UserDataExport};
+
+const EXPORT_LIFETIME: Duration = Duration::from_secs(24 * 60 * 60);
 
 struct Export<'a> {
     user: &'a User,
@@ -50,10 +55,29 @@ impl ExportUserData {
 
         storage::put(&path, Export::new(&user).to_zip()?).await?;
 
-        let url = url::temporary_signed_route(profile::export_download, 24.hours(), user.id)?;
+        let url = url::temporary_signed_route(profile::export_download, EXPORT_LIFETIME, user.id)?;
 
-        notification::to(&user).send(UserDataExport { url }).await?;
+        notification::to(&user).queue(UserDataExport { url }).await?;
 
         Ok(())
     }
+}
+
+// Also catches zips written by a job that was still running when its user deleted their account.
+pub async fn prune_expired_exports() -> Result<()> {
+    let paths: Vec<String> = storage::files(User::EXPORT_DIRECTORY)?
+        .try_collect()
+        .await?;
+
+    for path in paths {
+        let expired = storage::last_modified(&path)
+            .await?
+            .is_some_and(|modified| modified.elapsed().is_ok_and(|age| age > EXPORT_LIFETIME));
+
+        if expired {
+            storage::delete(&path).await?;
+        }
+    }
+
+    Ok(())
 }

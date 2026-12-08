@@ -35,9 +35,10 @@ pub struct User {
 
 impl User {
     pub const AVATAR_DIRECTORY: &str = "avatars";
+    pub const EXPORT_DIRECTORY: &str = "exports";
 
     pub fn export_path(&self) -> String {
-        format!("exports/{}.zip", self.id)
+        format!("{}/{}.zip", Self::EXPORT_DIRECTORY, self.id)
     }
 
     pub fn export_entry(&self, name: &str) -> String {

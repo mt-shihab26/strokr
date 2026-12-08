@@ -70,9 +70,7 @@ export const EmailUpdate = ({ user }: { user: TUser }) => {
                         <DialogHeader>
                             <DialogTitle>Change email</DialogTitle>
                             <DialogDescription>
-                                {user.email_verified_at
-                                    ? "We'll send a link to the new address. Your email changes when you open it."
-                                    : "Your email changes right away. We'll send a link to verify the new address."}
+                                Enter your new email and current password. We'll send a verification link to the new address.
                             </DialogDescription>
                         </DialogHeader>
                         <EmailField
