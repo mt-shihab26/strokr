@@ -1,6 +1,6 @@
 use laravel::{
     Result,
-    auth::Auth,
+    auth::{Auth, EmailVerification},
     hash::Password,
     inertia::{Inertia, Page, props, render},
     input,
@@ -18,6 +18,30 @@ pub async fn index(Authenticated(user): Authenticated<User>) -> Page {
 
 pub async fn edit(Authenticated(user): Authenticated<User>) -> Page {
     render("profile/edit", props! { user => user })
+}
+
+#[input]
+#[validate(authenticated)]
+pub struct EmailUpdate {
+    #[transform(lowercase)]
+    #[validate(required, email)]
+    email: String,
+}
+
+pub async fn email_update(
+    Authenticated(mut user): Authenticated<User>,
+    verification: EmailVerification<User>,
+    Valid(form): Valid<EmailUpdate>,
+) -> Result<Redirect> {
+    update!(user {
+        email: &form.email,
+        email_verified_at: None
+    })
+    .await?;
+
+    verification.send_link(&user).await?;
+
+    Ok(Redirect::back().with("success", "Email Updated."))
 }
 
 #[input]
