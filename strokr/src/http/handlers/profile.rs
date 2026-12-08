@@ -20,6 +20,34 @@ pub async fn edit(Authenticated(user): Authenticated<User>) -> Page {
     render("profile/edit", props! { user => user })
 }
 
+#[input(fills = User)]
+#[validate(authenticated)]
+pub struct Update {
+    #[transform(lowercase)]
+    #[validate(
+        required,
+        min_length(3),
+        max_length(32),
+        alpha_dash,
+        ascii,
+        unique(User::username, ignore = user)
+    )]
+    username: String,
+    #[validate(max_length(160))]
+    bio: Option<String>,
+    #[validate(max_length(100))]
+    keyboard: Option<String>,
+}
+
+pub async fn update(
+    Authenticated(mut user): Authenticated<User>,
+    Valid(form): Valid<Update>,
+) -> Result<Redirect> {
+    update!(user { ..form }).await?;
+
+    Ok(Redirect::back().with("success", "User Info Updated."))
+}
+
 #[input]
 #[validate(authenticated)]
 pub struct EmailUpdate {
