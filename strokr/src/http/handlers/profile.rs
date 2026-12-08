@@ -25,7 +25,12 @@ pub async fn edit(Authenticated(user): Authenticated<User>) -> Page {
 #[laravel::input]
 #[validate(authenticated)]
 pub struct AvatarUpdate {
-    #[validate(required, image, max_kilobytes(2048))]
+    #[validate(
+        required,
+        image,
+        mimes("png", "jpg", "jpeg", "webp"),
+        max_kilobytes(2048)
+    )]
     avatar: UploadedFile,
 }
 
@@ -86,14 +91,14 @@ pub async fn update(
 ) -> Result<Redirect> {
     update!(user { ..form }).await?;
 
-    Ok(Redirect::back().with("success", "User Info Updated."))
+    Ok(Redirect::back().with("success", "Profile updated."))
 }
 
 #[input]
 #[validate(authenticated)]
 pub struct EmailUpdate {
     #[transform(lowercase)]
-    #[validate(required, email)]
+    #[validate(required, email, unique(User::email, ignore = user))]
     email: String,
 }
 
@@ -110,7 +115,7 @@ pub async fn email_update(
 
     verification.send_link(&user).await?;
 
-    Ok(Redirect::back().with("success", "Email Updated."))
+    Ok(Redirect::back().with("success", "Email updated. Check your inbox to verify it."))
 }
 
 #[input]
@@ -128,7 +133,7 @@ pub async fn password_update(
 ) -> Result<Redirect> {
     auth.update_password(&form.password).await?;
 
-    Ok(Redirect::back().with("success", "Password updated"))
+    Ok(Redirect::back().with("success", "Password updated."))
 }
 
 #[input(fills = User)]
@@ -187,10 +192,15 @@ pub async fn destroy(
         invalid!(username => "That doesn't match your username.");
     }
 
-    let path = user.export_path();
+    let export = user.export_path();
+    let avatar = user.avatar.clone();
 
     user.delete().await?;
-    storage::delete(&path).await?;
+    storage::delete(&export).await?;
+
+    if let Some(avatar) = avatar {
+        storage::disk("public")?.delete(&avatar).await?;
+    }
     auth.logout().await?;
 
     inertia.clear_history();
