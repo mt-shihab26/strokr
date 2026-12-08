@@ -2,7 +2,7 @@ import type { TUser } from "@/types/models";
 
 import { useRef } from "react";
 import { useForm } from "@inertiajs/react";
-import { getInitials } from "@/lib/utils";
+import { getInitials, getPublicFile } from "@/lib/utils";
 import { routes } from "@/lib/routes";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -24,7 +24,7 @@ export const AvatarUpload = ({ user }: { user: TUser }) => {
 
     const handleUpload = (avatar: File) => {
         upload.transform(() => ({ avatar }));
-        upload.post(routes.profile_avatar, {
+        upload.patch(routes.profile_avatar, {
             preserveScroll: true,
             forceFormData: true,
             onFinish: () => upload.reset(),
@@ -39,7 +39,7 @@ export const AvatarUpload = ({ user }: { user: TUser }) => {
         <div className="mt-6 flex flex-wrap items-center gap-5">
             <div className="group relative">
                 <Avatar className="size-20 after:hidden">
-                    {user.avatar && <AvatarImage src={user.avatar} alt={user.username} />}
+                    {user.avatar && <AvatarImage src={getPublicFile(user.avatar)} alt={user.username} />}
                     <AvatarFallback className="bg-linear-to-br from-primary/80 to-ink-700 font-mono text-2xl font-bold text-ink-950">
                         {getInitials(user.username)}
                     </AvatarFallback>

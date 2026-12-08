@@ -29,12 +29,25 @@ pub struct AvatarUpdate {
     avatar: UploadedFile,
 }
 
-pub async fn avatar_update(Valid(form): Valid<AvatarUpdate>) -> Result<Redirect> {
-    let path = form.avatar.store("avatars").disk("public").await?;
+pub async fn avatar_update(
+    Authenticated(mut user): Authenticated<User>,
+    Valid(form): Valid<AvatarUpdate>,
+) -> Result<Redirect> {
+    let path = form
+        .avatar
+        .store(User::AVATAR_DIRECTORY)
+        .disk("public")
+        .await?;
 
-    // Save the path on the user...
+    let old = user.avatar.clone();
 
-    Ok(Redirect::back())
+    update!(user { avatar: path }).await?;
+
+    if let Some(old) = old {
+        storage::disk("public")?.delete(&old).await?;
+    }
+
+    Ok(Redirect::back().with("success", "Avatar updated."))
 }
 
 #[input(fills = User)]

@@ -1,7 +1,7 @@
 import type { TUser } from "@/types/models";
 import type { ReactNode } from "react";
 
-import { cn, formatMonthYear, getInitials } from "@/lib/utils";
+import { cn, formatMonthYear, getInitials, getPublicFile } from "@/lib/utils";
 import { routes } from "@/lib/routes";
 
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar";
@@ -52,7 +52,9 @@ const Profile = ({ user }: { user: TUser }) => {
             <div className="flex flex-col gap-10">
                 <section className="flex flex-wrap items-center gap-5">
                     <Avatar className="size-16 after:hidden">
-                        {user?.avatar && <AvatarImage src={user.avatar} alt={user.username} />}
+                        {user?.avatar && (
+                            <AvatarImage src={getPublicFile(user.avatar)} alt={user.username} />
+                        )}
                         <AvatarFallback className="bg-ink-800 font-mono text-xl text-ink-100">
                             {getInitials(user?.username)}
                         </AvatarFallback>

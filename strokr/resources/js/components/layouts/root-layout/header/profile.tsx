@@ -8,13 +8,13 @@ import {
 
 import { usePage } from "@inertiajs/react";
 import { useUser } from "@/hooks/use-user";
-import { cn, getInitials } from "@/lib/utils";
+import { cn, getInitials, getPublicFile } from "@/lib/utils";
 import { useLogout } from "@/hooks/use-logout";
 import { routes } from "@/lib/routes";
 
 import { Tip } from "./tip";
 import { Link } from "@inertiajs/react";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const itemClassName =
     "flex w-full cursor-pointer items-center px-2 py-1.5 text-left text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-800 focus:bg-ink-800 focus:text-ink-100";
@@ -45,6 +45,9 @@ export const Profile = () => {
                 )}
             >
                 <Avatar className="size-9 after:hidden">
+                    {user.avatar && (
+                        <AvatarImage src={getPublicFile(user.avatar)} alt={user.username} />
+                    )}
                     <AvatarFallback className="bg-linear-to-br from-primary/80 to-ink-700 font-mono text-xs font-bold text-ink-950">
                         {getInitials(user.username)}
                     </AvatarFallback>
