@@ -22,12 +22,13 @@ import { routes } from "@/lib/routes";
 import { env } from "@/lib/env";
 
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { Label } from "@/components/ui/label";
 import { Form } from "@/components/elements/form";
 import { TextField } from "@/components/elements/text-field";
 import { TextareaField } from "@/components/elements/textarea-field";
 import { CheckIcon } from "@/components/icons/check-icon";
-import { Photo } from "./photo";
+import { AvatarUpload } from "./avatar-upload";
 
 const maxBioLength = 160;
 
@@ -56,7 +57,7 @@ export const Profile = ({ user }: { user: TUser }) => {
                 </CardDescription>
             </CardHeader>
             <CardContent className="px-0">
-                <Photo user={user} />
+                <AvatarUpload user={user} />
             </CardContent>
             <Form onSubmit={handleSubmit}>
                 <CardContent className="px-0">
@@ -126,7 +127,8 @@ export const Profile = ({ user }: { user: TUser }) => {
                         disabled={processing}
                         className="text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                     >
-                        {processing ? "Saving…" : "Save changes"}
+                        {processing && <Spinner />}
+                        Save changes
                     </Button>
                     {recentlySuccessful && (
                         <span className="flex items-center gap-1 text-xs text-emerald-400">

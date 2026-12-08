@@ -7,22 +7,23 @@ import { routes } from "@/lib/routes";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 
 const imageTypes = ["image/png", "image/jpeg", "image/webp"];
 
-export const Photo = ({ user }: { user: TUser }) => {
+export const AvatarUpload = ({ user }: { user: TUser }) => {
     const inputRef = useRef<HTMLInputElement>(null);
 
-    const upload = useForm<{ photo: File | null }>({ photo: null });
+    const upload = useForm<{ avatar: File | null }>({ avatar: null });
     const remove = useForm({});
 
     const busy = upload.processing || remove.processing;
 
     const pick = () => inputRef.current?.click();
 
-    const handleUpload = (photo: File) => {
-        upload.transform(() => ({ photo }));
-        upload.post(routes.profile_photo, {
+    const handleUpload = (avatar: File) => {
+        upload.transform(() => ({ avatar }));
+        upload.post(routes.profile_avatar, {
             preserveScroll: true,
             forceFormData: true,
             onFinish: () => upload.reset(),
@@ -30,7 +31,7 @@ export const Photo = ({ user }: { user: TUser }) => {
     };
 
     const handleRemove = () => {
-        remove.delete(routes.profile_photo, { preserveScroll: true });
+        remove.delete(routes.profile_avatar, { preserveScroll: true });
     };
 
     return (
@@ -59,9 +60,9 @@ export const Photo = ({ user }: { user: TUser }) => {
                         accept={imageTypes.join(",")}
                         className="hidden"
                         onChange={(e) => {
-                            const photo = e.target.files?.[0];
+                            const avatar = e.target.files?.[0];
                             e.target.value = "";
-                            if (photo) handleUpload(photo);
+                            if (avatar) handleUpload(avatar);
                         }}
                     />
                     <Button
@@ -72,7 +73,8 @@ export const Photo = ({ user }: { user: TUser }) => {
                         disabled={busy}
                         className="h-auto border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                     >
-                        {upload.processing ? "Uploading…" : "Upload photo"}
+                        {upload.processing && <Spinner />}
+                        Upload avatar
                     </Button>
                     {user.avatar && (
                         <Button
@@ -83,12 +85,13 @@ export const Photo = ({ user }: { user: TUser }) => {
                             disabled={busy}
                             className="h-auto px-3 py-1.5 text-sm font-normal tracking-normal text-ink-500 normal-case hover:bg-transparent hover:text-rose-400"
                         >
-                            {remove.processing ? "Removing…" : "Remove"}
+                            {remove.processing && <Spinner />}
+                            Remove
                         </Button>
                     )}
                 </div>
-                {upload.errors.photo && (
-                    <p className="text-xs text-rose-400">{upload.errors.photo}</p>
+                {upload.errors.avatar && (
+                    <p className="text-xs text-rose-400">{upload.errors.avatar}</p>
                 )}
             </div>
         </div>

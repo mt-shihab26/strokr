@@ -6,7 +6,7 @@ export const routes = {
     logout: "/logout",
     profile: "/profile",
     profile_edit: "/profile/edit",
-    profile_photo: "/profile/photo",
+    profile_avatar: "/profile/avatar",
     profile_email: "/profile/email",
     profile_password: "/profile/password",
     profile_privacy: "/profile/privacy",

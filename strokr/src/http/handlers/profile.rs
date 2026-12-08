@@ -2,6 +2,7 @@ use laravel::{
     Result, abort_unless,
     auth::{Auth, EmailVerification},
     hash::Password,
+    http::UploadedFile,
     inertia::{Inertia, Page, props, render},
     input,
     model::update,
@@ -19,6 +20,21 @@ pub async fn index(Authenticated(user): Authenticated<User>) -> Page {
 
 pub async fn edit(Authenticated(user): Authenticated<User>) -> Page {
     render("profile/edit", props! { user => user })
+}
+
+#[laravel::input]
+#[validate(authenticated)]
+pub struct AvatarUpdate {
+    #[validate(required, image, max_kilobytes(2048))]
+    avatar: UploadedFile,
+}
+
+pub async fn avatar_update(Valid(form): Valid<AvatarUpdate>) -> Result<Redirect> {
+    let path = form.avatar.store("avatars").disk("public").await?;
+
+    // Save the path on the user...
+
+    Ok(Redirect::back())
 }
 
 #[input(fills = User)]

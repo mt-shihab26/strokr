@@ -14,6 +14,7 @@ import { useForm } from "@inertiajs/react";
 import { routes } from "@/lib/routes";
 
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { Form } from "@/components/elements/form";
 import { PasswordField } from "@/components/elements/password-field";
 
@@ -104,7 +105,8 @@ export const PasswordUpdate = () => {
                         <DialogFooter>
                             <DialogClose render={<Button variant="outline">Cancel</Button>} />
                             <Button type="submit" disabled={processing}>
-                                {processing ? "Saving…" : "Change password"}
+                                {processing && <Spinner />}
+                                Change password
                             </Button>
                         </DialogFooter>
                     </Form>

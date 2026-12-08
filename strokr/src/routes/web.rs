@@ -29,6 +29,7 @@ pub fn routes(route: &mut Router) {
         route.prefix("/profile").group(|route| {
             route.get("/", profile::index);
             route.get("/edit", profile::edit);
+            route.patch("/avatar", profile::avatar_update);
             route.patch("/", profile::update);
             route.patch("/email", profile::email_update);
             route.patch("/password", profile::password_update);

@@ -5,6 +5,7 @@ import { routes } from "@/lib/routes";
 
 import { RootLayout } from "@/components/layouts/root-layout";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { EmailField } from "@/components/elements/email-field";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { KeyIcon } from "@/components/icons/key-icon";
@@ -44,7 +45,8 @@ const ForgotPassword = () => {
                     disabled={processing}
                     className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                 >
-                    {processing ? "Sending…" : "Send reset link"}
+                    {processing && <Spinner />}
+                    Send reset link
                 </Button>
             </Form>
             {recentlySuccessful && (

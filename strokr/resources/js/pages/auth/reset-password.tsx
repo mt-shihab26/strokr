@@ -16,6 +16,7 @@ import { messages } from "@/lib/messages";
 import { routes } from "@/lib/routes";
 
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { PasswordField } from "@/components/elements/password-field";
 import { Form } from "@/components/elements/form";
 import { LockIcon } from "@/components/icons/lock-icon";
@@ -104,7 +105,8 @@ const ResetPassword = ({ token, email }: { token: string; email: string }) => {
                     disabled={processing}
                     className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                 >
-                    {processing ? "Updating…" : "Update password"}
+                    {processing && <Spinner />}
+                    Update password
                 </Button>
             </Form>
             <p className="mt-6 text-center text-sm text-ink-500">

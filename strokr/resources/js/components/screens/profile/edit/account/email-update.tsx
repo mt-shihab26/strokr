@@ -16,6 +16,7 @@ import { useForm } from "@inertiajs/react";
 import { routes } from "@/lib/routes";
 
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { EmailField } from "@/components/elements/email-field";
 import { Form } from "@/components/elements/form";
 
@@ -81,7 +82,8 @@ export const EmailUpdate = ({ user }: { user: TUser }) => {
                         <DialogFooter>
                             <DialogClose render={<Button variant="outline">Cancel</Button>} />
                             <Button type="submit" disabled={processing}>
-                                {processing ? "Saving…" : "Change email"}
+                                {processing && <Spinner />}
+                                Change email
                             </Button>
                         </DialogFooter>
                     </Form>
