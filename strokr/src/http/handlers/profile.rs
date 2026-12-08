@@ -125,7 +125,7 @@ pub async fn export_download(
 ) -> Result<FileResponse> {
     abort_unless(user.id == id, 403)?;
 
-    Ok(storage::download(&user.export_path())?.name("strokr-export.zip"))
+    storage::download(&user.export_path())
 }
 
 #[input]
