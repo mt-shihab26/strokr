@@ -23,9 +23,9 @@ import { env } from "@/lib/env";
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Form } from "@/components/elements/form";
 import { TextField } from "@/components/elements/text-field";
+import { TextareaField } from "@/components/elements/textarea-field";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { Photo } from "./photo";
 
@@ -88,33 +88,27 @@ export const Profile = ({ user }: { user: TUser }) => {
                                 <span className="text-xs text-rose-400">{errors.username}</span>
                             )}
                         </Label>
-                        <Label className="flex-col items-stretch gap-1.5 font-normal tracking-normal normal-case select-auto sm:col-span-2">
-                            <span className="flex justify-between text-sm text-ink-300">
-                                Bio{" "}
-                                <span
-                                    className={cn(
-                                        "text-xs text-ink-600",
-                                        data.bio.trim().length > maxBioLength && "text-rose-400",
-                                    )}
-                                >
-                                    {data.bio.trim().length} / {maxBioLength}
-                                </span>
-                            </span>
-                            <Textarea
+                        <div className="sm:col-span-2">
+                            <TextareaField
+                                label="Bio"
+                                aside={
+                                    <span
+                                        className={cn(
+                                            "text-xs text-ink-600",
+                                            data.bio.trim().length > maxBioLength &&
+                                                "text-rose-400",
+                                        )}
+                                    >
+                                        {data.bio.trim().length} / {maxBioLength}
+                                    </span>
+                                }
                                 name="bio"
                                 rows={3}
-                                aria-invalid={errors.bio ? true : undefined}
-                                className={cn(
-                                    "field-sizing-fixed border-ink-800 bg-ink-950 p-3 text-sm text-ink-100 focus-visible:border-primary md:text-sm",
-                                    errors.bio && "border-rose-700",
-                                )}
                                 value={data.bio}
-                                onChange={(e) => setData("bio", e.target.value)}
+                                onChange={(v) => setData("bio", v)}
+                                error={errors.bio}
                             />
-                            {errors.bio && (
-                                <span className="text-xs text-rose-400">{errors.bio}</span>
-                            )}
-                        </Label>
+                        </div>
                         <TextField
                             label="Keyboard"
                             name="keyboard"
