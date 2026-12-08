@@ -30,7 +30,7 @@ export const PasswordUpdate = () => {
         patch(routes.profile_password, {
             preserveScroll: true,
             onSuccess: () => changeOpen(false),
-            onError: () => reset("password", "password_confirmation"),
+            onFinish: () => reset(),
         });
     };
 
