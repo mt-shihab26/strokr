@@ -29,24 +29,26 @@ pub fn routes(route: &mut Router) {
         route.prefix("/profile").group(|route| {
             route.get("/", profile::index);
             route.get("/edit", profile::edit);
-            route.patch("/avatar", profile::avatar_update);
-            route.delete("/avatar", profile::avatar_destroy);
-            route.patch("/", profile::update);
             route
                 .patch("/email", profile::email_update)
                 .middleware(Throttle::per_minute(3).bucket("profile-email"));
-            route.patch("/password", profile::password_update);
-            route.patch("/privacy", profile::privacy_update);
-            route
-                .post("/export", profile::export)
-                .middleware(RequireVerifiedEmail)
-                .middleware(Throttle::per_hour(3).bucket("profile-export"));
-            route
-                .get("/export/{user}", profile::export_download)
-                .middleware(ValidateSignature);
-            route
-                .delete("/", profile::destroy)
-                .middleware(Throttle::per_minute(5).bucket("profile-destroy"));
+
+            route.middleware(RequireVerifiedEmail).group(|route| {
+                route.patch("/avatar", profile::avatar_update);
+                route.delete("/avatar", profile::avatar_destroy);
+                route.patch("/", profile::update);
+                route.patch("/password", profile::password_update);
+                route.patch("/privacy", profile::privacy_update);
+                route
+                    .post("/export", profile::export)
+                    .middleware(Throttle::per_hour(3).bucket("profile-export"));
+                route
+                    .get("/export/{user}", profile::export_download)
+                    .middleware(ValidateSignature);
+                route
+                    .delete("/", profile::destroy)
+                    .middleware(Throttle::per_minute(5).bucket("profile-destroy"));
+            });
         });
     });
 
