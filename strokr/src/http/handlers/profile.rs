@@ -4,6 +4,7 @@ use laravel::{
     hash::Password,
     inertia::{Inertia, Page, props, render},
     input,
+    model::update,
     prelude::{Authenticated, Redirect, Valid},
     storage,
     validation::invalid,
@@ -17,6 +18,23 @@ pub async fn index(Authenticated(user): Authenticated<User>) -> Page {
 
 pub async fn edit(Authenticated(user): Authenticated<User>) -> Page {
     render("profile/edit", props! { user => user })
+}
+
+#[input(fills = User)]
+#[validate(authenticated)]
+pub struct PrivacyUpdate {
+    show_on_leaderboard: bool,
+    public_profile: bool,
+    show_history: bool,
+}
+
+pub async fn privacy_update(
+    Authenticated(mut user): Authenticated<User>,
+    Valid(form): Valid<PrivacyUpdate>,
+) -> Result<Redirect> {
+    update!(user { ..form }).await?;
+
+    Ok(Redirect::route(home::index, ()).with("success", "Privacy settings saved."))
 }
 
 pub async fn export(Authenticated(user): Authenticated<User>) -> Result<Redirect> {
