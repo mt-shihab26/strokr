@@ -20,6 +20,24 @@ pub async fn edit(Authenticated(user): Authenticated<User>) -> Page {
     render("profile/edit", props! { user => user })
 }
 
+#[input]
+#[validate(authenticated)]
+pub struct PasswordUpdate {
+    #[validate(required, current_password)]
+    current_password: Password,
+    #[validate(required, password, confirmed)]
+    password: Password,
+}
+
+pub async fn password_update(
+    auth: Auth<User>,
+    Valid(form): Valid<PasswordUpdate>,
+) -> Result<Redirect> {
+    auth.update_password(&form.password).await?;
+
+    Ok(Redirect::back().with("success", "Password updated"))
+}
+
 #[input(fills = User)]
 #[validate(authenticated)]
 pub struct PrivacyUpdate {

@@ -30,6 +30,7 @@ pub fn routes(route: &mut Router) {
             route.get("/", profile::index);
             route.get("/edit", profile::edit);
             route.patch("/privacy", profile::privacy_update);
+            route.patch("/password", profile::password_update);
             route
                 .post("/export", profile::export)
                 .middleware(RequireVerifiedEmail)
