@@ -11,12 +11,19 @@ type TProps = Omit<ComponentProps<typeof InputField>, "type" | "label" | "end" |
 export const PasswordField = ({
     label = "Password",
     onChange,
+    visible: controlledVisible,
+    onVisibleChange,
     ...props
 }: TProps & {
     label?: ReactNode;
     onChange: (v: string) => void;
+    visible?: boolean;
+    onVisibleChange?: (visible: boolean) => void;
 }) => {
-    const [visible, setVisible] = useState(false);
+    const [ownVisible, setOwnVisible] = useState(false);
+
+    const visible = controlledVisible ?? ownVisible;
+    const setVisible = onVisibleChange ?? setOwnVisible;
     const Icon = visible ? EyeOffIcon : EyeIcon;
 
     return (
@@ -25,13 +32,13 @@ export const PasswordField = ({
             type={visible ? "text" : "password"}
             name="password"
             autoComplete="current-password"
-            placeholder="••••••••"
+            placeholder={visible ? "e.g. correct-horse-battery" : "••••••••"}
             end={
                 <button
                     type="button"
                     aria-label={visible ? "Hide password" : "Show password"}
                     aria-pressed={visible}
-                    onClick={() => setVisible((value) => !value)}
+                    onClick={() => setVisible(!visible)}
                     className="grid size-10 cursor-pointer place-items-center text-ink-500 hover:text-ink-300"
                 >
                     <Icon className="size-4" stroke="currentColor" />

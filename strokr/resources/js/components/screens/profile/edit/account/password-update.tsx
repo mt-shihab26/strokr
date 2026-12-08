@@ -19,6 +19,7 @@ import { PasswordField } from "@/components/elements/password-field";
 
 export const PasswordUpdate = () => {
     const [open, setOpen] = useState(false);
+    const [visible, setVisible] = useState(false);
 
     const { data, setData, patch, errors, processing, reset, clearErrors } = useForm({
         current_password: "",
@@ -38,6 +39,7 @@ export const PasswordUpdate = () => {
         setOpen(next);
         if (!next) {
             reset();
+            setVisible(false);
             clearErrors();
         }
     };
@@ -75,6 +77,8 @@ export const PasswordUpdate = () => {
                             autoFocus
                             value={data.current_password}
                             onChange={(v) => setData("current_password", v)}
+                            visible={visible}
+                            onVisibleChange={setVisible}
                             error={errors.current_password}
                         />
                         <PasswordField
@@ -83,6 +87,8 @@ export const PasswordUpdate = () => {
                             autoComplete="new-password"
                             value={data.password}
                             onChange={(v) => setData("password", v)}
+                            visible={visible}
+                            onVisibleChange={setVisible}
                             error={errors.password}
                         />
                         <PasswordField
@@ -91,6 +97,8 @@ export const PasswordUpdate = () => {
                             autoComplete="new-password"
                             value={data.password_confirmation}
                             onChange={(v) => setData("password_confirmation", v)}
+                            visible={visible}
+                            onVisibleChange={setVisible}
                             error={errors.password_confirmation}
                         />
                         <DialogFooter>
