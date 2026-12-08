@@ -8,6 +8,7 @@ import {
 
 import type { ReactNode } from "react";
 
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { messages } from "@/lib/messages";
 import { routes } from "@/lib/routes";
@@ -26,6 +27,8 @@ import { AuthLayout } from "@/components/layouts/auth-layout";
 import { TextField } from "@/components/elements/text-field";
 
 const Signup = () => {
+    const [visible, setVisible] = useState(false);
+
     const { data, setData, post, processing, errors } = useForm<{
         username: string;
         email: string;
@@ -83,6 +86,8 @@ const Signup = () => {
                         placeholder={`At least ${minPasswordLength} characters`}
                         value={data.password}
                         onChange={(v) => setData("password", v)}
+                        visible={visible}
+                        onVisibleChange={setVisible}
                         error={
                             errors.password ??
                             (isTooShort(data.password) ? messages.passwordTooShort : undefined)
@@ -107,6 +112,8 @@ const Signup = () => {
                     placeholder="Type it again"
                     value={data.password_confirmation}
                     onChange={(v) => setData("password_confirmation", v)}
+                    visible={visible}
+                    onVisibleChange={setVisible}
                     error={errors.password_confirmation}
                 />
                 <Label className="items-start font-normal tracking-normal text-ink-500 normal-case">

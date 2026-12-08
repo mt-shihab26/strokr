@@ -9,6 +9,7 @@ import {
 
 import type { ReactNode } from "react";
 
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useForm } from "@inertiajs/react";
 import { messages } from "@/lib/messages";
@@ -23,6 +24,8 @@ import { RootLayout } from "@/components/layouts/root-layout";
 import { Link } from "@inertiajs/react";
 
 const ResetPassword = ({ token, email }: { token: string; email: string }) => {
+    const [visible, setVisible] = useState(false);
+
     const { data, setData, errors, processing, post } = useForm<{
         token: string;
         email: string;
@@ -64,6 +67,8 @@ const ResetPassword = ({ token, email }: { token: string; email: string }) => {
                         placeholder={`At least ${minPasswordLength} characters`}
                         value={data.password}
                         onChange={(v) => setData("password", v)}
+                        visible={visible}
+                        onVisibleChange={setVisible}
                         error={
                             errors.password ?? (tooShort ? messages.passwordTooShort : undefined)
                         }
@@ -90,6 +95,8 @@ const ResetPassword = ({ token, email }: { token: string; email: string }) => {
                     placeholder="Type it again"
                     value={data.password_confirmation}
                     onChange={(v) => setData("password_confirmation", v)}
+                    visible={visible}
+                    onVisibleChange={setVisible}
                     error={errors.password_confirmation}
                 />
                 <Button
