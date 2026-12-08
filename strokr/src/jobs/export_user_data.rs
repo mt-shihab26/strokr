@@ -7,9 +7,10 @@ use laravel::{
     storage,
     str::Uuid,
     time::ToSpan,
+    url,
 };
 
-use crate::{models::User, notifications::UserDataExport};
+use crate::{http::handlers::profile, models::User, notifications::UserDataExport};
 
 struct Export<'a> {
     user: &'a User,
@@ -49,7 +50,7 @@ impl ExportUserData {
 
         storage::put(&path, Export::new(&user).to_zip()?).await?;
 
-        let url = storage::temporary_url(&path, 24.hours()).await?;
+        let url = url::temporary_signed_route(profile::export_download, 24.hours(), user.id)?;
 
         notification::to(&user).send(UserDataExport { url }).await?;
 

@@ -1,7 +1,7 @@
 use laravel::{
     abort,
     auth::{Authenticate, RedirectIfAuthenticated, RequireVerifiedEmail},
-    http::middleware::{PreventRequestForgery, Throttle},
+    http::middleware::{PreventRequestForgery, Throttle, ValidateSignature},
     prelude::Router,
 };
 
@@ -37,6 +37,9 @@ pub fn routes(route: &mut Router) {
                 .post("/export", profile::export)
                 .middleware(RequireVerifiedEmail)
                 .middleware(Throttle::per_hour(3).bucket("profile-export"));
+            route
+                .get("/export/{user}", profile::export_download)
+                .middleware(ValidateSignature);
             route
                 .delete("/", profile::destroy)
                 .middleware(Throttle::per_minute(5).bucket("profile-destroy"));

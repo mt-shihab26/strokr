@@ -1,12 +1,13 @@
 use laravel::{
-    Result,
+    Result, abort_unless,
     auth::{Auth, EmailVerification},
     hash::Password,
     inertia::{Inertia, Page, props, render},
     input,
     model::update,
-    prelude::{Authenticated, Redirect, Valid},
-    storage,
+    prelude::{Authenticated, Params, Redirect, Valid},
+    storage::{self, FileResponse},
+    str::Uuid,
     validation::invalid,
 };
 
@@ -116,6 +117,15 @@ pub async fn export(Authenticated(user): Authenticated<User>) -> Result<Redirect
     ExportUserData { user_id: user.id }.dispatch().await?;
 
     Ok(Redirect::back().with("success", message))
+}
+
+pub async fn export_download(
+    Authenticated(user): Authenticated<User>,
+    Params(id): Params<Uuid>,
+) -> Result<FileResponse> {
+    abort_unless(user.id == id, 403)?;
+
+    Ok(storage::download(&user.export_path())?.name("strokr-export.zip"))
 }
 
 #[input]
