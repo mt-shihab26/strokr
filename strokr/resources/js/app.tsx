@@ -4,7 +4,7 @@ import { createInertiaApp, router } from "@inertiajs/react";
 import { env } from "@/lib/env";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Toaster } from "./components/ui/toast";
+import { Toaster } from "@/components/ui/toast";
 
 void createInertiaApp({
     title: (title) => (title ? `${title} — ${env.APP_NAME}` : env.APP_NAME),
@@ -13,7 +13,7 @@ void createInertiaApp({
     withApp: (app) => (
         <TooltipProvider>
             {app}
-            <Toaster />
+            <Toaster position="top-center" />
         </TooltipProvider>
     ),
 });
