@@ -50,6 +50,17 @@ pub async fn avatar_update(
     Ok(Redirect::back().with("success", "Avatar updated."))
 }
 
+pub async fn avatar_destroy(Authenticated(mut user): Authenticated<User>) -> Result<Redirect> {
+    let Some(path) = user.avatar.clone() else {
+        return Ok(Redirect::back());
+    };
+
+    update!(user { avatar: None }).await?;
+    storage::disk("public")?.delete(&path).await?;
+
+    Ok(Redirect::back().with("success", "Avatar removed."))
+}
+
 #[input(fills = User)]
 #[validate(authenticated)]
 pub struct Update {

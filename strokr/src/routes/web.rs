@@ -30,6 +30,7 @@ pub fn routes(route: &mut Router) {
             route.get("/", profile::index);
             route.get("/edit", profile::edit);
             route.patch("/avatar", profile::avatar_update);
+            route.delete("/avatar", profile::avatar_destroy);
             route.patch("/", profile::update);
             route.patch("/email", profile::email_update);
             route.patch("/password", profile::password_update);
