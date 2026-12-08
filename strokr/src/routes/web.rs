@@ -32,7 +32,9 @@ pub fn routes(route: &mut Router) {
             route.patch("/avatar", profile::avatar_update);
             route.delete("/avatar", profile::avatar_destroy);
             route.patch("/", profile::update);
-            route.patch("/email", profile::email_update);
+            route
+                .patch("/email", profile::email_update)
+                .middleware(Throttle::per_minute(3).bucket("profile-email"));
             route.patch("/password", profile::password_update);
             route.patch("/privacy", profile::privacy_update);
             route

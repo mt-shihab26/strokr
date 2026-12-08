@@ -20,12 +20,14 @@ import { Spinner } from "@/components/ui/spinner";
 import { MailIcon } from "@/components/icons/mail-icon";
 import { EmailField } from "@/components/elements/email-field";
 import { Form } from "@/components/elements/form";
+import { PasswordField } from "@/components/elements/password-field";
 
 export const EmailUpdate = ({ user }: { user: TUser }) => {
     const [open, setOpen] = useState(false);
 
     const { data, setData, patch, errors, processing, reset, clearErrors } = useForm({
         email: "",
+        current_password: "",
     });
 
     const handleSubmit = () => {
@@ -79,6 +81,13 @@ export const EmailUpdate = ({ user }: { user: TUser }) => {
                             value={data.email}
                             onChange={(v) => setData("email", v)}
                             error={errors.email}
+                        />
+                        <PasswordField
+                            label="Current password"
+                            name="current_password"
+                            value={data.current_password}
+                            onChange={(v) => setData("current_password", v)}
+                            error={errors.current_password}
                         />
                         <DialogFooter>
                             <DialogClose render={<Button variant="outline">Cancel</Button>} />

@@ -98,8 +98,10 @@ pub async fn update(
 #[validate(authenticated)]
 pub struct EmailUpdate {
     #[transform(lowercase)]
-    #[validate(required, email, unique(User::email, ignore = user))]
+    #[validate(required, email, max_length(255), unique(User::email, ignore = user))]
     email: String,
+    #[validate(required, current_password)]
+    current_password: Password,
 }
 
 pub async fn email_update(
@@ -196,14 +198,14 @@ pub async fn destroy(
     let avatar = user.avatar.clone();
 
     user.delete().await?;
+    auth.logout().await?;
+    inertia.clear_history();
+
     storage::delete(&export).await?;
 
     if let Some(avatar) = avatar {
         storage::disk("public")?.delete(&avatar).await?;
     }
-    auth.logout().await?;
-
-    inertia.clear_history();
 
     Ok(Redirect::route(home::index, ()).with("success", "Your account has been deleted."))
 }
