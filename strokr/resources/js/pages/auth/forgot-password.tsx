@@ -9,6 +9,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { EmailField } from "@/components/elements/email-field";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { KeyIcon } from "@/components/icons/key-icon";
+import { MailIcon } from "@/components/icons/mail-icon";
 import { AuthLayout } from "@/components/layouts/auth-layout";
 import { Form } from "@/components/elements/form";
 import { Link } from "@inertiajs/react";
@@ -45,7 +46,7 @@ const ForgotPassword = () => {
                     disabled={processing}
                     className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                 >
-                    {processing && <Spinner />}
+                    {processing ? <Spinner className="size-4" /> : <MailIcon className="size-4" stroke="currentColor" />}
                     Send reset link
                 </Button>
             </Form>

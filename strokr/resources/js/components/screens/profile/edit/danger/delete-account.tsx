@@ -18,6 +18,7 @@ import { routes } from "@/lib/routes";
 
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { Trash2Icon } from "lucide-react";
 import { Form } from "@/components/elements/form";
 import { TextField } from "@/components/elements/text-field";
 import { PasswordField } from "@/components/elements/password-field";
@@ -93,7 +94,7 @@ export const DeleteAccount = ({ user }: { user: TUser }) => {
                             disabled={!confirmed || processing}
                             className="bg-rose-600 font-medium text-white hover:bg-rose-500"
                         >
-                            {processing && <Spinner />}
+                            {processing ? <Spinner className="size-4" /> : <Trash2Icon className="size-4" />}
                             Delete account
                         </Button>
                     </DialogFooter>

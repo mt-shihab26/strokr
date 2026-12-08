@@ -105,7 +105,7 @@ const ResetPassword = ({ token, email }: { token: string; email: string }) => {
                     disabled={processing}
                     className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                 >
-                    {processing && <Spinner />}
+                    {processing ? <Spinner className="size-4" /> : <LockIcon className="size-4" stroke="currentColor" />}
                     Update password
                 </Button>
             </Form>

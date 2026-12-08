@@ -15,6 +15,7 @@ import { routes } from "@/lib/routes";
 
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { KeyIcon } from "@/components/icons/key-icon";
 import { Form } from "@/components/elements/form";
 import { PasswordField } from "@/components/elements/password-field";
 
@@ -105,7 +106,7 @@ export const PasswordUpdate = () => {
                         <DialogFooter>
                             <DialogClose render={<Button variant="outline">Cancel</Button>} />
                             <Button type="submit" disabled={processing}>
-                                {processing && <Spinner />}
+                                {processing ? <Spinner className="size-4" /> : <KeyIcon className="size-4" stroke="currentColor" />}
                                 Change password
                             </Button>
                         </DialogFooter>

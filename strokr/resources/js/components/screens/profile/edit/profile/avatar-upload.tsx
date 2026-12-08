@@ -8,6 +8,7 @@ import { routes } from "@/lib/routes";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { Trash2Icon, UploadIcon } from "lucide-react";
 
 const imageTypes = ["image/png", "image/jpeg", "image/webp"];
 
@@ -73,7 +74,7 @@ export const AvatarUpload = ({ user }: { user: TUser }) => {
                         disabled={busy}
                         className="h-auto border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                     >
-                        {upload.processing && <Spinner />}
+                        {upload.processing ? <Spinner className="size-4" /> : <UploadIcon className="size-4" />}
                         Upload avatar
                     </Button>
                     {user.avatar && (
@@ -85,7 +86,7 @@ export const AvatarUpload = ({ user }: { user: TUser }) => {
                             disabled={busy}
                             className="h-auto px-3 py-1.5 text-sm font-normal tracking-normal text-ink-500 normal-case hover:bg-transparent hover:text-rose-400"
                         >
-                            {remove.processing && <Spinner />}
+                            {remove.processing ? <Spinner className="size-4" /> : <Trash2Icon className="size-4" />}
                             Remove
                         </Button>
                     )}

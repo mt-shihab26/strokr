@@ -19,6 +19,7 @@ import { Form } from "@/components/elements/form";
 import { Link } from "@inertiajs/react";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { UserPlusIcon } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { EmailField } from "@/components/elements/email-field";
@@ -131,7 +132,7 @@ const Signup = () => {
                     disabled={processing}
                     className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                 >
-                    {processing && <Spinner />}
+                    {processing ? <Spinner className="size-4" /> : <UserPlusIcon className="size-4" />}
                     Create account
                 </Button>
                 <p className="text-center text-xs text-ink-600">

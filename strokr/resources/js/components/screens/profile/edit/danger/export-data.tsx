@@ -18,6 +18,7 @@ import { routes } from "@/lib/routes";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/elements/form";
 import { Spinner } from "@/components/ui/spinner";
+import { DownloadIcon } from "lucide-react";
 
 export const ExportData = ({ user }: { user: TUser }) => {
     const [open, setOpen] = useState(false);
@@ -68,7 +69,7 @@ export const ExportData = ({ user }: { user: TUser }) => {
                     <DialogFooter>
                         <DialogClose render={<Button variant="outline">Cancel</Button>} />
                         <Button type="submit" disabled={processing}>
-                            {processing && <Spinner />}
+                            {processing ? <Spinner className="size-4" /> : <DownloadIcon className="size-4" />}
                             Email me my data
                         </Button>
                     </DialogFooter>
