@@ -34,7 +34,7 @@ pub async fn privacy_update(
 ) -> Result<Redirect> {
     update!(user { ..form }).await?;
 
-    Ok(Redirect::route(home::index, ()).with("success", "Privacy settings saved."))
+    Ok(Redirect::back().with("success", "Privacy settings saved."))
 }
 
 pub async fn export(Authenticated(user): Authenticated<User>) -> Result<Redirect> {

@@ -3,23 +3,19 @@ import { usePage } from "@inertiajs/react";
 import { useEffect } from "react";
 
 export const useFlash = () => {
-    const { success, error, info } = usePage().props.shared.flash;
+    const { flash } = usePage().props.shared;
 
     useEffect(() => {
-        if (success) {
-            toast.add({ type: "success", title: success });
+        if (flash.success) {
+            toast.add({ type: "success", title: flash.success });
         }
-    }, [success]);
 
-    useEffect(() => {
-        if (error) {
-            toast.add({ type: "error", title: error });
+        if (flash.error) {
+            toast.add({ type: "error", title: flash.error });
         }
-    }, [error]);
 
-    useEffect(() => {
-        if (info) {
-            toast.add({ type: "info", title: info });
+        if (flash.info) {
+            toast.add({ type: "info", title: flash.info });
         }
-    }, [info]);
+    }, [flash]);
 };
