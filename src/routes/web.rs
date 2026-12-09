@@ -5,7 +5,7 @@ use laravel::{
     prelude::Router,
 };
 
-use crate::http::handlers::{auth, home, info, profile};
+use crate::http::handlers::{account, auth, home, info};
 
 pub fn routes(route: &mut Router) {
     route.get("/", home::index);
@@ -29,28 +29,30 @@ pub fn routes(route: &mut Router) {
 
         route.post("/logout", auth::logout::action);
 
-        route.prefix("/profile").group(|route| {
-            route.get("/", profile::index);
-            route.get("/edit", profile::edit);
-            route
-                .patch("/email", profile::email_update)
-                .middleware(Throttle::per_minute(3).bucket("profile-email"));
+        route.group(|route| {
+            route.prefix("/profile").group(|route| {
+                route.get("/", account::profile::index);
+                route.get("/edit", account::profile::edit);
+                route
+                    .patch("/email", account::profile::email_update)
+                    .middleware(Throttle::per_minute(3).bucket("profile-email"));
 
-            route.middleware(RequireVerifiedEmail).group(|route| {
-                route.patch("/avatar", profile::avatar_update);
-                route.delete("/avatar", profile::avatar_destroy);
-                route.patch("/", profile::update);
-                route.patch("/password", profile::password_update);
-                route.patch("/privacy", profile::privacy_update);
-                route
-                    .post("/export", profile::export)
-                    .middleware(Throttle::per_hour(3).bucket("profile-export"));
-                route
-                    .get("/export/{user}", profile::export_download)
-                    .middleware(ValidateSignature);
-                route
-                    .delete("/", profile::destroy)
-                    .middleware(Throttle::per_minute(5).bucket("profile-destroy"));
+                route.middleware(RequireVerifiedEmail).group(|route| {
+                    route.patch("/avatar", account::profile::avatar_update);
+                    route.delete("/avatar", account::profile::avatar_destroy);
+                    route.patch("/", account::profile::update);
+                    route.patch("/password", account::profile::password_update);
+                    route.patch("/privacy", account::profile::privacy_update);
+                    route
+                        .post("/export", account::profile::export)
+                        .middleware(Throttle::per_hour(3).bucket("profile-export"));
+                    route
+                        .get("/export/{user}", account::profile::export_download)
+                        .middleware(ValidateSignature);
+                    route
+                        .delete("/", account::profile::destroy)
+                        .middleware(Throttle::per_minute(5).bucket("profile-destroy"));
+                });
             });
         });
     });

@@ -15,11 +15,11 @@ use laravel::{
 use crate::{http::handlers::home, jobs::ExportUserData, models::User};
 
 pub async fn index(Authenticated(user): Authenticated<User>) -> Page {
-    render("profile/index", props! { user => user })
+    render("account/profile/index", props! { user => user })
 }
 
 pub async fn edit(Authenticated(user): Authenticated<User>) -> Page {
-    render("profile/edit", props! { user => user })
+    render("account/profile/edit", props! { user => user })
 }
 
 #[laravel::input]

@@ -37,7 +37,7 @@ pub fn groups() -> serde_json::Value {
             "title": "Account",
             "links": [
                 { "href": "/profile", "label": "Profile", "hint": "Personal bests, activity and weak keys." },
-                { "href": "/profile-edit", "label": "Edit profile", "hint": "Name, account, privacy and connections." },
+                { "href": "/profile/edit", "label": "Edit profile", "hint": "Name, account, privacy and connections." },
                 { "href": "/settings", "label": "Settings", "hint": "Test, behaviour, theme and shortcuts." }
             ]
         },
