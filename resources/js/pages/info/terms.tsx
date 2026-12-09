@@ -1,15 +1,9 @@
-import { accessPublic } from "@/lib/access";
-import { createFileRoute } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 
-import { ProseLayout } from "@/components/layouts/prose-layout";
+import { RootLayout } from "@/components/layouts/root-layout";
+import { ProseLayout } from "@/components/screens/info/prose-layout";
 
-export const Route = createFileRoute("/_info/terms")({
-    beforeLoad: accessPublic,
-    head: () => ({ meta: [{ title: "Terms — strokr" }] }),
-    component: Terms,
-});
-
-function Terms() {
+const Terms = () => {
     return (
         <ProseLayout
             kicker="legal"
@@ -47,4 +41,8 @@ function Terms() {
             ]}
         />
     );
-}
+};
+
+Terms.layout = (page: ReactNode) => <RootLayout>{page}</RootLayout>;
+
+export default Terms;

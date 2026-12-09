@@ -1,3 +1,5 @@
+import { routes } from "@/lib/routes";
+
 import { FlagIcon } from "@/components/icons/flag-icon";
 import { HistoryIcon } from "@/components/icons/history-icon";
 import { KeyboardIcon } from "@/components/icons/keyboard-icon";
@@ -5,8 +7,6 @@ import { SettingsIcon } from "@/components/icons/settings-icon";
 import { TargetIcon } from "@/components/icons/target-icon";
 import { TextIcon } from "@/components/icons/text-icon";
 import { TrophyIcon } from "@/components/icons/trophy-icon";
-
-import { routes } from "@/lib/routes";
 
 export const githubUrl = "https://github.com/mt-shihab26/strokr";
 export const issuesUrl = `${githubUrl}/issues`;

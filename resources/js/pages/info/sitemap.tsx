@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 
-import { RootLayout } from "@/components/layouts/root-layout";
-import { SiteLayout } from "@/components/layouts/site-layout";
-import { Link } from "@inertiajs/react";
 import { routes } from "@/lib/routes";
+
+import { RootLayout } from "@/components/layouts/root-layout";
+import { Link } from "@inertiajs/react";
+import { InfoLayout } from "@/components/screens/info/info-layout";
 
 const Sitemap = ({
     groups,
@@ -11,7 +12,7 @@ const Sitemap = ({
     groups: { title: string; links: { href: string; label: string; hint: string }[] }[];
 }) => {
     return (
-        <SiteLayout title="Sitemap" description="Lost? Everything is one click away.">
+        <InfoLayout title="Sitemap" description="Lost? Everything is one click away.">
             <div className="flex flex-col gap-10">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
@@ -68,7 +69,7 @@ const Sitemap = ({
                     ))}
                 </div>
             </div>
-        </SiteLayout>
+        </InfoLayout>
     );
 };
 

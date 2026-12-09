@@ -1,16 +1,12 @@
-import { accessPublic } from "@/lib/access";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+
 import { issuesUrl } from "@/lib/links";
 
-import { ProseLayout } from "@/components/layouts/prose-layout";
+import { Link } from "@inertiajs/react";
+import { ProseLayout } from "@/components/screens/info/prose-layout";
+import { RootLayout } from "@/components/layouts/root-layout";
 
-export const Route = createFileRoute("/_info/privacy")({
-    beforeLoad: accessPublic,
-    head: () => ({ meta: [{ title: "Privacy — strokr" }] }),
-    component: Privacy,
-});
-
-function Privacy() {
+const Privacy = () => {
     return (
         <ProseLayout
             kicker="legal"
@@ -41,11 +37,7 @@ function Privacy() {
                     body: [
                         <>
                             You can export or delete all your data from{" "}
-                            <Link
-                                to="/profile/edit"
-                                hash="danger"
-                                className="text-primary hover:underline"
-                            >
+                            <Link href="/profile/edit" className="text-primary hover:underline">
                                 account settings
                             </Link>{" "}
                             at any time.
@@ -67,4 +59,8 @@ function Privacy() {
             ]}
         />
     );
-}
+};
+
+Privacy.layout = (page: ReactNode) => <RootLayout>{page}</RootLayout>;
+
+export default Privacy;
