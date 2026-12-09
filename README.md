@@ -2,7 +2,7 @@
 
 A keyboard-first typing test. Live per-character feedback, charts after every test, full history, targeted practice drills and themes — no ads.
 
-Built with [Laravel for Rust](https://crates.io/crates/laravel-rust) on the backend and Inertia + React + TypeScript + Tailwind on the frontend.
+Built with [Laravel Rust](https://laravel.com/rust) on the backend and Inertia + React + TypeScript + Tailwind on the frontend.
 
 ## Requirements
 
