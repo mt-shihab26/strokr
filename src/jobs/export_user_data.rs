@@ -55,7 +55,11 @@ impl ExportUserData {
 
         storage::put(&path, Export::new(&user).to_zip()?).await?;
 
-        let url = url::temporary_signed_route(account::profile::export_download, EXPORT_LIFETIME, user.id)?;
+        let url = url::temporary_signed_route(
+            account::profile::export_download,
+            EXPORT_LIFETIME,
+            user.id,
+        )?;
 
         notification::to(&user)
             .queue(UserDataExport { url })
