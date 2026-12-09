@@ -13,11 +13,7 @@ Built with [Laravel Rust](https://laravel.com/rust) on the backend and Inertia +
 
 If you use [mise](https://mise.jdx.dev), run `mise install` to get the right Rust, Bun and Node versions.
 
-Install the Laravel CLI with:
-
-```sh
-curl -fsSL https://laravel.com/install.sh | sh
-```
+Install the Laravel CLI with `curl -fsSL https://laravel.com/install.sh | sh`
 
 ## Getting started
 
