@@ -1,6 +1,6 @@
 # strokr
 
-A keyboard-first typing test. Live per-character feedback, charts after every test, full history, targeted practice drills and themes — no ads.
+A keyboard-first typing speed trainer. It gives per-character feedback as you type, charts WPM and accuracy after each test, and keeps a history of past tests.
 
 Built with [Laravel Rust](https://laravel.com/rust) on the backend and Inertia + React + TypeScript + Tailwind on the frontend.
 
