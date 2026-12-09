@@ -10,7 +10,6 @@ import { KeyboardIcon } from "@/components/icons/keyboard-icon";
 import { PaletteIcon } from "@/components/icons/palette-icon";
 import { TargetIcon } from "@/components/icons/target-icon";
 import { TextIcon } from "@/components/icons/text-icon";
-import { InfoLayout } from "@/components/screens/info/info-layout";
 import { RootLayout } from "@/components/layouts/root-layout";
 import { SiteLayout } from "@/components/layouts/site-layout";
 
