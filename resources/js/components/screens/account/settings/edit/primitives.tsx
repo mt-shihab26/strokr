@@ -56,5 +56,7 @@ export const SettingChoice = ({
 };
 
 export const SettingChoices = ({ children }: { children: ReactNode }) => {
-    return <div className="flex gap-1 bg-ink-900 p-1 font-mono text-sm">{children}</div>;
+    return (
+        <div className="flex gap-1 bg-ink-900 p-1 font-mono text-sm">{children}</div>
+    );
 };

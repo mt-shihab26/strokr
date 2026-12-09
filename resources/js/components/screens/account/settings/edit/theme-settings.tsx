@@ -1,6 +1,7 @@
 import { SettingsSection } from "./primitives";
 
-const ThemeCard = ({ name }: { name: string }) => (
+const ThemeCard = ({ name }: { name: string }) => {
+    return (
     <button
         data-set-theme={name}
         className="flex flex-col gap-2 border-2 border-ink-900 p-1.5 text-left text-sm text-ink-400 hover:border-ink-700"
@@ -18,9 +19,11 @@ const ThemeCard = ({ name }: { name: string }) => (
         )}
         <span className="px-1 pb-0.5">{name}</span>
     </button>
-);
+    );
+};
 
-export const ThemeSettings = () => (
+export const ThemeSettings = () => {
+    return (
     <SettingsSection title="Theme">
         <div className="grid grid-cols-2 gap-3 border-ink-900 p-4 sm:grid-cols-4 lg:grid-cols-7">
             <ThemeCard name="system" />
@@ -32,4 +35,5 @@ export const ThemeSettings = () => (
             <ThemeCard name="matrix" />
         </div>
     </SettingsSection>
-);
+    );
+};

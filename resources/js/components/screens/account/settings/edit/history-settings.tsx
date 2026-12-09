@@ -1,4 +1,5 @@
-export const HistorySettings = () => (
+export const HistorySettings = () => {
+    return (
     <section className="flex flex-wrap items-center justify-between gap-4 border border-rose-950 bg-rose-950/20 p-4">
         <div>
             <p className="text-sm text-ink-100">Clear history</p>
@@ -16,4 +17,5 @@ export const HistorySettings = () => (
             </div>
         </div>
     </section>
-);
+    );
+};
