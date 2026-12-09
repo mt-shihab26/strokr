@@ -54,6 +54,10 @@ pub fn routes(route: &mut Router) {
                         .middleware(Throttle::per_minute(5).bucket("profile-destroy"));
                 });
             });
+
+            route.prefix("/settings").group(|route| {
+                route.get("/", account::settings::edit);
+            })
         });
     });
 
