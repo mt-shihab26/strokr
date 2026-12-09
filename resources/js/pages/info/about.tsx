@@ -12,6 +12,7 @@ import { TargetIcon } from "@/components/icons/target-icon";
 import { TextIcon } from "@/components/icons/text-icon";
 import { InfoLayout } from "@/components/screens/info/info-layout";
 import { RootLayout } from "@/components/layouts/root-layout";
+import { SiteLayout } from "@/components/layouts/site-layout";
 
 const features = [
     {
@@ -74,7 +75,7 @@ const questions = [
 
 const About = () => {
     return (
-        <InfoLayout title="About">
+        <SiteLayout title="About">
             <div className="flex flex-col gap-16">
                 <section className="flex flex-col items-center gap-6 pt-6 text-center">
                     <p className="font-mono text-xs text-primary">about strokr</p>
@@ -151,7 +152,7 @@ const About = () => {
                     ))}
                 </section>
             </div>
-        </InfoLayout>
+        </SiteLayout>
     );
 };
 

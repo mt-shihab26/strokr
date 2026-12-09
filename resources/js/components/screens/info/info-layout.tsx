@@ -44,7 +44,6 @@ export const InfoLayout = ({
                                 )}
                             >
                                 {tab.label}
-                                {url}
                             </Link>
                         );
                     })}
