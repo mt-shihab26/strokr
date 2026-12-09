@@ -6,7 +6,6 @@ import { AppearanceSettings } from "@/components/screens/account/settings/edit/a
 import { BehaviourSettings } from "@/components/screens/account/settings/edit/behaviour-settings";
 import { GoalsSettings } from "@/components/screens/account/settings/edit/goals-settings";
 import { HistorySettings } from "@/components/screens/account/settings/edit/history-settings";
-import { KeyboardShortcuts } from "@/components/screens/account/settings/edit/keyboard-shortcuts";
 import { SoundSettings } from "@/components/screens/account/settings/edit/sound-settings";
 import { TestSettings } from "@/components/screens/account/settings/edit/test-settings";
 import { ThemeSettings } from "@/components/screens/account/settings/edit/theme-settings";
@@ -29,7 +28,6 @@ const Settings = () => {
             <GoalsSettings />
             <SoundSettings />
             <ThemeSettings />
-            <KeyboardShortcuts />
             <HistorySettings />
         </SiteLayout>
     );

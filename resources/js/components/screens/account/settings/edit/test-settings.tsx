@@ -1,44 +1,49 @@
-import { SettingChoice, SettingChoices, SettingRow, SettingsSection } from "./primitives";
+import { useState } from "react";
+
+import { Choice, Choices, Row, Section } from "./primitives";
 
 export const TestSettings = () => {
+    const [values, setValues] = useState({ mode: "time", duration: "30", words: "50", language: "english", layout: "qwerty" });
+    const update = (key: keyof typeof values) => (value: string) => setValues((current) => ({ ...current, [key]: value }));
+
     return (
-        <SettingsSection title="Test">
-            <SettingRow label="Default mode" hint="What a new test starts with.">
-                <SettingChoices>
-                    <SettingChoice selected>time</SettingChoice>
-                    <SettingChoice>words</SettingChoice>
-                </SettingChoices>
-            </SettingRow>
-            <SettingRow label="Duration" hint="Seconds for time mode.">
-                <SettingChoices>
-                    <SettingChoice>15</SettingChoice>
-                    <SettingChoice selected>30</SettingChoice>
-                    <SettingChoice>60</SettingChoice>
-                    <SettingChoice>120</SettingChoice>
-                </SettingChoices>
-            </SettingRow>
-            <SettingRow label="Word count" hint="Words for words mode.">
-                <SettingChoices>
-                    <SettingChoice>10</SettingChoice>
-                    <SettingChoice>25</SettingChoice>
-                    <SettingChoice selected>50</SettingChoice>
-                    <SettingChoice>100</SettingChoice>
-                </SettingChoices>
-            </SettingRow>
-            <SettingRow label="Language" hint="Word list to draw from.">
-                <SettingChoices>
-                    <SettingChoice selected>english</SettingChoice>
-                    <SettingChoice>english 1k</SettingChoice>
-                    <SettingChoice>code</SettingChoice>
-                </SettingChoices>
-            </SettingRow>
-            <SettingRow label="Keyboard layout" hint="Matches the on-screen keyboard and drills.">
-                <SettingChoices>
-                    <SettingChoice selected>qwerty</SettingChoice>
-                    <SettingChoice>dvorak</SettingChoice>
-                    <SettingChoice>colemak</SettingChoice>
-                </SettingChoices>
-            </SettingRow>
-        </SettingsSection>
+        <Section title="Test">
+            <Row label="Default mode" hint="What a new test starts with.">
+                <Choices value={values.mode} onChange={update("mode")}>
+                    <Choice value="time">time</Choice>
+                    <Choice value="words">words</Choice>
+                </Choices>
+            </Row>
+            <Row label="Duration" hint="Seconds for time mode.">
+                <Choices value={values.duration} onChange={update("duration")}>
+                    <Choice value="15">15</Choice>
+                    <Choice value="30">30</Choice>
+                    <Choice value="60">60</Choice>
+                    <Choice value="120">120</Choice>
+                </Choices>
+            </Row>
+            <Row label="Word count" hint="Words for words mode.">
+                <Choices value={values.words} onChange={update("words")}>
+                    <Choice value="10">10</Choice>
+                    <Choice value="25">25</Choice>
+                    <Choice value="50">50</Choice>
+                    <Choice value="100">100</Choice>
+                </Choices>
+            </Row>
+            <Row label="Language" hint="Word list to draw from.">
+                <Choices value={values.language} onChange={update("language")}>
+                    <Choice value="english">english</Choice>
+                    <Choice value="english 1k">english 1k</Choice>
+                    <Choice value="code">code</Choice>
+                </Choices>
+            </Row>
+            <Row label="Keyboard layout" hint="Matches the on-screen keyboard and drills.">
+                <Choices value={values.layout} onChange={update("layout")}>
+                    <Choice value="qwerty">qwerty</Choice>
+                    <Choice value="dvorak">dvorak</Choice>
+                    <Choice value="colemak">colemak</Choice>
+                </Choices>
+            </Row>
+        </Section>
     );
 };

@@ -1,4 +1,4 @@
-import { SettingsSection } from "./primitives";
+import { Section } from "./primitives";
 
 const ThemeCard = ({ name }: { name: string }) => {
     return (
@@ -24,7 +24,7 @@ const ThemeCard = ({ name }: { name: string }) => {
 
 export const ThemeSettings = () => {
     return (
-    <SettingsSection title="Theme">
+        <Section title="Theme">
         <div className="grid grid-cols-2 gap-3 border-ink-900 p-4 sm:grid-cols-4 lg:grid-cols-7">
             <ThemeCard name="system" />
             <ThemeCard name="dark" />
@@ -34,6 +34,6 @@ export const ThemeSettings = () => {
             <ThemeCard name="tokyo-night" />
             <ThemeCard name="matrix" />
         </div>
-    </SettingsSection>
+        </Section>
     );
 };

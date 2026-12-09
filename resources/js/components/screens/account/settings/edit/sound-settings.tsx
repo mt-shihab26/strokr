@@ -1,30 +1,35 @@
-import { SettingChoice, SettingChoices, SettingRow, SettingsSection } from "./primitives";
+import { useState } from "react";
+
+import { Choice, Choices, Row, Section } from "./primitives";
 
 export const SoundSettings = () => {
+    const [values, setValues] = useState({ keySound: "soft", errorSound: "off", volume: "50%" });
+    const update = (key: keyof typeof values) => (value: string) => setValues((current) => ({ ...current, [key]: value }));
+
     return (
-        <SettingsSection title="Sound">
-            <SettingRow label="Key sound" hint="Play a click on every keystroke.">
-                <SettingChoices>
-                    <SettingChoice>off</SettingChoice>
-                    <SettingChoice selected>soft</SettingChoice>
-                    <SettingChoice>click</SettingChoice>
-                    <SettingChoice>typewriter</SettingChoice>
-                </SettingChoices>
-            </SettingRow>
-            <SettingRow label="Error sound" hint="A short tone when you hit the wrong key.">
-                <SettingChoices>
-                    <SettingChoice selected>off</SettingChoice>
-                    <SettingChoice>on</SettingChoice>
-                </SettingChoices>
-            </SettingRow>
-            <SettingRow label="Volume" hint="Applies to all sounds.">
-                <SettingChoices>
-                    <SettingChoice>25%</SettingChoice>
-                    <SettingChoice selected>50%</SettingChoice>
-                    <SettingChoice>75%</SettingChoice>
-                    <SettingChoice>100%</SettingChoice>
-                </SettingChoices>
-            </SettingRow>
-        </SettingsSection>
+        <Section title="Sound">
+            <Row label="Key sound" hint="Play a click on every keystroke.">
+                <Choices value={values.keySound} onChange={update("keySound")}>
+                    <Choice value="off">off</Choice>
+                    <Choice value="soft">soft</Choice>
+                    <Choice value="click">click</Choice>
+                    <Choice value="typewriter">typewriter</Choice>
+                </Choices>
+            </Row>
+            <Row label="Error sound" hint="A short tone when you hit the wrong key.">
+                <Choices value={values.errorSound} onChange={update("errorSound")}>
+                    <Choice value="off">off</Choice>
+                    <Choice value="on">on</Choice>
+                </Choices>
+            </Row>
+            <Row label="Volume" hint="Applies to all sounds.">
+                <Choices value={values.volume} onChange={update("volume")}>
+                    <Choice value="25%">25%</Choice>
+                    <Choice value="50%">50%</Choice>
+                    <Choice value="75%">75%</Choice>
+                    <Choice value="100%">100%</Choice>
+                </Choices>
+            </Row>
+        </Section>
     );
 };

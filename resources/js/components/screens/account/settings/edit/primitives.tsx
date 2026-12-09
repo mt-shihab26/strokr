@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
-export const SettingsSection = ({
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+
+export const Section = ({
     title,
     children,
     id,
@@ -19,7 +21,7 @@ export const SettingsSection = ({
     );
 };
 
-export const SettingRow = ({
+export const Row = ({
     label,
     hint,
     children,
@@ -39,24 +41,37 @@ export const SettingRow = ({
     );
 };
 
-export const SettingChoice = ({
-    selected = false,
+export const Choices = ({
+    value,
+    onChange,
     children,
 }: {
-    selected?: boolean;
+    value: string;
+    onChange: (value: string) => void;
     children: ReactNode;
 }) => {
     return (
-        <button
-            className={`px-3 py-1 ${selected ? "bg-ink-800 text-primary" : "text-ink-500 hover:text-ink-200"}`}
+        <ToggleGroup
+            value={[value]}
+            onValueChange={(nextValue) => {
+                if (nextValue[0]) onChange(nextValue[0]);
+            }}
+            className="flex gap-1 bg-ink-900 p-1 font-mono text-sm"
+            size="sm"
+            spacing={0}
         >
             {children}
-        </button>
+        </ToggleGroup>
     );
 };
 
-export const SettingChoices = ({ children }: { children: ReactNode }) => {
+export const Choice = ({ value, children }: { value: string; children: ReactNode }) => {
     return (
-        <div className="flex gap-1 bg-ink-900 p-1 font-mono text-sm">{children}</div>
+        <ToggleGroupItem
+            value={value}
+            className="h-auto min-w-0 px-3 py-1 text-xs font-normal tracking-normal normal-case aria-pressed:bg-ink-800 aria-pressed:text-primary"
+        >
+            {children}
+        </ToggleGroupItem>
     );
 };
