@@ -3,6 +3,8 @@ export const routes = {
     sitemap: "/sitemap",
     sitemap_xml: "/sitemap.xml",
     verify_email: "/verify-email",
+    verify_email_verification: (id: string | number, hash: string) =>
+        `/verify-email/${encodeURIComponent(id)}/${encodeURIComponent(hash)}`,
     logout: "/logout",
     profile: "/profile",
     profile_edit: "/profile/edit",
@@ -11,8 +13,13 @@ export const routes = {
     profile_password: "/profile/password",
     profile_privacy: "/profile/privacy",
     profile_export: "/profile/export",
+    profile_export_download: (user: string | number) =>
+        `/profile/export/${encodeURIComponent(user)}`,
     login: "/login",
     signup: "/signup",
     forgot_password: "/forgot-password",
     reset_password: "/reset-password",
+    reset_password_form: (token: string) => `/reset-password/${encodeURIComponent(token)}`,
+    api_version: "/api/version",
+    health: "/up",
 } as const;

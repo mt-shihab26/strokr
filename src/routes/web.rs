@@ -11,6 +11,9 @@ pub fn routes(route: &mut Router) {
     route.get("/", home::index);
 
     route.group(|route| {
+        route.get("/about", info::about);
+        route.get("/privacy", info::privacy);
+        route.get("/terms", info::terms);
         route.get("/sitemap", info::sitemap::page);
         route.get("/sitemap.xml", info::sitemap::xml);
     });
