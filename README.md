@@ -28,7 +28,8 @@ cargo run -- migrate
 bun install
 ```
 
-`laravel dev` (or `bun run dev`) starts the server, the queue worker and Vite together. The app runs at <http://localhost:8000>.
+`laravel dev` (or `bun run dev`) starts the server, the queue worker and Vite together.
+The app runs at <http://localhost:8000>.
 
 ## License
 
