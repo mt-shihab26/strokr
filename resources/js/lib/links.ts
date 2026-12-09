@@ -18,7 +18,7 @@ export const headerLinks = [
     { href: "/custom", label: "Custom text", icon: TextIcon },
     { href: "/race", label: "Race", icon: FlagIcon },
     { href: "/history", label: "History", icon: HistoryIcon },
-    { href: "/settings", label: "Settings", icon: SettingsIcon },
+    { href: routes.settings, label: "Settings", icon: SettingsIcon },
 ];
 
 export const footerLinks = [

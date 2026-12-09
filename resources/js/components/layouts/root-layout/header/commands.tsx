@@ -14,6 +14,7 @@ import { useUser } from "@/hooks/use-user";
 import { useLogout } from "@/hooks/use-logout";
 import { focusTip } from "./tip";
 import { setTheme, themes } from "@/lib/themes";
+import { routes } from "@/lib/routes";
 
 import { Tip } from "./tip";
 import { SearchIcon } from "@/components/icons/search-icon";
@@ -47,7 +48,7 @@ const commandGroups: {
             { label: "Custom text", keys: [], href: "/custom" },
             { label: "Leaderboard", keys: [], href: "/leaderboard" },
             { label: "History", keys: [], href: "/history" },
-            { label: "Settings", keys: [], href: "/settings" },
+            { label: "Settings", keys: [], href: routes.settings },
         ],
     },
     {

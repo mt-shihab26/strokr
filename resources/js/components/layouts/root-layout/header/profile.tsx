@@ -67,7 +67,7 @@ export const Profile = () => {
                 <DropdownMenuItem render={<Link href={routes.profile} />} className={itemClassName}>
                     Profile
                 </DropdownMenuItem>
-                <DropdownMenuItem render={<Link href="/settings" />} className={itemClassName}>
+                <DropdownMenuItem render={<Link href={routes.settings} />} className={itemClassName}>
                     Settings
                 </DropdownMenuItem>
                 <DropdownMenuSeparator className="my-1 bg-ink-800" />

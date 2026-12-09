@@ -10,6 +10,7 @@ export const routes = {
         `/verify-email/${encodeURIComponent(id)}/${encodeURIComponent(hash)}`,
     logout: "/logout",
     profile: "/profile",
+    settings: "/settings",
     profile_edit: "/profile/edit",
     profile_avatar: "/profile/avatar",
     profile_email: "/profile/email",
