@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { githubUrl } from "@/lib/links";
+import { routes } from "@/lib/routes";
 
 import { Link } from "@inertiajs/react";
 import { ChartIcon } from "@/components/icons/chart-icon";
@@ -87,7 +88,7 @@ const About = () => {
                     </p>
                     <div className="flex gap-3">
                         <Link
-                            href="/"
+                            href={routes.home}
                             className="bg-primary px-5 py-2.5 text-sm font-medium text-ink-950 hover:opacity-90"
                         >
                             Start typing

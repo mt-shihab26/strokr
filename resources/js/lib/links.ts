@@ -24,8 +24,8 @@ export const headerLinks = [
 export const footerLinks = [
     { href: routes.login, label: "Sign in", guest: true },
     { href: routes.signup, label: "Sign up", guest: true },
-    { href: "/about", label: "About" },
-    { href: "/privacy", label: "Privacy" },
-    { href: "/terms", label: "Terms" },
+    { href: routes.about, label: "About" },
+    { href: routes.privacy, label: "Privacy" },
+    { href: routes.terms, label: "Terms" },
     { href: routes.sitemap, label: "Sitemap" },
 ];

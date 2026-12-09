@@ -1,16 +1,17 @@
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 import { usePage } from "@inertiajs/react";
 
 import { Link } from "@inertiajs/react";
 import { SiteLayout } from "@/components/layouts/site-layout";
 
 const tabs = [
-    { href: "/about", label: "About" },
-    { href: "/privacy", label: "Privacy" },
-    { href: "/terms", label: "Terms" },
-    { href: "/sitemap", label: "Sitemap" },
+    { href: routes.about, label: "About" },
+    { href: routes.privacy, label: "Privacy" },
+    { href: routes.terms, label: "Terms" },
+    { href: routes.sitemap, label: "Sitemap" },
 ];
 
 export const InfoLayout = ({

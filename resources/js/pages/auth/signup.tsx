@@ -137,11 +137,11 @@ const Signup = () => {
                 </Button>
                 <p className="text-center text-xs text-ink-600">
                     By signing up you agree to the{" "}
-                    <Link src="/terms" className="underline hover:text-ink-300">
+                    <Link href={routes.terms} className="underline hover:text-ink-300">
                         terms
                     </Link>{" "}
                     and{" "}
-                    <Link src="/privacy" className="underline hover:text-ink-300">
+                    <Link href={routes.privacy} className="underline hover:text-ink-300">
                         privacy policy
                     </Link>
                     .

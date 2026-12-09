@@ -1,5 +1,8 @@
 export const routes = {
     home: "/",
+    about: "/about",
+    privacy: "/privacy",
+    terms: "/terms",
     sitemap: "/sitemap",
     sitemap_xml: "/sitemap.xml",
     verify_email: "/verify-email",

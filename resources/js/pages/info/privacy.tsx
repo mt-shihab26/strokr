@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { issuesUrl } from "@/lib/links";
+import { routes } from "@/lib/routes";
 
 import { Link } from "@inertiajs/react";
 import { ProseLayout } from "@/components/screens/info/prose-layout";
@@ -37,7 +38,7 @@ const Privacy = () => {
                     body: [
                         <>
                             You can export or delete all your data from{" "}
-                            <Link href="/profile/edit" className="text-primary hover:underline">
+                            <Link href={routes.profile_edit} className="text-primary hover:underline">
                                 account settings
                             </Link>{" "}
                             at any time.
