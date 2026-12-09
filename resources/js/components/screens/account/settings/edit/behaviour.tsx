@@ -2,16 +2,19 @@ import { useState } from "react";
 
 import { Choice, Choices, Row, Section } from "./primitives";
 
-export const BehaviourSettings = () => {
-    const [values, setValues] = useState({ stop: "off", restart: "tab", stats: "on", focus: "auto" });
-    const update = (key: keyof typeof values) => (value: string) => setValues((current) => ({ ...current, [key]: value }));
+export const Behaviour = () => {
+    const [values, setValues] = useState({
+        stop: "off",
+        restart: "tab",
+        stats: "on",
+        focus: "auto",
+    });
+    const update = (key: keyof typeof values) => (value: string) =>
+        setValues((current) => ({ ...current, [key]: value }));
 
     return (
         <Section title="Behaviour">
-            <Row
-                label="Stop on error"
-                hint="Block the next character until a mistake is fixed."
-            >
+            <Row label="Stop on error" hint="Block the next character until a mistake is fixed.">
                 <Choices value={values.stop} onChange={update("stop")}>
                     <Choice value="off">off</Choice>
                     <Choice value="letter">letter</Choice>

@@ -2,9 +2,10 @@ import { useState } from "react";
 
 import { Choice, Choices, Row, Section } from "./primitives";
 
-export const AppearanceSettings = () => {
+export const Appearance = () => {
     const [values, setValues] = useState({ fontSize: "medium", caret: "line" });
-    const update = (key: keyof typeof values) => (value: string) => setValues((current) => ({ ...current, [key]: value }));
+    const update = (key: keyof typeof values) => (value: string) =>
+        setValues((current) => ({ ...current, [key]: value }));
 
     return (
         <Section title="Appearance">

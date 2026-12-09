@@ -2,9 +2,10 @@ import { useState } from "react";
 
 import { Choice, Choices, Row, Section } from "./primitives";
 
-export const SoundSettings = () => {
+export const Sound = () => {
     const [values, setValues] = useState({ keySound: "soft", errorSound: "off", volume: "50%" });
-    const update = (key: keyof typeof values) => (value: string) => setValues((current) => ({ ...current, [key]: value }));
+    const update = (key: keyof typeof values) => (value: string) =>
+        setValues((current) => ({ ...current, [key]: value }));
 
     return (
         <Section title="Sound">

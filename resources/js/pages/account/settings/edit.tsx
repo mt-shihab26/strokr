@@ -2,13 +2,13 @@ import type { ReactNode } from "react";
 
 import { RootLayout } from "@/components/layouts/root-layout";
 import { SiteLayout } from "@/components/layouts/site-layout";
-import { AppearanceSettings } from "@/components/screens/account/settings/edit/appearance-settings";
-import { BehaviourSettings } from "@/components/screens/account/settings/edit/behaviour-settings";
-import { GoalsSettings } from "@/components/screens/account/settings/edit/goals-settings";
-import { HistorySettings } from "@/components/screens/account/settings/edit/history-settings";
-import { SoundSettings } from "@/components/screens/account/settings/edit/sound-settings";
-import { TestSettings } from "@/components/screens/account/settings/edit/test-settings";
-import { ThemeSettings } from "@/components/screens/account/settings/edit/theme-settings";
+import { Appearance } from "@/components/screens/account/settings/edit/appearance";
+import { Behaviour } from "@/components/screens/account/settings/edit/behaviour";
+import { Goals } from "@/components/screens/account/settings/edit/goals";
+import { History } from "@/components/screens/account/settings/edit/history";
+import { Sound } from "@/components/screens/account/settings/edit/sound";
+import { Test } from "@/components/screens/account/settings/edit/test";
+import { Theme } from "@/components/screens/account/settings/edit/theme";
 
 const Settings = () => {
     return (
@@ -22,13 +22,13 @@ const Settings = () => {
             <div className="fixed right-6 bottom-6 z-40 border border-success/50 bg-ink-950 px-4 py-3 text-sm text-ink-100">
                 Settings saved
             </div>
-            <TestSettings />
-            <BehaviourSettings />
-            <AppearanceSettings />
-            <GoalsSettings />
-            <SoundSettings />
-            <ThemeSettings />
-            <HistorySettings />
+            <Test />
+            <Behaviour />
+            <Appearance />
+            <Goals />
+            <Sound />
+            <Theme />
+            <History />
         </SiteLayout>
     );
 };

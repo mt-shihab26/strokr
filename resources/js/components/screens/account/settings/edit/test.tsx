@@ -2,9 +2,16 @@ import { useState } from "react";
 
 import { Choice, Choices, Row, Section } from "./primitives";
 
-export const TestSettings = () => {
-    const [values, setValues] = useState({ mode: "time", duration: "30", words: "50", language: "english", layout: "qwerty" });
-    const update = (key: keyof typeof values) => (value: string) => setValues((current) => ({ ...current, [key]: value }));
+export const Test = () => {
+    const [values, setValues] = useState({
+        mode: "time",
+        duration: "30",
+        words: "50",
+        language: "english",
+        layout: "qwerty",
+    });
+    const update = (key: keyof typeof values) => (value: string) =>
+        setValues((current) => ({ ...current, [key]: value }));
 
     return (
         <Section title="Test">

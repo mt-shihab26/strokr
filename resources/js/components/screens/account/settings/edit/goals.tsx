@@ -2,9 +2,10 @@ import { useState } from "react";
 
 import { Choice, Choices, Row, Section } from "./primitives";
 
-export const GoalsSettings = () => {
+export const Goals = () => {
     const [values, setValues] = useState({ daily: "10m", speed: "80", reminder: "21:00" });
-    const update = (key: keyof typeof values) => (value: string) => setValues((current) => ({ ...current, [key]: value }));
+    const update = (key: keyof typeof values) => (value: string) =>
+        setValues((current) => ({ ...current, [key]: value }));
 
     return (
         <Section title="Goals">
@@ -25,10 +26,7 @@ export const GoalsSettings = () => {
                     <Choice value="120">120</Choice>
                 </Choices>
             </Row>
-            <Row
-                label="Reminder"
-                hint="A browser notification if you haven't practised today."
-            >
+            <Row label="Reminder" hint="A browser notification if you haven't practised today.">
                 <Choices value={values.reminder} onChange={update("reminder")}>
                     <Choice value="off">off</Choice>
                     <Choice value="18:00">18:00</Choice>
