@@ -13,7 +13,7 @@ export const getPublicFile = (path: string) => {
     return `/storage/${path}`;
 };
 
-export const formatSeconds =(seconds: number) => {
+export const formatSeconds = (seconds: number) => {
     return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 };
 

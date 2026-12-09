@@ -106,7 +106,11 @@ export const PasswordUpdate = () => {
                         <DialogFooter>
                             <DialogClose render={<Button variant="outline">Cancel</Button>} />
                             <Button type="submit" disabled={processing}>
-                                {processing ? <Spinner className="size-4" /> : <KeyIcon className="size-4" stroke="currentColor" />}
+                                {processing ? (
+                                    <Spinner className="size-4" />
+                                ) : (
+                                    <KeyIcon className="size-4" stroke="currentColor" />
+                                )}
                                 Change password
                             </Button>
                         </DialogFooter>

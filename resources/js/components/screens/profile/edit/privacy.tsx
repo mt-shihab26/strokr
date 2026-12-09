@@ -14,7 +14,11 @@ type TPrivacy = {
 };
 
 const privacyRows: [keyof TPrivacy, string, string][] = [
-    ["show_on_leaderboard", "Show me on the leaderboard", "Your best scores appear in public rankings."],
+    [
+        "show_on_leaderboard",
+        "Show me on the leaderboard",
+        "Your best scores appear in public rankings.",
+    ],
     ["public_profile", "Public profile", "Anyone with the link can see your stats."],
     ["show_history", "Show typing history", "Let others see your past tests, not just your bests."],
 ];

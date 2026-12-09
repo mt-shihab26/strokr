@@ -57,7 +57,9 @@ impl ExportUserData {
 
         let url = url::temporary_signed_route(profile::export_download, EXPORT_LIFETIME, user.id)?;
 
-        notification::to(&user).queue(UserDataExport { url }).await?;
+        notification::to(&user)
+            .queue(UserDataExport { url })
+            .await?;
 
         Ok(())
     }

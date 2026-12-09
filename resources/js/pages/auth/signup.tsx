@@ -132,7 +132,11 @@ const Signup = () => {
                     disabled={processing}
                     className="h-10 text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                 >
-                    {processing ? <Spinner className="size-4" /> : <UserPlusIcon className="size-4" />}
+                    {processing ? (
+                        <Spinner className="size-4" />
+                    ) : (
+                        <UserPlusIcon className="size-4" />
+                    )}
                     Create account
                 </Button>
                 <p className="text-center text-xs text-ink-600">

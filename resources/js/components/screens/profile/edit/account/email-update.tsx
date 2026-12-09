@@ -70,7 +70,8 @@ export const EmailUpdate = ({ user }: { user: TUser }) => {
                         <DialogHeader>
                             <DialogTitle>Change email</DialogTitle>
                             <DialogDescription>
-                                Enter your new email and current password. We'll send a verification link to the new address.
+                                Enter your new email and current password. We'll send a verification
+                                link to the new address.
                             </DialogDescription>
                         </DialogHeader>
                         <EmailField
@@ -90,7 +91,11 @@ export const EmailUpdate = ({ user }: { user: TUser }) => {
                         <DialogFooter>
                             <DialogClose render={<Button variant="outline">Cancel</Button>} />
                             <Button type="submit" disabled={processing}>
-                                {processing ? <Spinner className="size-4" /> : <MailIcon className="size-4" stroke="currentColor" />}
+                                {processing ? (
+                                    <Spinner className="size-4" />
+                                ) : (
+                                    <MailIcon className="size-4" stroke="currentColor" />
+                                )}
                                 Change email
                             </Button>
                         </DialogFooter>

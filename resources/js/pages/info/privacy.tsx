@@ -38,7 +38,10 @@ const Privacy = () => {
                     body: [
                         <>
                             You can export or delete all your data from{" "}
-                            <Link href={routes.profile_edit} className="text-primary hover:underline">
+                            <Link
+                                href={routes.profile_edit}
+                                className="text-primary hover:underline"
+                            >
                                 account settings
                             </Link>{" "}
                             at any time.

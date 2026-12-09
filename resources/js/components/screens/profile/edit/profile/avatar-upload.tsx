@@ -39,7 +39,9 @@ export const AvatarUpload = ({ user }: { user: TUser }) => {
         <div className="mt-6 flex flex-wrap items-center gap-5">
             <div className="group relative">
                 <Avatar className="size-20 after:hidden">
-                    {user.avatar && <AvatarImage src={getPublicFile(user.avatar)} alt={user.username} />}
+                    {user.avatar && (
+                        <AvatarImage src={getPublicFile(user.avatar)} alt={user.username} />
+                    )}
                     <AvatarFallback className="bg-linear-to-br from-primary/80 to-ink-700 font-mono text-2xl font-bold text-ink-950">
                         {getInitials(user.username)}
                     </AvatarFallback>
@@ -74,7 +76,11 @@ export const AvatarUpload = ({ user }: { user: TUser }) => {
                         disabled={busy}
                         className="h-auto border-ink-800 px-3 py-1.5 text-sm font-normal tracking-normal text-ink-300 normal-case hover:bg-ink-900"
                     >
-                        {upload.processing ? <Spinner className="size-4" /> : <UploadIcon className="size-4" />}
+                        {upload.processing ? (
+                            <Spinner className="size-4" />
+                        ) : (
+                            <UploadIcon className="size-4" />
+                        )}
                         Upload avatar
                     </Button>
                     {user.avatar && (
@@ -86,7 +92,11 @@ export const AvatarUpload = ({ user }: { user: TUser }) => {
                             disabled={busy}
                             className="h-auto px-3 py-1.5 text-sm font-normal tracking-normal text-ink-500 normal-case hover:bg-transparent hover:text-rose-400"
                         >
-                            {remove.processing ? <Spinner className="size-4" /> : <Trash2Icon className="size-4" />}
+                            {remove.processing ? (
+                                <Spinner className="size-4" />
+                            ) : (
+                                <Trash2Icon className="size-4" />
+                            )}
                             Remove
                         </Button>
                     )}

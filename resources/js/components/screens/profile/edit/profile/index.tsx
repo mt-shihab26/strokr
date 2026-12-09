@@ -127,7 +127,11 @@ export const Profile = ({ user }: { user: TUser }) => {
                         disabled={processing}
                         className="text-sm font-medium tracking-normal text-ink-950 normal-case hover:bg-primary hover:opacity-90"
                     >
-                        {processing ? <Spinner className="size-4" /> : <CheckIcon className="size-4" stroke="currentColor" />}
+                        {processing ? (
+                            <Spinner className="size-4" />
+                        ) : (
+                            <CheckIcon className="size-4" stroke="currentColor" />
+                        )}
                         Save changes
                     </Button>
                     {recentlySuccessful && (

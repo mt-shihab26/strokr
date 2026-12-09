@@ -69,7 +69,11 @@ export const ExportData = ({ user }: { user: TUser }) => {
                     <DialogFooter>
                         <DialogClose render={<Button variant="outline">Cancel</Button>} />
                         <Button type="submit" disabled={processing}>
-                            {processing ? <Spinner className="size-4" /> : <DownloadIcon className="size-4" />}
+                            {processing ? (
+                                <Spinner className="size-4" />
+                            ) : (
+                                <DownloadIcon className="size-4" />
+                            )}
                             Email me my data
                         </Button>
                     </DialogFooter>

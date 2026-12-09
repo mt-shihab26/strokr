@@ -26,7 +26,13 @@ import { PasswordField } from "@/components/elements/password-field";
 export const DeleteAccount = ({ user }: { user: TUser }) => {
     const [open, setOpen] = useState(false);
 
-    const { data, setData, errors, delete: destroy, processing } = useForm({
+    const {
+        data,
+        setData,
+        errors,
+        delete: destroy,
+        processing,
+    } = useForm({
         username: "",
         current_password: "",
     });
@@ -94,7 +100,11 @@ export const DeleteAccount = ({ user }: { user: TUser }) => {
                             disabled={!confirmed || processing}
                             className="bg-rose-600 font-medium text-white hover:bg-rose-500"
                         >
-                            {processing ? <Spinner className="size-4" /> : <Trash2Icon className="size-4" />}
+                            {processing ? (
+                                <Spinner className="size-4" />
+                            ) : (
+                                <Trash2Icon className="size-4" />
+                            )}
                             Delete account
                         </Button>
                     </DialogFooter>

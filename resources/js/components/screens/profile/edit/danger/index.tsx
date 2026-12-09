@@ -1,6 +1,5 @@
 import type { TUser } from "@/types/models";
 
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ExportData } from "./export-data";
 import { DeleteAccount } from "./delete-account";
