@@ -42,6 +42,7 @@ export default defineConfig({
             "bootstrap/ssr/**",
             "storage/**",
             "target/**",
+            "markup/**",
         ],
         options: {
             denyWarnings: true,

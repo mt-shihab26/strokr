@@ -4,11 +4,11 @@ import type { ReactNode } from "react";
 import { routes } from "@/lib/routes";
 
 import { Link } from "@inertiajs/react";
-import { Sidebar } from "@/components/screens/profile/edit/sidebar";
-import { Profile } from "@/components/screens/profile/edit/profile";
-import { Account } from "@/components/screens/profile/edit/account";
-import { Privacy } from "@/components/screens/profile/edit/privacy";
-import { Danger } from "@/components/screens/profile/edit/danger";
+import { Sidebar } from "@/components/screens/account/profile/edit/sidebar";
+import { Profile } from "@/components/screens/account/profile/edit/profile";
+import { Account } from "@/components/screens/account/profile/edit/account";
+import { Privacy } from "@/components/screens/account/profile/edit/privacy";
+import { Danger } from "@/components/screens/account/profile/edit/danger";
 import { SiteLayout } from "@/components/layouts/site-layout";
 import { RootLayout } from "@/components/layouts/root-layout";
 

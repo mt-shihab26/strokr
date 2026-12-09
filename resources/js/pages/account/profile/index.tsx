@@ -9,9 +9,9 @@ import { Link } from "@inertiajs/react";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-import { Keyboard } from "@/components/screens/profile/index/keyboard";
-import { ProgressRing } from "@/components/screens/profile/index/progress-ring";
-import { Stat } from "@/components/screens/profile/index/stat";
+import { Keyboard } from "@/components/screens/account/profile/index/keyboard";
+import { ProgressRing } from "@/components/screens/account/profile/index/progress-ring";
+import { Stat } from "@/components/screens/account/profile/index/stat";
 import { SiteLayout } from "@/components/layouts/site-layout";
 import { RootLayout } from "@/components/layouts/root-layout";
 
