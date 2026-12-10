@@ -45,23 +45,33 @@ export const Choices = ({
     value,
     onChange,
     children,
+    error,
 }: {
     value: string;
     onChange: (value: string) => void;
     children: ReactNode;
+    error?: string;
 }) => {
     return (
-        <ToggleGroup
-            value={[value]}
-            onValueChange={(nextValue) => {
-                if (nextValue[0]) onChange(nextValue[0]);
-            }}
-            className="flex gap-1 bg-ink-900 p-1 font-mono text-sm"
-            size="sm"
-            spacing={0}
-        >
-            {children}
-        </ToggleGroup>
+        <div className="grid gap-1">
+            <ToggleGroup
+                value={[value]}
+                onValueChange={(nextValue) => {
+                    if (nextValue[0]) onChange(nextValue[0]);
+                }}
+                aria-invalid={Boolean(error)}
+                className="flex gap-1 bg-ink-900 p-1 font-mono text-sm"
+                size="sm"
+                spacing={0}
+            >
+                {children}
+            </ToggleGroup>
+            {error && (
+                <span role="alert" className="text-xs text-rose-400">
+                    {error}
+                </span>
+            )}
+        </div>
     );
 };
 

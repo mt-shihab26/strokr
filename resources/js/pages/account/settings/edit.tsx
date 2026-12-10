@@ -7,7 +7,7 @@ import { Behaviour } from "@/components/screens/account/settings/edit/behaviour"
 import { Goals } from "@/components/screens/account/settings/edit/goals";
 import { History } from "@/components/screens/account/settings/edit/history";
 import { Sound } from "@/components/screens/account/settings/edit/sound";
-import { Test } from "@/components/screens/account/settings/edit/test";
+import { TestConfig } from "@/components/screens/account/settings/edit/test-config";
 import { Theme } from "@/components/screens/account/settings/edit/theme";
 
 const Settings = () => {
@@ -22,7 +22,7 @@ const Settings = () => {
             <div className="fixed right-6 bottom-6 z-40 border border-success/50 bg-ink-950 px-4 py-3 text-sm text-ink-100">
                 Settings saved
             </div>
-            <Test />
+            <TestConfig />
             <Behaviour />
             <Appearance />
             <Goals />
