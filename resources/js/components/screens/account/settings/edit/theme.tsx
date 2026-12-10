@@ -1,10 +1,26 @@
+import { useEffect, useState } from "react";
+import { applyTheme, getTheme, setTheme, themes } from "@/lib/themes";
+
 import { Section } from "./primitives";
 
-const ThemeCard = ({ name }: { name: string }) => {
+const ThemeCard = ({
+    name,
+    label,
+    selected,
+    onSelect,
+}: {
+    name: string;
+    label: string;
+    selected: boolean;
+    onSelect: (name: string) => void;
+}) => {
     return (
         <button
+            type="button"
             data-set-theme={name}
-            className="flex flex-col gap-2 border-2 border-ink-900 p-1.5 text-left text-sm text-ink-400 hover:border-ink-700"
+            aria-pressed={selected}
+            onClick={() => onSelect(name)}
+            className={`flex flex-col gap-2 border-2 p-1.5 text-left text-sm text-ink-400 hover:border-ink-700 ${selected ? "border-primary" : "border-ink-900"}`}
         >
             {name === "system" ? (
                 <span className="grid h-16 grid-cols-2 overflow-hidden">
@@ -31,22 +47,41 @@ const ThemeCard = ({ name }: { name: string }) => {
                     </span>
                 </span>
             )}
-            <span className="px-1 pb-0.5">{name}</span>
+            <span className="px-1 pb-0.5">{label}</span>
         </button>
     );
 };
 
 export const Theme = () => {
+    const [selectedTheme, setSelectedTheme] = useState<string>("system");
+
+    useEffect(() => {
+        const currentTheme = getTheme();
+        setSelectedTheme(currentTheme);
+        applyTheme(currentTheme);
+
+        const syncTheme = () => setSelectedTheme(getTheme());
+        window.addEventListener("storage", syncTheme);
+        return () => window.removeEventListener("storage", syncTheme);
+    }, []);
+
+    const selectTheme = (theme: string) => {
+        setTheme(theme);
+        setSelectedTheme(theme);
+    };
+
     return (
         <Section title="Theme">
             <div className="grid grid-cols-2 gap-3 border-ink-900 p-4 sm:grid-cols-4 lg:grid-cols-7">
-                <ThemeCard name="system" />
-                <ThemeCard name="dark" />
-                <ThemeCard name="light" />
-                <ThemeCard name="nord" />
-                <ThemeCard name="sepia" />
-                <ThemeCard name="tokyo-night" />
-                <ThemeCard name="matrix" />
+                {themes.map(({ key, label }) => (
+                    <ThemeCard
+                        key={key}
+                        name={key}
+                        label={label}
+                        selected={selectedTheme === key}
+                        onSelect={selectTheme}
+                    />
+                ))}
             </div>
         </Section>
     );
