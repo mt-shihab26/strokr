@@ -8,12 +8,15 @@ import {
     CommandShortcut,
 } from "@/components/ui/command";
 
+import type { TThemeKey } from "@/stores/theme-store";
+
 import { useEffect, useState } from "react";
 import { router } from "@inertiajs/react";
+import { useThemeStore } from "@/stores/theme-store";
 import { useUser } from "@/hooks/use-user";
 import { useLogout } from "@/hooks/use-logout";
 import { focusTip } from "./tip";
-import { setTheme, themes } from "@/lib/themes";
+import { themes } from "@/stores/theme-store";
 import { routes } from "@/lib/routes";
 
 import { Tip } from "./tip";
@@ -27,7 +30,7 @@ const commandGroups: {
     items: {
         label: string;
         keys: string[];
-        theme?: string;
+        theme?: TThemeKey;
         href?: string;
         logout?: boolean;
     }[];
@@ -63,6 +66,8 @@ const commandGroups: {
 
 export const Commands = () => {
     const [open, setOpen] = useState<boolean>(false);
+
+    const { setTheme } = useThemeStore();
 
     const { user } = useUser();
     const { logout } = useLogout();

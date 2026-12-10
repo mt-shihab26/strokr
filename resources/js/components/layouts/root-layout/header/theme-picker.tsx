@@ -5,47 +5,13 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-import { useEffect } from "react";
-import { flushSync } from "react-dom";
-import { createRoot } from "react-dom/client";
-import { applyTheme, getTheme, setTheme, themes } from "@/lib/themes";
+import { themes, useThemeStore } from "@/stores/theme-store";
 
-import { FaviconIcon } from "@/components/icons/favicon-icon";
 import { PaletteIcon } from "@/components/icons/palette-icon";
 import { Tip } from "./tip";
 
-const updateFavicon = () => {
-    const style = getComputedStyle(document.documentElement);
-    const brand = style.getPropertyValue("--primary").trim();
-    const ink = style.getPropertyValue("--background").trim();
-    const link = document.getElementById("favicon") as HTMLLinkElement | null;
-    if (!brand || !link) return;
-    const container = document.createElement("div");
-    const favicon = createRoot(container);
-    flushSync(() => favicon.render(<FaviconIcon brand={brand} ink={ink} />));
-    link.href = `data:image/svg+xml,${encodeURIComponent(container.innerHTML)}`;
-    favicon.unmount();
-};
-
 export const ThemePicker = () => {
-    useEffect(() => {
-        const observer = new MutationObserver(updateFavicon);
-        observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
-        const id = setTimeout(() => {
-            applyTheme(getTheme());
-            updateFavicon();
-        });
-        const media = matchMedia("(prefers-color-scheme: light)");
-        const onChange = () => {
-            if (getTheme() === "system") applyTheme("system");
-        };
-        media.addEventListener("change", onChange);
-        return () => {
-            clearTimeout(id);
-            observer.disconnect();
-            media.removeEventListener("change", onChange);
-        };
-    }, []);
+    const { setTheme } = useThemeStore();
 
     return (
         <DropdownMenu>

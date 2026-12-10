@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
-import { applyTheme, getTheme, setTheme, themes } from "@/lib/themes";
+import type { TThemeKey } from "@/stores/theme-store";
+
+import { themes, useThemeStore } from "@/stores/theme-store";
 
 import { Section } from "./primitives";
 
@@ -9,10 +10,10 @@ const ThemeCard = ({
     selected,
     onSelect,
 }: {
-    name: string;
+    name: TThemeKey;
     label: string;
     selected: boolean;
-    onSelect: (name: string) => void;
+    onSelect: (name: TThemeKey) => void;
 }) => {
     return (
         <button
@@ -53,22 +54,7 @@ const ThemeCard = ({
 };
 
 export const Theme = () => {
-    const [selectedTheme, setSelectedTheme] = useState<string>("system");
-
-    useEffect(() => {
-        const currentTheme = getTheme();
-        setSelectedTheme(currentTheme);
-        applyTheme(currentTheme);
-
-        const syncTheme = () => setSelectedTheme(getTheme());
-        window.addEventListener("storage", syncTheme);
-        return () => window.removeEventListener("storage", syncTheme);
-    }, []);
-
-    const selectTheme = (theme: string) => {
-        setTheme(theme);
-        setSelectedTheme(theme);
-    };
+    const { theme, setTheme } = useThemeStore();
 
     return (
         <Section title="Theme">
@@ -78,8 +64,8 @@ export const Theme = () => {
                         key={key}
                         name={key}
                         label={label}
-                        selected={selectedTheme === key}
-                        onSelect={selectTheme}
+                        selected={theme === key}
+                        onSelect={setTheme}
                     />
                 ))}
             </div>
