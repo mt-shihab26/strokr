@@ -55,7 +55,7 @@ export const Profile = () => {
                 <Tip className="group-data-popup-open/tip:hidden">{user.username}</Tip>
             </DropdownMenuTrigger>
             <DropdownMenuContent
-                align="end"
+                align="center"
                 sideOffset={8}
                 className="z-40 w-56 min-w-0 border border-ink-800 bg-ink-900 p-1 text-ink-300 shadow-xl ring-0"
             >
@@ -66,12 +66,6 @@ export const Profile = () => {
                 <DropdownMenuSeparator className="my-1 bg-ink-800" />
                 <DropdownMenuItem render={<Link href={routes.profile} />} className={itemClassName}>
                     Profile
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                    render={<Link href={routes.settings} />}
-                    className={itemClassName}
-                >
-                    Settings
                 </DropdownMenuItem>
                 <DropdownMenuSeparator className="my-1 bg-ink-800" />
                 <DropdownMenuItem onClick={logout} className={itemClassName}>

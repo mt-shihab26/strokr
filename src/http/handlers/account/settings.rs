@@ -1,10 +1,5 @@
-use laravel::{
-    inertia::{Page, props, render},
-    prelude::Authenticated,
-};
+use laravel::inertia::{Page, props, render};
 
-use crate::models::User;
-
-pub async fn edit(Authenticated(user): Authenticated<User>) -> Page {
-    render("account/settings/edit", props! { user => user })
+pub async fn edit() -> Page {
+    render("account/settings/edit", props! {})
 }
