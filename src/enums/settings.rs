@@ -17,16 +17,21 @@ impl SettingMode {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[repr(i32)]
 pub enum SettingDuration {
-    #[serde(rename = "15")]
-    Fifteen,
-    #[serde(rename = "30")]
-    Thirty,
-    #[serde(rename = "60")]
-    Sixty,
-    #[serde(rename = "120")]
-    OneHundredTwenty,
+    Fifteen = 15,
+    Thirty = 30,
+    Sixty = 60,
+    OneHundredTwenty = 120,
+}
+
+impl SettingDuration {
+    pub const DEFAULT: Self = Self::Thirty;
+
+    pub const fn value(self) -> i32 {
+        self as i32
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
