@@ -12,7 +12,7 @@ const options = {
     layouts: ["qwerty", "dvorak", "colemak"],
 } as const;
 
-type TOptions = {
+type TSettings = {
     mode: (typeof options.modes)[number];
     duration: (typeof options.durations)[number];
     words: (typeof options.word_counts)[number];
@@ -20,20 +20,10 @@ type TOptions = {
     layout: (typeof options.layouts)[number];
 };
 
-export const TestConfig = () => {
+export const TestConfig = ({ settings }: { settings: TSettings }) => {
     const { user } = useUser();
 
-    const { data, setData, errors, setError, clearErrors } = useForm<TOptions>({
-        mode: "time",
-        duration: 30,
-        words: 50,
-        language: "english",
-        layout: "qwerty",
-    });
-
-    const handleSubmit = <K extends keyof TOptions>(key: K, value: TOptions[K]) => {
-        (setData as (key: keyof TOptions, value: TOptions[keyof TOptions]) => void)(key, value);
-
+    const handleSubmit = <K extends keyof TSettings>(key: K, value: TSettings[K]) => {
         if (!user) return;
 
         router.patch(
@@ -44,8 +34,8 @@ export const TestConfig = () => {
             {
                 preserveScroll: true,
                 preserveState: true,
-                onError: (errors) => setError(key, errors.value),
-                onSuccess: () => clearErrors(key),
+                // onError: (errors) => setError(key, errors.value),
+                // onSuccess: () => clearErrors(key),
             },
         );
     };
