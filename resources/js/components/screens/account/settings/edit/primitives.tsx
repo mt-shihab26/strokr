@@ -52,7 +52,7 @@ export const Choice = ({ value, children }: { value: string; children: ReactNode
     );
 };
 
-export const Choices = <T extends string>({
+export const Choices = <T extends string | number>({
     value,
     onChange,
     children,
@@ -68,18 +68,20 @@ export const Choices = <T extends string>({
     return (
         <div className="grid gap-1">
             <ToggleGroup
-                value={[value]}
+                value={[String(value)]}
                 onValueChange={(nextValue) => {
-                    if (nextValue[0]) onChange(nextValue[0] as T);
+                    const selected = options?.find((option) => String(option) === nextValue[0]);
+                    if (selected !== undefined) onChange(selected);
+                    else if (nextValue[0]) onChange(nextValue[0] as T);
                 }}
                 aria-invalid={Boolean(error)}
                 className="flex gap-1 bg-ink-900 p-1 font-mono text-sm"
                 size="sm"
                 spacing={0}
             >
-                {options?.map((o) => (
-                    <Choice key={o} value={o}>
-                        {o}
+                {options?.map((option) => (
+                    <Choice key={option} value={String(option)}>
+                        {option}
                     </Choice>
                 ))}
                 {children}

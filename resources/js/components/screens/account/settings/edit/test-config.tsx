@@ -31,8 +31,8 @@ export const TestConfig = () => {
         layout: "qwerty",
     });
 
-    const handleSubmit = (key: keyof TOptions, value: string) => {
-        setData(key, value as TOptions[typeof key]);
+    const handleSubmit = <K extends keyof TOptions>(key: K, value: TOptions[K]) => {
+        (setData as (key: keyof TOptions, value: TOptions[keyof TOptions]) => void)(key, value);
 
         if (!user) return;
 
