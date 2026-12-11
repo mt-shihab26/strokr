@@ -9,7 +9,7 @@ const options = {
     modes: ["time", "words"],
     durations: [15, 30, 60, 120],
     word_counts: [10, 25, 50, 100],
-    languages: ["english", "english 1k", "code"],
+    languages: ["english", "english_1k", "code"],
     layouts: ["qwerty", "dvorak", "colemak"],
 } as const;
 

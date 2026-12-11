@@ -9,7 +9,9 @@ pub enum SettingMode {
 }
 
 impl SettingMode {
-    pub const fn as_str(self) -> &'static str {
+    pub const DEFAULT: Self = Self::Time;
+
+    pub const fn value(self) -> &'static str {
         match self {
             Self::Time => "time",
             Self::Words => "words",
@@ -34,25 +36,42 @@ impl SettingDuration {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[repr(i32)]
 pub enum SettingWordCount {
-    #[serde(rename = "10")]
-    Ten,
-    #[serde(rename = "25")]
-    TwentyFive,
-    #[serde(rename = "50")]
-    Fifty,
-    #[serde(rename = "100")]
-    OneHundred,
+    Ten = 10,
+    TwentyFive = 25,
+    Fifty = 50,
+    OneHundred = 100,
+}
+
+impl SettingWordCount {
+    pub const DEFAULT: Self = Self::Fifty;
+
+    pub const fn value(self) -> i32 {
+        self as i32
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
 #[serde(rename_all = "snake_case")]
 pub enum SettingLanguage {
     English,
-    #[serde(rename = "english 1k")]
+    #[serde(rename = "english_1k")]
     EnglishOneThousand,
     Code,
+}
+
+impl SettingLanguage {
+    pub const DEFAULT: Self = Self::English;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::English => "english",
+            Self::EnglishOneThousand => "english_1k",
+            Self::Code => "code",
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
@@ -61,4 +80,16 @@ pub enum SettingLayout {
     Qwerty,
     Dvorak,
     Colemak,
+}
+
+impl SettingLayout {
+    pub const DEFAULT: Self = Self::Qwerty;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::Qwerty => "qwerty",
+            Self::Dvorak => "dvorak",
+            Self::Colemak => "colemak",
+        }
+    }
 }
