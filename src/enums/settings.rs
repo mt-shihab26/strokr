@@ -1,5 +1,5 @@
 use laravel::prelude::Enum;
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
 #[serde(rename_all = "snake_case")]
@@ -19,7 +19,7 @@ impl SettingMode {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 #[repr(i32)]
 pub enum SettingDuration {
     Fifteen = 15,
@@ -36,7 +36,52 @@ impl SettingDuration {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+impl Serialize for SettingDuration {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_i32(self.value())
+    }
+}
+
+impl<'de> Deserialize<'de> for SettingDuration {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        match i32::deserialize(deserializer)? {
+            15 => Ok(Self::Fifteen),
+            30 => Ok(Self::Thirty),
+            60 => Ok(Self::Sixty),
+            120 => Ok(Self::OneHundredTwenty),
+            value => Err(serde::de::Error::custom(format!(
+                "invalid duration setting: {value}"
+            ))),
+        }
+    }
+}
+
+impl From<SettingDuration> for laravel::db::Value<'_> {
+    fn from(value: SettingDuration) -> Self {
+        value.value().into()
+    }
+}
+
+impl From<&SettingDuration> for laravel::db::Value<'_> {
+    fn from(value: &SettingDuration) -> Self {
+        value.value().into()
+    }
+}
+
+impl laravel::db::Decode for SettingDuration {
+    fn decode(row: &laravel::db::Row, index: usize) -> laravel::Result<Self> {
+        let value = <i32 as laravel::db::Decode>::decode(row, index)?;
+        serde_json::from_value(serde_json::Value::from(value)).map_err(Into::into)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
 #[repr(i32)]
 pub enum SettingWordCount {
     Ten = 10,
@@ -50,6 +95,51 @@ impl SettingWordCount {
 
     pub const fn value(self) -> i32 {
         self as i32
+    }
+}
+
+impl Serialize for SettingWordCount {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_i32(self.value())
+    }
+}
+
+impl<'de> Deserialize<'de> for SettingWordCount {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        match i32::deserialize(deserializer)? {
+            10 => Ok(Self::Ten),
+            25 => Ok(Self::TwentyFive),
+            50 => Ok(Self::Fifty),
+            100 => Ok(Self::OneHundred),
+            value => Err(serde::de::Error::custom(format!(
+                "invalid word count setting: {value}"
+            ))),
+        }
+    }
+}
+
+impl From<SettingWordCount> for laravel::db::Value<'_> {
+    fn from(value: SettingWordCount) -> Self {
+        value.value().into()
+    }
+}
+
+impl From<&SettingWordCount> for laravel::db::Value<'_> {
+    fn from(value: &SettingWordCount) -> Self {
+        value.value().into()
+    }
+}
+
+impl laravel::db::Decode for SettingWordCount {
+    fn decode(row: &laravel::db::Row, index: usize) -> laravel::Result<Self> {
+        let value = <i32 as laravel::db::Decode>::decode(row, index)?;
+        serde_json::from_value(serde_json::Value::from(value)).map_err(Into::into)
     }
 }
 
