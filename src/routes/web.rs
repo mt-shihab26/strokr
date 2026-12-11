@@ -84,6 +84,9 @@ pub fn routes(route: &mut Router) {
 
         route.prefix("/settings").group(|route| {
             route.get("/", account::settings::edit);
+            route
+                .patch("/", account::settings::update)
+                .middleware(Authenticate);
         })
     });
 
