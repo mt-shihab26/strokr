@@ -34,7 +34,7 @@ export const useThemeStore = create<{
         immer((set) => ({
             theme: defaultTheme,
             init: () => {
-                if (initialized) return;
+                if (initialized || typeof window === "undefined") return;
                 initialized = true;
                 void useThemeStore.persist.rehydrate();
             },
