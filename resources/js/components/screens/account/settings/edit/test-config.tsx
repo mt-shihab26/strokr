@@ -22,11 +22,11 @@ type TSettings = {
 };
 
 const defaultSettings: TSettings = {
-    mode: "time",
-    duration: 30,
-    words: 50,
-    language: "english",
-    layout: "qwerty",
+    mode: options.modes[0],
+    duration: options.durations[1],
+    words: options.word_counts[2],
+    language: options.languages[0],
+    layout: options.layouts[0],
 };
 
 export const TestConfig = ({ settings = defaultSettings }: { settings?: TSettings }) => {
