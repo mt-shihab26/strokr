@@ -6,8 +6,8 @@ import { Choices, Row, Section } from "./primitives";
 
 const options = {
     modes: ["time", "words"],
-    durations: ["15", "30", "60", "120"],
-    wordCounts: ["10", "25", "50", "100"],
+    durations: [15, 30, 60, 120],
+    word_counts: [10, 25, 50, 100],
     languages: ["english", "english 1k", "code"],
     layouts: ["qwerty", "dvorak", "colemak"],
 } as const;
@@ -15,7 +15,7 @@ const options = {
 type TOptions = {
     mode: (typeof options.modes)[number];
     duration: (typeof options.durations)[number];
-    words: (typeof options.wordCounts)[number];
+    words: (typeof options.word_counts)[number];
     language: (typeof options.languages)[number];
     layout: (typeof options.layouts)[number];
 };
@@ -25,8 +25,8 @@ export const TestConfig = () => {
 
     const { data, setData, errors, setError, clearErrors } = useForm<TOptions>({
         mode: "time",
-        duration: "30",
-        words: "50",
+        duration: 30,
+        words: 50,
         language: "english",
         layout: "qwerty",
     });
@@ -73,7 +73,7 @@ export const TestConfig = () => {
                     value={data.words}
                     onChange={(value) => handleSubmit("words", value)}
                     error={errors.words}
-                    options={options.wordCounts}
+                    options={options.word_counts}
                 />
             </Row>
             <Row label="Language" hint="Word list to draw from.">

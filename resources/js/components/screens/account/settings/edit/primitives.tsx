@@ -52,25 +52,25 @@ export const Choice = ({ value, children }: { value: string; children: ReactNode
     );
 };
 
-export const Choices = ({
+export const Choices = <T extends string>({
     value,
     onChange,
     children,
     error,
     options,
 }: {
-    value: string;
-    onChange: (value: string) => void;
+    value: T;
+    onChange: (value: T) => void;
     children?: ReactNode;
     error?: string;
-    options?: readonly string[];
+    options?: readonly T[];
 }) => {
     return (
         <div className="grid gap-1">
             <ToggleGroup
                 value={[value]}
                 onValueChange={(nextValue) => {
-                    if (nextValue[0]) onChange(nextValue[0]);
+                    if (nextValue[0]) onChange(nextValue[0] as T);
                 }}
                 aria-invalid={Boolean(error)}
                 className="flex gap-1 bg-ink-900 p-1 font-mono text-sm"
