@@ -2,12 +2,14 @@ use laravel::{
     auth::{Authenticatable, MustVerifyEmail, RememberToken},
     hash::PasswordHash,
     mail::Address,
-    model::{Faker, IntoCreate, create, factory, model},
+    model::{Faker, HasOne, IntoCreate, create, factory, model},
     notification::ReceivesMail,
     now,
     str::Uuid,
     time::Timestamp,
 };
+
+use crate::models::Setting;
 
 #[model]
 #[derive(Authenticatable, MustVerifyEmail)]
@@ -31,6 +33,9 @@ pub struct User {
     pub keyboard: Option<String>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+
+    #[has_one]
+    pub setting: HasOne<Setting>,
 }
 
 impl User {

@@ -19,9 +19,6 @@ const Settings = () => {
                     Saved in your browser. Changes apply to the next test.
                 </p>
             </header>
-            <div className="fixed right-6 bottom-6 z-40 border border-success/50 bg-ink-950 px-4 py-3 text-sm text-ink-100">
-                Settings saved
-            </div>
             <TestConfig />
             <Behaviour />
             <Appearance />
