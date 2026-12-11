@@ -8,6 +8,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     tx.schema()
         .create("settings", |table| {
             table.uuid("id").primary();
+            table
+                .foreign_uuid("user_id")
+                .references("users")
+                .cascade_on_delete();
+            table.unique(["user_id"]);
             table.string("mode").default(SettingMode::DEFAULT.value());
             table
                 .integer("duration")
