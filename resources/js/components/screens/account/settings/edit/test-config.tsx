@@ -1,9 +1,13 @@
-import { useForm } from "@inertiajs/react";
+import { router, useForm } from "@inertiajs/react";
+import { useUser } from "@/hooks/use-user";
+import { routes } from "@/lib/routes";
 
 import { Choice, Choices, Row, Section } from "./primitives";
 
 export const TestConfig = () => {
-    const { data, setData, errors } = useForm({
+    const { user } = useUser();
+
+    const { data, setData, errors, setError, clearErrors } = useForm({
         mode: "time",
         duration: "30",
         words: "50",
@@ -11,22 +15,41 @@ export const TestConfig = () => {
         layout: "qwerty",
     });
 
+    const handleSubmit = (key: keyof typeof data, value: string) => {
+        setData(key, value);
+
+        if (!user) return;
+
+        router.patch(
+            routes.settings,
+            {
+                value,
+            },
+            {
+                preserveScroll: true,
+                preserveState: true,
+                onError: (errors) => setError(key, errors.value),
+                onSuccess: () => clearErrors(key),
+            },
+        );
+    };
+
+    const modes = ["time", "words"];
+
     return (
         <Section title="Test">
             <Row label="Default mode" hint="What a new test starts with.">
                 <Choices
                     value={data.mode}
-                    onChange={(value) => setData("mode", value)}
+                    onChange={(value) => handleSubmit("mode", value)}
                     error={errors.mode}
-                >
-                    <Choice value="time">time</Choice>
-                    <Choice value="words">words</Choice>
-                </Choices>
+                    options={modes}
+                />
             </Row>
             <Row label="Duration" hint="Seconds for time mode.">
                 <Choices
                     value={data.duration}
-                    onChange={(value) => setData("duration", value)}
+                    onChange={(value) => handleSubmit("duration", value)}
                     error={errors.duration}
                 >
                     <Choice value="15">15</Choice>
@@ -38,7 +61,7 @@ export const TestConfig = () => {
             <Row label="Word count" hint="Words for words mode.">
                 <Choices
                     value={data.words}
-                    onChange={(value) => setData("words", value)}
+                    onChange={(value) => handleSubmit("words", value)}
                     error={errors.words}
                 >
                     <Choice value="10">10</Choice>
@@ -50,7 +73,7 @@ export const TestConfig = () => {
             <Row label="Language" hint="Word list to draw from.">
                 <Choices
                     value={data.language}
-                    onChange={(value) => setData("language", value)}
+                    onChange={(value) => handleSubmit("language", value)}
                     error={errors.language}
                 >
                     <Choice value="english">english</Choice>
@@ -61,7 +84,7 @@ export const TestConfig = () => {
             <Row label="Keyboard layout" hint="Matches the on-screen keyboard and drills.">
                 <Choices
                     value={data.layout}
-                    onChange={(value) => setData("layout", value)}
+                    onChange={(value) => handleSubmit("layout", value)}
                     error={errors.layout}
                 >
                     <Choice value="qwerty">qwerty</Choice>

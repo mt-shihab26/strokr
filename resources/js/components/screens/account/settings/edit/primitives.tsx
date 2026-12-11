@@ -41,16 +41,29 @@ export const Row = ({
     );
 };
 
+export const Choice = ({ value, children }: { value: string; children: ReactNode }) => {
+    return (
+        <ToggleGroupItem
+            value={value}
+            className="h-auto min-w-0 px-3 py-1 text-xs font-normal tracking-normal normal-case aria-pressed:bg-ink-800 aria-pressed:text-primary"
+        >
+            {children}
+        </ToggleGroupItem>
+    );
+};
+
 export const Choices = ({
     value,
     onChange,
     children,
     error,
+    options,
 }: {
     value: string;
     onChange: (value: string) => void;
-    children: ReactNode;
+    children?: ReactNode;
     error?: string;
+    options?: string[];
 }) => {
     return (
         <div className="grid gap-1">
@@ -64,6 +77,11 @@ export const Choices = ({
                 size="sm"
                 spacing={0}
             >
+                {options?.map((o) => (
+                    <Choice key={o} value={o}>
+                        {o}
+                    </Choice>
+                ))}
                 {children}
             </ToggleGroup>
             {error && (
@@ -72,16 +90,5 @@ export const Choices = ({
                 </span>
             )}
         </div>
-    );
-};
-
-export const Choice = ({ value, children }: { value: string; children: ReactNode }) => {
-    return (
-        <ToggleGroupItem
-            value={value}
-            className="h-auto min-w-0 px-3 py-1 text-xs font-normal tracking-normal normal-case aria-pressed:bg-ink-800 aria-pressed:text-primary"
-        >
-            {children}
-        </ToggleGroupItem>
     );
 };
