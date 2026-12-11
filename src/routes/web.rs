@@ -1,7 +1,7 @@
 use laravel::{
     abort,
     auth::{Authenticate, RedirectIfAuthenticated, RequireVerifiedEmail},
-    http::middleware::{PreventRequestForgery, Throttle, ValidateSignature},
+    http::middleware::{Throttle, ValidateSignature},
     prelude::Router,
 };
 
@@ -87,7 +87,5 @@ pub fn routes(route: &mut Router) {
         })
     });
 
-    route
-        .fallback(async || abort(404))
-        .without_middleware::<PreventRequestForgery>();
+    route.fallback(async || abort(404));
 }
