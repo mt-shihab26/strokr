@@ -1,4 +1,5 @@
-import { router, useForm } from "@inertiajs/react";
+import { router } from "@inertiajs/react";
+import { useState } from "react";
 import { useUser } from "@/hooks/use-user";
 import { routes } from "@/lib/routes";
 
@@ -20,10 +21,23 @@ type TSettings = {
     layout: (typeof options.layouts)[number];
 };
 
-export const TestConfig = ({ settings }: { settings: TSettings }) => {
+const defaultSettings: TSettings = {
+    mode: "time",
+    duration: 30,
+    words: 50,
+    language: "english",
+    layout: "qwerty",
+};
+
+export const TestConfig = ({ settings = defaultSettings }: { settings?: TSettings }) => {
     const { user } = useUser();
 
-    const handleSubmit = <K extends keyof TSettings>(key: K, value: TSettings[K]) => {
+    const [data, setData] = useState<TSettings>(settings);
+    const [errors, setErrors] = useState<Partial<Record<keyof TSettings, string>>>({});
+
+    const handle = <K extends keyof TSettings>(key: K, value: TSettings[K]) => {
+        setData((current) => ({ ...current, [key]: value }));
+
         if (!user) return;
 
         router.patch(
@@ -34,8 +48,8 @@ export const TestConfig = ({ settings }: { settings: TSettings }) => {
             {
                 preserveScroll: true,
                 preserveState: true,
-                // onError: (errors) => setError(key, errors.value),
-                // onSuccess: () => clearErrors(key),
+                onError: (errors) => setErrors((c) => ({ ...c, [key]: errors.value })),
+                onSuccess: () => setErrors((c) => ({ ...c, [key]: undefined })),
             },
         );
     };
@@ -45,40 +59,40 @@ export const TestConfig = ({ settings }: { settings: TSettings }) => {
             <Row label="Default mode" hint="What a new test starts with.">
                 <Choices
                     value={data.mode}
-                    onChange={(value) => handleSubmit("mode", value)}
                     error={errors.mode}
+                    onChange={(value) => handle("mode", value)}
                     options={options.modes}
                 />
             </Row>
             <Row label="Duration" hint="Seconds for time mode.">
                 <Choices
                     value={data.duration}
-                    onChange={(value) => handleSubmit("duration", value)}
                     error={errors.duration}
+                    onChange={(value) => handle("duration", value)}
                     options={options.durations}
                 />
             </Row>
             <Row label="Word count" hint="Words for words mode.">
                 <Choices
                     value={data.words}
-                    onChange={(value) => handleSubmit("words", value)}
                     error={errors.words}
+                    onChange={(value) => handle("words", value)}
                     options={options.word_counts}
                 />
             </Row>
             <Row label="Language" hint="Word list to draw from.">
                 <Choices
                     value={data.language}
-                    onChange={(value) => handleSubmit("language", value)}
                     error={errors.language}
+                    onChange={(value) => handle("language", value)}
                     options={options.languages}
                 />
             </Row>
             <Row label="Keyboard layout" hint="Matches the on-screen keyboard and drills.">
                 <Choices
                     value={data.layout}
-                    onChange={(value) => handleSubmit("layout", value)}
                     error={errors.layout}
+                    onChange={(value) => handle("layout", value)}
                     options={options.layouts}
                 />
             </Row>
