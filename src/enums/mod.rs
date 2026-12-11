@@ -1,3 +1,5 @@
-pub mod settings;
+mod settings;
 
-// use settings::{SettingDuration, SettingLanguage, SettingLayout, SettingMode, SettingWordCount};
+pub use settings::{
+    SettingDuration, SettingLanguage, SettingLayout, SettingMode, SettingWordCount,
+};

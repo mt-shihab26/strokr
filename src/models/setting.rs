@@ -5,9 +5,7 @@ use laravel::{
 };
 
 use crate::{
-    enums::settings::{
-        SettingDuration, SettingLanguage, SettingLayout, SettingMode, SettingWordCount,
-    },
+    enums::{SettingDuration, SettingLanguage, SettingLayout, SettingMode, SettingWordCount},
     models::User,
 };
 
