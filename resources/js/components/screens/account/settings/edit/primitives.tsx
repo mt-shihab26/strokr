@@ -63,7 +63,7 @@ export const Choices = ({
     onChange: (value: string) => void;
     children?: ReactNode;
     error?: string;
-    options?: string[];
+    options?: readonly string[];
 }) => {
     return (
         <div className="grid gap-1">
