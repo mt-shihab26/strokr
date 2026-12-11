@@ -1,5 +1,5 @@
 use laravel::{
-    model::{BelongsTo, model},
+    model::{BelongsTo, Faker, IntoCreate, create, factory, model},
     str::Uuid,
     time::Timestamp,
 };
@@ -32,4 +32,15 @@ pub struct Setting {
 
     #[belongs_to]
     pub user: BelongsTo<User>,
+}
+
+#[factory(Setting)]
+pub struct SettingFactory;
+
+impl SettingFactory {
+    fn definition(_: &mut Faker) -> impl IntoCreate<Setting> {
+        create!(Setting {
+            user: User::factory(),
+        })
+    }
 }

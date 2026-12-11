@@ -44,6 +44,7 @@ pub async fn store(
     Valid(form): Valid<Form>,
 ) -> Result<Redirect> {
     let user = create!(User { ..form }).await?;
+    user.setting().create().await?;
 
     auth.login(&user).await?;
 
