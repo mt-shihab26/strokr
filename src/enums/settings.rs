@@ -332,3 +332,71 @@ impl SettingReminder {
         }
     }
 }
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+#[serde(rename_all = "snake_case")]
+pub enum SettingKeySound {
+    Off,
+    Soft,
+    Click,
+    Typewriter,
+}
+
+impl SettingKeySound {
+    pub const ALL: [Self; 4] = [Self::Off, Self::Soft, Self::Click, Self::Typewriter];
+    pub const DEFAULT: Self = Self::Soft;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::Off => "off",
+            Self::Soft => "soft",
+            Self::Click => "click",
+            Self::Typewriter => "typewriter",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+#[serde(rename_all = "snake_case")]
+pub enum SettingErrorSound {
+    Off,
+    On,
+}
+
+impl SettingErrorSound {
+    pub const ALL: [Self; 2] = [Self::Off, Self::On];
+    pub const DEFAULT: Self = Self::Off;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::Off => "off",
+            Self::On => "on",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+pub enum SettingVolume {
+    #[serde(rename = "25%")]
+    Quarter,
+    #[serde(rename = "50%")]
+    Half,
+    #[serde(rename = "75%")]
+    ThreeQuarters,
+    #[serde(rename = "100%")]
+    Full,
+}
+
+impl SettingVolume {
+    pub const ALL: [Self; 4] = [Self::Quarter, Self::Half, Self::ThreeQuarters, Self::Full];
+    pub const DEFAULT: Self = Self::Half;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::Quarter => "25%",
+            Self::Half => "50%",
+            Self::ThreeQuarters => "75%",
+            Self::Full => "100%",
+        }
+    }
+}

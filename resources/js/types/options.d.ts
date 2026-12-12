@@ -2,8 +2,10 @@ import type {
     TSettingCaret,
     TSettingDailyGoal,
     TSettingDuration,
+    TSettingErrorSound,
     TSettingFocusMode,
     TSettingFontSize,
+    TSettingKeySound,
     TSettingLanguage,
     TSettingLayout,
     TSettingLiveStats,
@@ -12,6 +14,7 @@ import type {
     TSettingReminder,
     TSettingStopOnError,
     TSettingTargetSpeed,
+    TSettingVolume,
     TSettingWordCount,
 } from "@/types/enums";
 
@@ -30,4 +33,7 @@ export type TSettingOptions = {
     daily_goals: TSettingDailyGoal[];
     target_speeds: TSettingTargetSpeed[];
     reminders: TSettingReminder[];
+    key_sounds: TSettingKeySound[];
+    error_sounds: TSettingErrorSound[];
+    volumes: TSettingVolume[];
 };

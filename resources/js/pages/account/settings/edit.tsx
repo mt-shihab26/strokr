@@ -8,7 +8,6 @@ import { Choices, Row, Section } from "@/components/screens/account/settings/edi
 import { RootLayout } from "@/components/layouts/root-layout";
 import { SiteLayout } from "@/components/layouts/site-layout";
 import { History } from "@/components/screens/account/settings/edit/history";
-import { Sound } from "@/components/screens/account/settings/edit/sound";
 import { Theme } from "@/components/screens/account/settings/edit/theme";
 
 const Settings = ({ setting, options }: { setting: TSetting; options: TSettingOptions }) => {
@@ -148,7 +147,32 @@ const Settings = ({ setting, options }: { setting: TSetting; options: TSettingOp
                     />
                 </Row>
             </Section>
-            <Sound />
+            <Section title="Sound">
+                <Row label="Key sound" hint="Play a click on every keystroke.">
+                    <Choices
+                        value={data.key_sound}
+                        error={errors.key_sound}
+                        onChange={(value) => handle("key_sound", value)}
+                        options={options.key_sounds}
+                    />
+                </Row>
+                <Row label="Error sound" hint="A short tone when you hit the wrong key.">
+                    <Choices
+                        value={data.error_sound}
+                        error={errors.error_sound}
+                        onChange={(value) => handle("error_sound", value)}
+                        options={options.error_sounds}
+                    />
+                </Row>
+                <Row label="Volume" hint="Applies to all sounds.">
+                    <Choices
+                        value={data.volume}
+                        error={errors.volume}
+                        onChange={(value) => handle("volume", value)}
+                        options={options.volumes}
+                    />
+                </Row>
+            </Section>
             <Theme />
             <History />
         </SiteLayout>

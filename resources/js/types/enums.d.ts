@@ -25,3 +25,9 @@ export type TSettingDailyGoal = "off" | "5m" | "10m" | "20m" | "30m";
 export type TSettingTargetSpeed = "60" | "80" | "100" | "120";
 
 export type TSettingReminder = "off" | "18:00" | "21:00";
+
+export type TSettingKeySound = "off" | "soft" | "click" | "typewriter";
+
+export type TSettingErrorSound = "off" | "on";
+
+export type TSettingVolume = "25%" | "50%" | "75%" | "100%";

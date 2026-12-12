@@ -7,9 +7,10 @@ use serde_json::{Value, json};
 
 use crate::{
     enums::{
-        SettingCaret, SettingDailyGoal, SettingDuration, SettingFocusMode, SettingFontSize,
-        SettingLanguage, SettingLayout, SettingLiveStats, SettingMode, SettingQuickRestart,
-        SettingReminder, SettingStopOnError, SettingTargetSpeed, SettingWordCount,
+        SettingCaret, SettingDailyGoal, SettingDuration, SettingErrorSound, SettingFocusMode,
+        SettingFontSize, SettingKeySound, SettingLanguage, SettingLayout, SettingLiveStats,
+        SettingMode, SettingQuickRestart, SettingReminder, SettingStopOnError, SettingTargetSpeed,
+        SettingVolume, SettingWordCount,
     },
     models::User,
 };
@@ -47,6 +48,12 @@ pub struct Setting {
     pub target_speed: SettingTargetSpeed,
     #[default]
     pub reminder: SettingReminder,
+    #[default]
+    pub key_sound: SettingKeySound,
+    #[default]
+    pub error_sound: SettingErrorSound,
+    #[default]
+    pub volume: SettingVolume,
 
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -72,6 +79,9 @@ impl Setting {
             "daily_goals": SettingDailyGoal::ALL,
             "target_speeds": SettingTargetSpeed::ALL,
             "reminders": SettingReminder::ALL,
+            "key_sounds": SettingKeySound::ALL,
+            "error_sounds": SettingErrorSound::ALL,
+            "volumes": SettingVolume::ALL,
         })
     }
 
@@ -95,6 +105,9 @@ impl Setting {
             daily_goal: SettingDailyGoal::DEFAULT,
             target_speed: SettingTargetSpeed::DEFAULT,
             reminder: SettingReminder::DEFAULT,
+            key_sound: SettingKeySound::DEFAULT,
+            error_sound: SettingErrorSound::DEFAULT,
+            volume: SettingVolume::DEFAULT,
             created_at: now,
             updated_at: now,
             user: BelongsTo::default(),

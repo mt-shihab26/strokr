@@ -9,9 +9,10 @@ use laravel::{
 
 use crate::{
     enums::{
-        SettingCaret, SettingDailyGoal, SettingDuration, SettingFocusMode, SettingFontSize,
-        SettingLanguage, SettingLayout, SettingLiveStats, SettingMode, SettingQuickRestart,
-        SettingReminder, SettingStopOnError, SettingTargetSpeed, SettingWordCount,
+        SettingCaret, SettingDailyGoal, SettingDuration, SettingErrorSound, SettingFocusMode,
+        SettingFontSize, SettingKeySound, SettingLanguage, SettingLayout, SettingLiveStats,
+        SettingMode, SettingQuickRestart, SettingReminder, SettingStopOnError, SettingTargetSpeed,
+        SettingVolume, SettingWordCount,
     },
     models::{Setting, User},
 };
@@ -55,6 +56,9 @@ pub struct Update {
     daily_goal: SettingDailyGoal,
     target_speed: SettingTargetSpeed,
     reminder: SettingReminder,
+    key_sound: SettingKeySound,
+    error_sound: SettingErrorSound,
+    volume: SettingVolume,
 }
 
 pub async fn update(
