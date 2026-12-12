@@ -10,8 +10,9 @@ use laravel::{
 
 use crate::{
     enums::{
-        SettingDuration, SettingFocusMode, SettingLanguage, SettingLayout, SettingLiveStats,
-        SettingMode, SettingQuickRestart, SettingStopOnError, SettingWordCount,
+        SettingCaret, SettingDuration, SettingFocusMode, SettingFontSize, SettingLanguage,
+        SettingLayout, SettingLiveStats, SettingMode, SettingQuickRestart, SettingStopOnError,
+        SettingWordCount,
     },
     http::handlers::home,
     models::{Setting, User},
@@ -32,6 +33,8 @@ pub struct SettingForm {
     quick_restart: SettingQuickRestart,
     live_stats: SettingLiveStats,
     focus_mode: SettingFocusMode,
+    font_size: SettingFontSize,
+    caret: SettingCaret,
 }
 
 #[input(fills = User)]

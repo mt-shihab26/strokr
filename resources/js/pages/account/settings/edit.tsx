@@ -7,7 +7,6 @@ import { useSettings } from "@/hooks/use-settings";
 import { Choices, Row, Section } from "@/components/screens/account/settings/edit/primitives";
 import { RootLayout } from "@/components/layouts/root-layout";
 import { SiteLayout } from "@/components/layouts/site-layout";
-import { Appearance } from "@/components/screens/account/settings/edit/appearance";
 import { Goals } from "@/components/screens/account/settings/edit/goals";
 import { History } from "@/components/screens/account/settings/edit/history";
 import { Sound } from "@/components/screens/account/settings/edit/sound";
@@ -106,7 +105,24 @@ const Settings = ({ setting, options }: { setting: TSetting; options: TSettingOp
                     />
                 </Row>
             </Section>
-            <Appearance />
+            <Section title="Appearance">
+                <Row label="Font size" hint="Size of the typing text.">
+                    <Choices
+                        value={data.font_size}
+                        error={errors.font_size}
+                        onChange={(value) => handle("font_size", value)}
+                        options={options.font_sizes}
+                    />
+                </Row>
+                <Row label="Caret" hint="Shape of the cursor.">
+                    <Choices
+                        value={data.caret}
+                        error={errors.caret}
+                        onChange={(value) => handle("caret", value)}
+                        options={options.carets}
+                    />
+                </Row>
+            </Section>
             <Goals />
             <Sound />
             <Theme />

@@ -7,8 +7,9 @@ use serde_json::{Value, json};
 
 use crate::{
     enums::{
-        SettingDuration, SettingFocusMode, SettingLanguage, SettingLayout, SettingLiveStats,
-        SettingMode, SettingQuickRestart, SettingStopOnError, SettingWordCount,
+        SettingCaret, SettingDuration, SettingFocusMode, SettingFontSize, SettingLanguage,
+        SettingLayout, SettingLiveStats, SettingMode, SettingQuickRestart, SettingStopOnError,
+        SettingWordCount,
     },
     models::User,
 };
@@ -36,6 +37,10 @@ pub struct Setting {
     pub live_stats: SettingLiveStats,
     #[default]
     pub focus_mode: SettingFocusMode,
+    #[default]
+    pub font_size: SettingFontSize,
+    #[default]
+    pub caret: SettingCaret,
 
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -56,6 +61,8 @@ impl Setting {
             "quick_restarts": SettingQuickRestart::ALL,
             "live_stats": SettingLiveStats::ALL,
             "focus_modes": SettingFocusMode::ALL,
+            "font_sizes": SettingFontSize::ALL,
+            "carets": SettingCaret::ALL,
         })
     }
 
@@ -74,6 +81,8 @@ impl Setting {
             quick_restart: SettingQuickRestart::DEFAULT,
             live_stats: SettingLiveStats::DEFAULT,
             focus_mode: SettingFocusMode::DEFAULT,
+            font_size: SettingFontSize::DEFAULT,
+            caret: SettingCaret::DEFAULT,
             created_at: now,
             updated_at: now,
             user: BelongsTo::default(),

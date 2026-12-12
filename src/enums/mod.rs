@@ -1,6 +1,7 @@
 mod settings;
 
 pub use settings::{
-    SettingDuration, SettingFocusMode, SettingLanguage, SettingLayout, SettingLiveStats,
-    SettingMode, SettingQuickRestart, SettingStopOnError, SettingWordCount,
+    SettingCaret, SettingDuration, SettingFocusMode, SettingFontSize, SettingLanguage,
+    SettingLayout, SettingLiveStats, SettingMode, SettingQuickRestart, SettingStopOnError,
+    SettingWordCount,
 };

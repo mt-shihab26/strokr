@@ -1,6 +1,8 @@
 import type {
+    TSettingCaret,
     TSettingDuration,
     TSettingFocusMode,
+    TSettingFontSize,
     TSettingLanguage,
     TSettingLayout,
     TSettingLiveStats,
@@ -37,6 +39,8 @@ export type TSetting = {
     quick_restart: TSettingQuickRestart;
     live_stats: TSettingLiveStats;
     focus_mode: TSettingFocusMode;
+    font_size: TSettingFontSize;
+    caret: TSettingCaret;
     created_at: string;
     updated_at: string;
 };

@@ -201,3 +201,45 @@ impl SettingFocusMode {
         }
     }
 }
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+#[serde(rename_all = "snake_case")]
+pub enum SettingFontSize {
+    Small,
+    Medium,
+    Large,
+}
+
+impl SettingFontSize {
+    pub const ALL: [Self; 3] = [Self::Small, Self::Medium, Self::Large];
+    pub const DEFAULT: Self = Self::Medium;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::Small => "small",
+            Self::Medium => "medium",
+            Self::Large => "large",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+#[serde(rename_all = "snake_case")]
+pub enum SettingCaret {
+    Line,
+    Block,
+    Underline,
+}
+
+impl SettingCaret {
+    pub const ALL: [Self; 3] = [Self::Line, Self::Block, Self::Underline];
+    pub const DEFAULT: Self = Self::Line;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::Line => "line",
+            Self::Block => "block",
+            Self::Underline => "underline",
+        }
+    }
+}

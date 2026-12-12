@@ -15,3 +15,7 @@ export type TSettingQuickRestart = "tab" | "esc" | "off";
 export type TSettingLiveStats = "on" | "off";
 
 export type TSettingFocusMode = "auto" | "always" | "off";
+
+export type TSettingFontSize = "small" | "medium" | "large";
+
+export type TSettingCaret = "line" | "block" | "underline";
