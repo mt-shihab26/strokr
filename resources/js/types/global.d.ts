@@ -1,4 +1,4 @@
-import type { TUser } from "./models";
+import type { TSetting, TUser } from "./models";
 
 declare module "@inertiajs/core" {
     export interface InertiaConfig {
@@ -6,9 +6,8 @@ declare module "@inertiajs/core" {
             shared: {
                 name: string;
                 status: string;
-                auth: {
-                    user: TUser | null;
-                };
+                user: TUser | null;
+                setting: TSetting;
                 flash: {
                     success: string | null;
                     error: string | null;

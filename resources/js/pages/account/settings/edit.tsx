@@ -1,4 +1,3 @@
-import type { TSetting } from "@/types/models";
 import type { TSettingOptions } from "@/types/options";
 import type { ReactNode } from "react";
 
@@ -9,8 +8,8 @@ import { RootLayout } from "@/components/layouts/root-layout";
 import { SiteLayout } from "@/components/layouts/site-layout";
 import { History } from "@/components/screens/account/settings/edit/history";
 
-const Settings = ({ setting, options }: { setting: TSetting; options: TSettingOptions }) => {
-    const { data, errors, handle, reset } = useSettings(setting);
+const Settings = ({ options }: { options: TSettingOptions }) => {
+    const { data, errors, handle, reset } = useSettings();
 
     return (
         <SiteLayout title="Settings">
