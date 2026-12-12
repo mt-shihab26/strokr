@@ -11,7 +11,7 @@ import { History } from "@/components/screens/account/settings/edit/history";
 import { Theme } from "@/components/screens/account/settings/edit/theme";
 
 const Settings = ({ setting, options }: { setting: TSetting; options: TSettingOptions }) => {
-    const { data, errors, handle } = useSettings(setting);
+    const { data, errors, handle, reset } = useSettings(setting);
 
     return (
         <SiteLayout title="Settings">
@@ -174,7 +174,7 @@ const Settings = ({ setting, options }: { setting: TSetting; options: TSettingOp
                 </Row>
             </Section>
             <Theme />
-            <History />
+            <History onReset={reset} />
         </SiteLayout>
     );
 };

@@ -87,6 +87,9 @@ pub fn routes(route: &mut Router) {
             route
                 .patch("/", account::settings::update)
                 .middleware(Authenticate);
+            route
+                .delete("/", account::settings::destroy)
+                .middleware(Authenticate);
         })
     });
 

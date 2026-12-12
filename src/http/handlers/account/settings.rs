@@ -75,3 +75,10 @@ pub async fn update(
     }
     Ok(Redirect::back().with("success", "Settings updated."))
 }
+
+pub async fn destroy(Authenticated(user): Authenticated<User>) -> Result<Redirect> {
+    user.setting().delete().await?;
+    user.setting().create().await?;
+
+    Ok(Redirect::back().with("success", "Settings reset."))
+}

@@ -53,5 +53,17 @@ export const useSettings = (setting: TSetting) => {
         );
     };
 
-    return { data, errors, handle };
+    const reset = () => {
+        setErrors({});
+
+        if (!user) {
+            clearClientSavedSettings();
+            setData(setting);
+            return;
+        }
+
+        router.delete(routes.settings, { preserveScroll: true });
+    };
+
+    return { data, errors, handle, reset };
 };
