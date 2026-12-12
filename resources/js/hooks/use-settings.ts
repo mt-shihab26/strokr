@@ -3,19 +3,18 @@ import type { TSetting } from "@/types/models";
 import { router } from "@inertiajs/react";
 import { useState } from "react";
 import { useUser } from "@/hooks/use-user";
+import { keys } from "@/lib/keys";
 import { routes } from "@/lib/routes";
 import { isServer } from "@/lib/utils";
 
 type TSettings = Pick<TSetting, "mode" | "duration" | "words" | "language" | "layout">;
-
-const STORAGE_KEY = "settings";
 
 export const useSettings = (setting: TSetting) => {
     const { user } = useUser();
 
     const defaultData = () => {
         if (user || isServer()) return setting;
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(keys.settings);
         return saved ? { ...setting, ...JSON.parse(saved) } : setting;
     };
 
@@ -28,7 +27,7 @@ export const useSettings = (setting: TSetting) => {
         setData(next);
 
         if (!user) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+            localStorage.setItem(keys.settings, JSON.stringify(next));
             return;
         }
 
