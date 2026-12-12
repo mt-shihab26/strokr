@@ -2,7 +2,7 @@ use laravel::{
     Result,
     inertia::{Page, props, render},
     input,
-    model::create,
+    model::{create, update},
     prelude::{Authenticated, Redirect, Valid},
 };
 
@@ -29,7 +29,14 @@ pub async fn update(
     Authenticated(user): Authenticated<User>,
     Valid(form): Valid<Update>,
 ) -> Result<Redirect> {
-    Setting::update_or_create(Setting::user_id.eq(user.id), create!(Setting { ..form })).await?;
+    match user.setting().first().await? {
+        Some(mut setting) => {
+            update!(setting { ..form }).await?;
+        }
+        None => {
+            create!(user.setting() { ..form }).await?;
+        }
+    }
 
     Ok(Redirect::back().with("success", "Settings updated."))
 }
