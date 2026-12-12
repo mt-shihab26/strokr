@@ -8,7 +8,6 @@ import { Choices, Row, Section } from "@/components/screens/account/settings/edi
 import { RootLayout } from "@/components/layouts/root-layout";
 import { SiteLayout } from "@/components/layouts/site-layout";
 import { History } from "@/components/screens/account/settings/edit/history";
-import { Theme } from "@/components/screens/account/settings/edit/theme";
 
 const Settings = ({ setting, options }: { setting: TSetting; options: TSettingOptions }) => {
     const { data, errors, handle, reset } = useSettings(setting);
@@ -173,7 +172,6 @@ const Settings = ({ setting, options }: { setting: TSetting; options: TSettingOp
                     />
                 </Row>
             </Section>
-            <Theme />
             <History onReset={reset} />
         </SiteLayout>
     );
