@@ -45,7 +45,7 @@ export const Choice = ({ value, children }: { value: string; children: ReactNode
     return (
         <ToggleGroupItem
             value={value}
-            className="h-auto min-w-0 px-3 py-1 text-xs font-normal tracking-normal normal-case aria-pressed:bg-ink-800 aria-pressed:text-primary"
+            className="h-auto min-w-0 cursor-pointer px-3 py-1 text-xs font-normal tracking-normal normal-case aria-pressed:bg-ink-800 aria-pressed:text-primary"
         >
             {children}
         </ToggleGroupItem>

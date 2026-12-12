@@ -21,7 +21,7 @@ const ThemeCard = ({
             data-set-theme={name}
             aria-pressed={selected}
             onClick={() => onSelect(name)}
-            className={`flex flex-col gap-2 border-2 p-1.5 text-left text-sm text-ink-400 hover:border-ink-700 ${selected ? "border-primary" : "border-ink-900"}`}
+            className={`flex cursor-pointer flex-col gap-2 border-2 p-1.5 text-left text-sm text-ink-400 hover:border-ink-700 ${selected ? "border-primary" : "border-ink-900"}`}
         >
             {name === "system" ? (
                 <span className="grid h-16 grid-cols-2 overflow-hidden">

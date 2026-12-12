@@ -30,7 +30,7 @@ export const History = ({ onReset }: { onReset: () => void }) => {
             <Dialog open={open} onOpenChange={setOpen}>
                 <DialogTrigger
                     render={
-                        <button className="border border-destructive/40 px-4 py-2 text-sm text-destructive hover:bg-destructive/10">
+                        <button className="cursor-pointer border border-destructive/40 px-4 py-2 text-sm text-destructive hover:bg-destructive/10">
                             Reset settings
                         </button>
                     }
@@ -43,8 +43,18 @@ export const History = ({ onReset }: { onReset: () => void }) => {
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
-                        <DialogClose render={<Button variant="ghost">Cancel</Button>} />
-                        <Button variant="destructive" onClick={handleReset}>
+                        <DialogClose
+                            render={
+                                <Button variant="ghost" className="cursor-pointer">
+                                    Cancel
+                                </Button>
+                            }
+                        />
+                        <Button
+                            variant="destructive"
+                            className="cursor-pointer"
+                            onClick={handleReset}
+                        >
                             Reset settings
                         </Button>
                     </DialogFooter>
