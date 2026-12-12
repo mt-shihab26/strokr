@@ -1,6 +1,5 @@
 use laravel::{
     Result,
-    auth::Auth,
     inertia::{Page, props, render},
     input,
     model::{create, update},
@@ -17,26 +16,10 @@ use crate::{
     models::{Setting, User},
 };
 
-pub async fn edit(auth: Auth<User>) -> Result<Page> {
-    let setting = match auth.user().await? {
-        Some(user) => user.setting().first().await?,
-        None => None,
-    };
-
-    let setting = match setting {
-        Some(setting) => setting,
-        None => Setting::defaults(),
-    };
-
+pub async fn edit() -> Page {
     let options = Setting::options();
 
-    Ok(render(
-        "account/settings/edit",
-        props! {
-            setting,
-            options,
-        },
-    ))
+    render("account/settings/edit", props! { options })
 }
 
 #[input(fills = Setting)]
