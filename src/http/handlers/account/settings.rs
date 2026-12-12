@@ -1,5 +1,6 @@
 use laravel::{
-    Result,
+    Result, abort,
+    auth::Auth,
     inertia::{Page, props, render},
     input,
     model::{create, update},
@@ -11,8 +12,13 @@ use crate::{
     models::{Setting, User},
 };
 
-pub async fn edit() -> Page {
-    render("account/settings/edit", props! {})
+pub async fn edit(auth: Auth<User>) -> Result<Page> {
+    match auth.user().await? {
+        Some(_) => {}
+        None => abort!(401),
+    }
+
+    Ok(render("account/settings/edit", props! {}))
 }
 
 #[input(fills = Setting)]
@@ -37,6 +43,5 @@ pub async fn update(
             create!(user.setting() { ..form }).await?;
         }
     }
-
     Ok(Redirect::back().with("success", "Settings updated."))
 }
