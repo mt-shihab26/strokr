@@ -15,7 +15,7 @@ import { useSetting } from "@/hooks/shared-hooks";
 import { clearClientSavedSettings } from "@/hooks/use-settings";
 import { messages } from "@/lib/messages";
 import { routes } from "@/lib/routes";
-import { useForm } from "@inertiajs/react";
+import { useForm, usePage } from "@inertiajs/react";
 
 import { RootLayout } from "@/components/layouts/root-layout";
 import { Form } from "@/components/elements/form";
@@ -33,6 +33,7 @@ import { TextField } from "@/components/elements/text-field";
 
 const Signup = () => {
     const { setting } = useSetting();
+    const { shared } = usePage().props;
 
     const [visible, setVisible] = useState(false);
 
@@ -55,11 +56,18 @@ const Signup = () => {
     const handleSubmit = () => {
         post(routes.signup, {
             onSuccess: clearClientSavedSettings,
+            onError: (errors) => {
+                if (!Object.keys(errors).some((key) => key.startsWith("setting."))) return;
+                clearClientSavedSettings();
+                setData("setting", shared.setting);
+            },
             onFinish: () => {
                 setData((data) => ({ ...data, password: "", password_confirmation: "" }));
             },
         });
     };
+
+    const hasSettingErrors = Object.keys(errors).some((key) => key.startsWith("setting."));
 
     const strength = getStrength(data.password);
 
@@ -135,6 +143,11 @@ const Signup = () => {
                     />
                     Show me on the public leaderboard
                 </Label>
+                {hasSettingErrors && (
+                    <span className="text-xs text-rose-400">
+                        Your saved settings were out of date and have been reset. Try again.
+                    </span>
+                )}
                 <Button
                     type="submit"
                     disabled={processing}
@@ -161,7 +174,7 @@ const Signup = () => {
             </Form>
             <p className="mt-6 text-center text-sm text-ink-500">
                 Already have one?{" "}
-                <Link src={routes.login} className="text-primary hover:underline">
+                <Link href={routes.login} className="text-primary hover:underline">
                     Sign in
                 </Link>
             </p>

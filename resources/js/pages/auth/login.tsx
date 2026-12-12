@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { useForm } from "@inertiajs/react";
 import { routes } from "@/lib/routes";
+import { clearClientSavedSettings } from "@/hooks/use-settings";
 
 import { Link } from "@inertiajs/react";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,7 @@ const Login = () => {
 
     const handleSubmit = () => {
         post(routes.login, {
+            onSuccess: clearClientSavedSettings,
             onFinish: () => setData("password", ""),
         });
     };

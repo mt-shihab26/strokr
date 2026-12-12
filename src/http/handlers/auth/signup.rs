@@ -1,6 +1,7 @@
 use laravel::{
     Result,
     auth::{Auth, EmailVerification},
+    db,
     hash::Password,
     inertia::{Page, props, render},
     input,
@@ -76,12 +77,18 @@ pub async fn store(
     Valid(mut form): Valid<Form>,
 ) -> Result<Redirect> {
     let setting = form.setting.take();
-    let user = create!(User { ..form }).await?;
 
-    match setting {
-        Some(setting) => create!(user.setting() { ..setting }).await?,
-        None => user.setting().create().await?,
-    };
+    let user = db::transaction(async |_| {
+        let user = create!(User { ..form }).await?;
+
+        match setting {
+            Some(setting) => create!(user.setting() { ..setting }).await?,
+            None => user.setting().create().await?,
+        };
+
+        Ok(user)
+    })
+    .await?;
 
     auth.login(&user).await?;
 

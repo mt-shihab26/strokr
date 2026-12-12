@@ -46,7 +46,10 @@ pub async fn avatar_update(
 
     let old = user.avatar.clone();
 
-    update!(user { avatar: path }).await?;
+    if let Err(error) = update!(user { avatar: &path }).await {
+        storage::disk("public")?.delete(&path).await?;
+        return Err(error);
+    }
 
     if let Some(old) = old {
         storage::disk("public")?.delete(&old).await?;
@@ -178,6 +181,7 @@ pub async fn export_download(
 #[input]
 #[validate(authenticated)]
 pub struct DeleteForm {
+    #[transform(lowercase)]
     #[validate(required)]
     username: String,
     #[validate(required, current_password)]

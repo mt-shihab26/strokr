@@ -13,7 +13,9 @@ pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
         route.prefix("/login").group(|route| {
             route.get("/", auth::login::create);
-            route.post("/", auth::login::store);
+            route
+                .post("/", auth::login::store)
+                .middleware(Throttle::per_minute(10).bucket("login"));
         });
 
         route.prefix("/signup").group(|route| {

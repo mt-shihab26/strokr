@@ -13,7 +13,11 @@ export const useSetting = () => {
 
     if (user || isServer()) return { setting };
 
-    const saved = JSON.parse(localStorage.getItem(keys.settings) ?? "{}");
+    try {
+        const saved = JSON.parse(localStorage.getItem(keys.settings) ?? "{}");
 
-    return { setting: { ...setting, ...saved } };
+        return { setting: { ...setting, ...saved } };
+    } catch {
+        return { setting };
+    }
 };

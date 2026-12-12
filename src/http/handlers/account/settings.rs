@@ -1,5 +1,5 @@
 use laravel::{
-    Result,
+    Result, db,
     inertia::{Page, props, render},
     input,
     model::{create, update},
@@ -56,12 +56,17 @@ pub async fn update(
             create!(user.setting() { ..form }).await?;
         }
     }
+
     Ok(Redirect::back().with("success", "Settings updated."))
 }
 
 pub async fn destroy(Authenticated(user): Authenticated<User>) -> Result<Redirect> {
-    user.setting().delete().await?;
-    user.setting().create().await?;
+    db::transaction(async |_| {
+        user.setting().delete().await?;
+        user.setting().create().await?;
+        Ok(())
+    })
+    .await?;
 
     Ok(Redirect::back().with("success", "Settings reset."))
 }
