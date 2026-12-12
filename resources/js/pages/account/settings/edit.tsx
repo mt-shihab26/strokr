@@ -1,3 +1,5 @@
+import type { TSetting } from "@/types/models";
+import type { TSettingOptions } from "@/types/options";
 import type { ReactNode } from "react";
 
 import { RootLayout } from "@/components/layouts/root-layout";
@@ -10,7 +12,7 @@ import { Sound } from "@/components/screens/account/settings/edit/sound";
 import { TestConfig } from "@/components/screens/account/settings/edit/test-config";
 import { Theme } from "@/components/screens/account/settings/edit/theme";
 
-const Settings = () => {
+const Settings = ({ setting, options }: { setting: TSetting; options: TSettingOptions }) => {
     return (
         <SiteLayout title="Settings">
             <header>
@@ -19,7 +21,7 @@ const Settings = () => {
                     Saved in your browser. Changes apply to the next test.
                 </p>
             </header>
-            <TestConfig />
+            <TestConfig setting={setting} options={options} />
             <Behaviour />
             <Appearance />
             <Goals />

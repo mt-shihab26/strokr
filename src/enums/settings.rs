@@ -9,6 +9,7 @@ pub enum SettingMode {
 }
 
 impl SettingMode {
+    pub const ALL: [Self; 2] = [Self::Time, Self::Words];
     pub const DEFAULT: Self = Self::Time;
 
     pub const fn value(self) -> &'static str {
@@ -32,6 +33,12 @@ pub enum SettingDuration {
 }
 
 impl SettingDuration {
+    pub const ALL: [Self; 4] = [
+        Self::Fifteen,
+        Self::Thirty,
+        Self::Sixty,
+        Self::OneHundredTwenty,
+    ];
     pub const DEFAULT: Self = Self::Thirty;
 
     pub const fn value(self) -> &'static str {
@@ -57,6 +64,7 @@ pub enum SettingWordCount {
 }
 
 impl SettingWordCount {
+    pub const ALL: [Self; 4] = [Self::Ten, Self::TwentyFive, Self::Fifty, Self::OneHundred];
     pub const DEFAULT: Self = Self::Fifty;
 
     pub const fn value(self) -> &'static str {
@@ -79,6 +87,7 @@ pub enum SettingLanguage {
 }
 
 impl SettingLanguage {
+    pub const ALL: [Self; 3] = [Self::English, Self::EnglishOneThousand, Self::Code];
     pub const DEFAULT: Self = Self::English;
 
     pub const fn value(self) -> &'static str {
@@ -99,6 +108,7 @@ pub enum SettingLayout {
 }
 
 impl SettingLayout {
+    pub const ALL: [Self; 3] = [Self::Qwerty, Self::Dvorak, Self::Colemak];
     pub const DEFAULT: Self = Self::Qwerty;
 
     pub const fn value(self) -> &'static str {

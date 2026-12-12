@@ -18,12 +18,22 @@ pub async fn edit(auth: Auth<User>) -> Result<Page> {
         None => None,
     };
 
-    let props = match setting {
-        Some(setting) => props! {setting => setting},
-        None => props! { setting => Setting::defaults() },
+    let setting = match setting {
+        Some(setting) => setting,
+        None => Setting::defaults(),
     };
 
-    Ok(render("account/settings/edit", props))
+    Ok(render(
+        "account/settings/edit",
+        props! {
+            setting,
+            "options.modes" => SettingMode::ALL,
+            "options.durations" => SettingDuration::ALL,
+            "options.word_counts" => SettingWordCount::ALL,
+            "options.languages" => SettingLanguage::ALL,
+            "options.layouts" => SettingLayout::ALL,
+        },
+    ))
 }
 
 #[input(fills = Setting)]

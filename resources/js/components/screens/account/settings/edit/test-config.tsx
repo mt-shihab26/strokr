@@ -1,3 +1,6 @@
+import type { TSetting } from "@/types/models";
+import type { TSettingOptions } from "@/types/options";
+
 import { router } from "@inertiajs/react";
 import { useState } from "react";
 import { useUser } from "@/hooks/use-user";
@@ -5,34 +8,18 @@ import { routes } from "@/lib/routes";
 
 import { Choices, Row, Section } from "./primitives";
 
-const options = {
-    modes: ["time", "words"],
-    durations: [15, 30, 60, 120],
-    word_counts: [10, 25, 50, 100],
-    languages: ["english", "english_1k", "code"],
-    layouts: ["qwerty", "dvorak", "colemak"],
-} as const;
+type TSettings = Pick<TSetting, "mode" | "duration" | "words" | "language" | "layout">;
 
-export type TSettings = {
-    mode: (typeof options.modes)[number];
-    duration: (typeof options.durations)[number];
-    words: (typeof options.word_counts)[number];
-    language: (typeof options.languages)[number];
-    layout: (typeof options.layouts)[number];
-};
-
-const defaultSettings: TSettings = {
-    mode: options.modes[0],
-    duration: options.durations[1],
-    words: options.word_counts[2],
-    language: options.languages[0],
-    layout: options.layouts[0],
-};
-
-export const TestConfig = ({ settings = defaultSettings }: { settings?: TSettings }) => {
+export const TestConfig = ({
+    setting,
+    options,
+}: {
+    setting: TSetting;
+    options: TSettingOptions;
+}) => {
     const { user } = useUser();
 
-    const [data, setData] = useState<TSettings>(settings);
+    const [data, setData] = useState<TSettings>(setting);
     const [errors, setErrors] = useState<Partial<Record<keyof TSettings, string>>>({});
 
     const handle = <K extends keyof TSettings>(key: K, value: TSettings[K]) => {

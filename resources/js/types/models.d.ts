@@ -1,3 +1,11 @@
+import type {
+    TSettingDuration,
+    TSettingLanguage,
+    TSettingLayout,
+    TSettingMode,
+    TSettingWordCount,
+} from "@/types/enums";
+
 export type TUser = {
     id: string;
     username: string;
@@ -9,6 +17,18 @@ export type TUser = {
     avatar: string | null;
     bio: string | null;
     keyboard: string | null;
+    created_at: string;
+    updated_at: string;
+};
+
+export type TSetting = {
+    id: string;
+    user_id: string;
+    mode: TSettingMode;
+    duration: TSettingDuration;
+    words: TSettingWordCount;
+    language: TSettingLanguage;
+    layout: TSettingLayout;
     created_at: string;
     updated_at: string;
 };
