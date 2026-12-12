@@ -3,6 +3,7 @@ use laravel::{
     str::Uuid,
     time::Timestamp,
 };
+use serde_json::{Value, json};
 
 use crate::{
     enums::{SettingDuration, SettingLanguage, SettingLayout, SettingMode, SettingWordCount},
@@ -33,6 +34,16 @@ pub struct Setting {
 }
 
 impl Setting {
+    pub fn options() -> Value {
+        json!({
+            "modes": SettingMode::ALL,
+            "durations": SettingDuration::ALL,
+            "word_counts": SettingWordCount::ALL,
+            "languages": SettingLanguage::ALL,
+            "layouts": SettingLayout::ALL,
+        })
+    }
+
     pub fn defaults() -> Self {
         let now = laravel::now().timestamp();
 

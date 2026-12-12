@@ -27,11 +27,7 @@ pub async fn edit(auth: Auth<User>) -> Result<Page> {
         "account/settings/edit",
         props! {
             setting,
-            "options.modes" => SettingMode::ALL,
-            "options.durations" => SettingDuration::ALL,
-            "options.word_counts" => SettingWordCount::ALL,
-            "options.languages" => SettingLanguage::ALL,
-            "options.layouts" => SettingLayout::ALL,
+            options => Setting::options(),
         },
     ))
 }
