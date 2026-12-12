@@ -243,3 +243,92 @@ impl SettingCaret {
         }
     }
 }
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+pub enum SettingDailyGoal {
+    #[serde(rename = "off")]
+    Off,
+    #[serde(rename = "5m")]
+    FiveMinutes,
+    #[serde(rename = "10m")]
+    TenMinutes,
+    #[serde(rename = "20m")]
+    TwentyMinutes,
+    #[serde(rename = "30m")]
+    ThirtyMinutes,
+}
+
+impl SettingDailyGoal {
+    pub const ALL: [Self; 5] = [
+        Self::Off,
+        Self::FiveMinutes,
+        Self::TenMinutes,
+        Self::TwentyMinutes,
+        Self::ThirtyMinutes,
+    ];
+    pub const DEFAULT: Self = Self::TenMinutes;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::Off => "off",
+            Self::FiveMinutes => "5m",
+            Self::TenMinutes => "10m",
+            Self::TwentyMinutes => "20m",
+            Self::ThirtyMinutes => "30m",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+pub enum SettingTargetSpeed {
+    #[serde(rename = "60")]
+    Sixty,
+    #[serde(rename = "80")]
+    Eighty,
+    #[serde(rename = "100")]
+    OneHundred,
+    #[serde(rename = "120")]
+    OneHundredTwenty,
+}
+
+impl SettingTargetSpeed {
+    pub const ALL: [Self; 4] = [
+        Self::Sixty,
+        Self::Eighty,
+        Self::OneHundred,
+        Self::OneHundredTwenty,
+    ];
+    pub const DEFAULT: Self = Self::Eighty;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::Sixty => "60",
+            Self::Eighty => "80",
+            Self::OneHundred => "100",
+            Self::OneHundredTwenty => "120",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+pub enum SettingReminder {
+    #[serde(rename = "off")]
+    Off,
+    #[serde(rename = "18:00")]
+    SixPm,
+    #[serde(rename = "21:00")]
+    NinePm,
+}
+
+impl SettingReminder {
+    pub const ALL: [Self; 3] = [Self::Off, Self::SixPm, Self::NinePm];
+    pub const DEFAULT: Self = Self::NinePm;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::Off => "off",
+            Self::SixPm => "18:00",
+            Self::NinePm => "21:00",
+        }
+    }
+}

@@ -7,9 +7,9 @@ use serde_json::{Value, json};
 
 use crate::{
     enums::{
-        SettingCaret, SettingDuration, SettingFocusMode, SettingFontSize, SettingLanguage,
-        SettingLayout, SettingLiveStats, SettingMode, SettingQuickRestart, SettingStopOnError,
-        SettingWordCount,
+        SettingCaret, SettingDailyGoal, SettingDuration, SettingFocusMode, SettingFontSize,
+        SettingLanguage, SettingLayout, SettingLiveStats, SettingMode, SettingQuickRestart,
+        SettingReminder, SettingStopOnError, SettingTargetSpeed, SettingWordCount,
     },
     models::User,
 };
@@ -41,6 +41,12 @@ pub struct Setting {
     pub font_size: SettingFontSize,
     #[default]
     pub caret: SettingCaret,
+    #[default]
+    pub daily_goal: SettingDailyGoal,
+    #[default]
+    pub target_speed: SettingTargetSpeed,
+    #[default]
+    pub reminder: SettingReminder,
 
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -63,6 +69,9 @@ impl Setting {
             "focus_modes": SettingFocusMode::ALL,
             "font_sizes": SettingFontSize::ALL,
             "carets": SettingCaret::ALL,
+            "daily_goals": SettingDailyGoal::ALL,
+            "target_speeds": SettingTargetSpeed::ALL,
+            "reminders": SettingReminder::ALL,
         })
     }
 
@@ -83,6 +92,9 @@ impl Setting {
             focus_mode: SettingFocusMode::DEFAULT,
             font_size: SettingFontSize::DEFAULT,
             caret: SettingCaret::DEFAULT,
+            daily_goal: SettingDailyGoal::DEFAULT,
+            target_speed: SettingTargetSpeed::DEFAULT,
+            reminder: SettingReminder::DEFAULT,
             created_at: now,
             updated_at: now,
             user: BelongsTo::default(),

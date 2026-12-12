@@ -1,5 +1,6 @@
 import type {
     TSettingCaret,
+    TSettingDailyGoal,
     TSettingDuration,
     TSettingFocusMode,
     TSettingFontSize,
@@ -8,7 +9,9 @@ import type {
     TSettingLiveStats,
     TSettingMode,
     TSettingQuickRestart,
+    TSettingReminder,
     TSettingStopOnError,
+    TSettingTargetSpeed,
     TSettingWordCount,
 } from "@/types/enums";
 
@@ -24,4 +27,7 @@ export type TSettingOptions = {
     focus_modes: TSettingFocusMode[];
     font_sizes: TSettingFontSize[];
     carets: TSettingCaret[];
+    daily_goals: TSettingDailyGoal[];
+    target_speeds: TSettingTargetSpeed[];
+    reminders: TSettingReminder[];
 };

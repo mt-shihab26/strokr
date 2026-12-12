@@ -19,3 +19,9 @@ export type TSettingFocusMode = "auto" | "always" | "off";
 export type TSettingFontSize = "small" | "medium" | "large";
 
 export type TSettingCaret = "line" | "block" | "underline";
+
+export type TSettingDailyGoal = "off" | "5m" | "10m" | "20m" | "30m";
+
+export type TSettingTargetSpeed = "60" | "80" | "100" | "120";
+
+export type TSettingReminder = "off" | "18:00" | "21:00";

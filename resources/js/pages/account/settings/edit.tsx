@@ -7,7 +7,6 @@ import { useSettings } from "@/hooks/use-settings";
 import { Choices, Row, Section } from "@/components/screens/account/settings/edit/primitives";
 import { RootLayout } from "@/components/layouts/root-layout";
 import { SiteLayout } from "@/components/layouts/site-layout";
-import { Goals } from "@/components/screens/account/settings/edit/goals";
 import { History } from "@/components/screens/account/settings/edit/history";
 import { Sound } from "@/components/screens/account/settings/edit/sound";
 import { Theme } from "@/components/screens/account/settings/edit/theme";
@@ -123,7 +122,32 @@ const Settings = ({ setting, options }: { setting: TSetting; options: TSettingOp
                     />
                 </Row>
             </Section>
-            <Goals />
+            <Section title="Goals">
+                <Row label="Daily goal" hint="Minutes of typing that keep your streak alive.">
+                    <Choices
+                        value={data.daily_goal}
+                        error={errors.daily_goal}
+                        onChange={(value) => handle("daily_goal", value)}
+                        options={options.daily_goals}
+                    />
+                </Row>
+                <Row label="Target speed" hint="Shown as a line on your charts.">
+                    <Choices
+                        value={data.target_speed}
+                        error={errors.target_speed}
+                        onChange={(value) => handle("target_speed", value)}
+                        options={options.target_speeds}
+                    />
+                </Row>
+                <Row label="Reminder" hint="A browser notification if you haven't practised today.">
+                    <Choices
+                        value={data.reminder}
+                        error={errors.reminder}
+                        onChange={(value) => handle("reminder", value)}
+                        options={options.reminders}
+                    />
+                </Row>
+            </Section>
             <Sound />
             <Theme />
             <History />

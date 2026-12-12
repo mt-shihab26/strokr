@@ -1,7 +1,7 @@
 use laravel::db::Transaction;
 
 use crate::enums::{
-    SettingCaret, SettingDuration, SettingFocusMode, SettingFontSize, SettingLanguage, SettingLayout, SettingLiveStats, SettingMode, SettingQuickRestart, SettingStopOnError, SettingWordCount,
+    SettingCaret, SettingDailyGoal, SettingDuration, SettingFocusMode, SettingFontSize, SettingLanguage, SettingLayout, SettingLiveStats, SettingMode, SettingQuickRestart, SettingReminder, SettingStopOnError, SettingTargetSpeed, SettingWordCount,
 };
 
 pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
@@ -40,6 +40,15 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
                 .string("font_size")
                 .default(SettingFontSize::DEFAULT.value());
             table.string("caret").default(SettingCaret::DEFAULT.value());
+            table
+                .string("daily_goal")
+                .default(SettingDailyGoal::DEFAULT.value());
+            table
+                .string("target_speed")
+                .default(SettingTargetSpeed::DEFAULT.value());
+            table
+                .string("reminder")
+                .default(SettingReminder::DEFAULT.value());
             table.timestamps();
         })
         .await?;
