@@ -1,8 +1,8 @@
-import { Link } from "@inertiajs/react";
 import { footerLinks, githubUrl } from "@/lib/links";
-import { useUser } from "@/hooks/use-user";
+import { useUser } from "@/hooks/shared-hooks";
 
 import { GitHubIcon } from "@/components/icons/github-icon";
+import { Link } from "@inertiajs/react";
 import { KeyboardShortcuts } from "./keyboard-shortcuts";
 
 export const Footer = () => {

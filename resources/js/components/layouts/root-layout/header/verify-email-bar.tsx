@@ -1,5 +1,5 @@
 import { usePage } from "@inertiajs/react";
-import { useUser } from "@/hooks/use-user";
+import { useUser } from "@/hooks/shared-hooks";
 import { routes } from "@/lib/routes";
 
 import { Link } from "@inertiajs/react";

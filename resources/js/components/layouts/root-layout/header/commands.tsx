@@ -13,7 +13,7 @@ import type { TThemeKey } from "@/stores/theme-store";
 import { useEffect, useState } from "react";
 import { router } from "@inertiajs/react";
 import { useThemeStore } from "@/stores/theme-store";
-import { useUser } from "@/hooks/use-user";
+import { useUser } from "@/hooks/shared-hooks";
 import { useLogout } from "@/hooks/use-logout";
 import { focusTip } from "./tip";
 import { themes } from "@/stores/theme-store";

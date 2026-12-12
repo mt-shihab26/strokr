@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import { usePage } from "@inertiajs/react";
-import { useUser } from "@/hooks/use-user";
+import { useUser } from "@/hooks/shared-hooks";
 import { cn, getInitials, getPublicFile } from "@/lib/utils";
 import { useLogout } from "@/hooks/use-logout";
 import { routes } from "@/lib/routes";
