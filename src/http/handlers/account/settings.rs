@@ -1,5 +1,5 @@
 use laravel::{
-    Result, abort,
+    Result,
     auth::Auth,
     inertia::{Page, props, render},
     input,
@@ -13,12 +13,35 @@ use crate::{
 };
 
 pub async fn edit(auth: Auth<User>) -> Result<Page> {
-    match auth.user().await? {
-        Some(_) => {}
-        None => abort!(401),
-    }
+    let setting = match auth.user().await? {
+        Some(user) => user.setting().first().await?,
+        None => None,
+    };
 
-    Ok(render("account/settings/edit", props! {}))
+    let page = match setting {
+        Some(setting) => render(
+            "account/settings/edit",
+            props! {
+                mode => setting.mode,
+                duration => setting.duration,
+                words => setting.words,
+                language => setting.language,
+                layout => setting.layout,
+            },
+        ),
+        None => render(
+            "account/settings/edit",
+            props! {
+                mode => SettingMode::DEFAULT,
+                duration => SettingDuration::DEFAULT,
+                words => SettingWordCount::DEFAULT,
+                language => SettingLanguage::DEFAULT,
+                layout => SettingLayout::DEFAULT,
+            },
+        ),
+    };
+
+    Ok(page)
 }
 
 #[input(fills = Setting)]
