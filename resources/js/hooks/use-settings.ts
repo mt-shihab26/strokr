@@ -1,8 +1,8 @@
 import type { TSetting } from "@/types/models";
 
-import { router } from "@inertiajs/react";
+import { router, usePage } from "@inertiajs/react";
 import { useState } from "react";
-import { useUser } from "@/hooks/use-user";
+import { useSetting, useUser } from "@/hooks/shared-hooks";
 import { keys } from "@/lib/keys";
 import { routes } from "@/lib/routes";
 import { isServer } from "@/lib/utils";
@@ -18,15 +18,12 @@ export const clearClientSavedSettings = () => {
     localStorage.removeItem(keys.settings);
 };
 
-export const useSettings = (setting: TSetting) => {
+export const useSettings = () => {
     const { user } = useUser();
+    const { setting } = useSetting();
+    const { setting: defaults } = usePage().props.shared;
 
-    const defaultData = () => {
-        const saved = user ? null : getClientSavedSettings();
-        return saved ? { ...setting, ...saved } : setting;
-    };
-
-    const [data, setData] = useState<TSettings>(defaultData);
+    const [data, setData] = useState<TSettings>(setting);
     const [errors, setErrors] = useState<Partial<Record<keyof TSettings, string>>>({});
 
     const handle = <K extends keyof TSettings>(key: K, value: TSettings[K]) => {
@@ -58,11 +55,13 @@ export const useSettings = (setting: TSetting) => {
 
         if (!user) {
             clearClientSavedSettings();
-            setData(setting);
+            setData(defaults);
             return;
         }
 
-        router.delete(routes.settings, { preserveScroll: true });
+        router.delete(routes.settings, {
+            preserveScroll: true,
+        });
     };
 
     return { data, errors, handle, reset };
