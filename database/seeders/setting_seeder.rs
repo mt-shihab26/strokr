@@ -4,7 +4,12 @@ use crate::models::{Setting, User};
 
 #[seeder]
 pub async fn setting_seeder() -> laravel::Result<()> {
-    if let Some(user) = User::query().order_by(db::random()).first().await? {
+    if let Some(user) = User::query()
+        .doesnt_have(User::setting)
+        .order_by(db::random())
+        .first()
+        .await?
+    {
         Setting::factory()
             .for_(Setting::user, &user)
             .create()

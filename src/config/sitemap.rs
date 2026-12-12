@@ -29,7 +29,6 @@ pub fn groups() -> serde_json::Value {
             "links": [
                 { "href": "/login", "label": "Sign in", "hint": "Sync your history across devices." },
                 { "href": "/signup", "label": "Sign up", "hint": "Create a free account." },
-                { "href": "/onboarding", "label": "Onboarding", "hint": "First-visit setup: layout, goal, placement test." },
                 { "href": "/forgot-password", "label": "Forgot password", "hint": "Get a reset link by email." }
             ]
         },
@@ -38,7 +37,8 @@ pub fn groups() -> serde_json::Value {
             "links": [
                 { "href": "/profile", "label": "Profile", "hint": "Personal bests, activity and weak keys." },
                 { "href": "/profile/edit", "label": "Edit profile", "hint": "Name, account, privacy and connections." },
-                { "href": "/settings", "label": "Settings", "hint": "Test, behaviour, theme and shortcuts." }
+                { "href": "/settings", "label": "Settings", "hint": "Test, behaviour, theme and shortcuts." },
+                { "href": "/onboarding", "label": "Onboarding", "hint": "First-visit setup: layout, goal, placement test." }
             ]
         },
         {

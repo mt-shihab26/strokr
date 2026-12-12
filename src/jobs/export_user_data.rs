@@ -13,17 +13,22 @@ use laravel::{
     url,
 };
 
-use crate::{http::handlers::account, models::User, notifications::UserDataExport};
+use crate::{
+    http::handlers::account,
+    models::{Setting, User},
+    notifications::UserDataExport,
+};
 
 const EXPORT_LIFETIME: Duration = Duration::from_secs(24 * 60 * 60);
 
 struct Export<'a> {
     user: &'a User,
+    setting: Option<&'a Setting>,
 }
 
 impl<'a> Export<'a> {
-    fn new(user: &'a User) -> Self {
-        Self { user }
+    fn new(user: &'a User, setting: Option<&'a Setting>) -> Self {
+        Self { user, setting }
     }
 
     fn to_zip(&self) -> Result<Vec<u8>> {
@@ -34,6 +39,14 @@ impl<'a> Export<'a> {
             SimpleFileOptions::default(),
         )?;
         zip.write_all(&serde_json::to_vec_pretty(self.user)?)?;
+
+        if let Some(setting) = self.setting {
+            zip.start_file(
+                self.user.export_entry("settings.json"),
+                SimpleFileOptions::default(),
+            )?;
+            zip.write_all(&serde_json::to_vec_pretty(setting)?)?;
+        }
 
         Ok(zip.finish()?.into_inner())
     }
@@ -51,9 +64,10 @@ impl ExportUserData {
             return Ok(());
         };
 
+        let setting = user.setting().first().await?;
         let path = user.export_path();
 
-        storage::put(&path, Export::new(&user).to_zip()?).await?;
+        storage::put(&path, Export::new(&user, setting.as_ref()).to_zip()?).await?;
 
         let url = url::temporary_signed_route(
             account::profile::export_download,

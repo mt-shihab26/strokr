@@ -2,6 +2,7 @@ import type { TSettingOptions } from "@/types/options";
 import type { ReactNode } from "react";
 
 import { useSettings } from "@/hooks/use-settings";
+import { useUser } from "@/hooks/shared-hooks";
 
 import { Choices, Row, Section } from "@/components/screens/account/settings/edit/primitives";
 import { RootLayout } from "@/components/layouts/root-layout";
@@ -9,14 +10,16 @@ import { SiteLayout } from "@/components/layouts/site-layout";
 import { History } from "@/components/screens/account/settings/edit/history";
 
 const Settings = ({ options }: { options: TSettingOptions }) => {
-    const { data, errors, handle, reset } = useSettings();
+    const { user } = useUser();
+    const { data, errors, handle, reset } = useSettings(options);
 
     return (
         <SiteLayout title="Settings">
             <header>
                 <h1 className="text-2xl font-semibold text-ink-100">Settings</h1>
                 <p className="mt-1 text-sm text-ink-500">
-                    Saved in your browser. Changes apply to the next test.
+                    {user ? "Saved to your account." : "Saved in your browser."} Changes apply to
+                    the next test.
                 </p>
             </header>
             <Section title="Test">
@@ -25,7 +28,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.mode}
                         error={errors.mode}
                         onChange={(value) => handle("mode", value)}
-                        options={options.modes}
+                        options={options.mode}
                     />
                 </Row>
                 <Row label="Duration" hint="Seconds for time mode.">
@@ -33,7 +36,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.duration}
                         error={errors.duration}
                         onChange={(value) => handle("duration", value)}
-                        options={options.durations}
+                        options={options.duration}
                     />
                 </Row>
                 <Row label="Word count" hint="Words for words mode.">
@@ -41,7 +44,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.words}
                         error={errors.words}
                         onChange={(value) => handle("words", value)}
-                        options={options.word_counts}
+                        options={options.words}
                     />
                 </Row>
                 <Row label="Language" hint="Word list to draw from.">
@@ -49,7 +52,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.language}
                         error={errors.language}
                         onChange={(value) => handle("language", value)}
-                        options={options.languages}
+                        options={options.language}
                     />
                 </Row>
                 <Row label="Keyboard layout" hint="Matches the on-screen keyboard and drills.">
@@ -57,7 +60,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.layout}
                         error={errors.layout}
                         onChange={(value) => handle("layout", value)}
-                        options={options.layouts}
+                        options={options.layout}
                     />
                 </Row>
             </Section>
@@ -70,7 +73,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.stop_on_error}
                         error={errors.stop_on_error}
                         onChange={(value) => handle("stop_on_error", value)}
-                        options={options.stop_on_errors}
+                        options={options.stop_on_error}
                     />
                 </Row>
                 <Row label="Quick restart" hint="Key that restarts the test.">
@@ -78,7 +81,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.quick_restart}
                         error={errors.quick_restart}
                         onChange={(value) => handle("quick_restart", value)}
-                        options={options.quick_restarts}
+                        options={options.quick_restart}
                     />
                 </Row>
                 <Row label="Live stats" hint="Show wpm and accuracy while typing.">
@@ -97,7 +100,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.focus_mode}
                         error={errors.focus_mode}
                         onChange={(value) => handle("focus_mode", value)}
-                        options={options.focus_modes}
+                        options={options.focus_mode}
                     />
                 </Row>
             </Section>
@@ -107,7 +110,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.font_size}
                         error={errors.font_size}
                         onChange={(value) => handle("font_size", value)}
-                        options={options.font_sizes}
+                        options={options.font_size}
                     />
                 </Row>
                 <Row label="Caret" hint="Shape of the cursor.">
@@ -115,7 +118,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.caret}
                         error={errors.caret}
                         onChange={(value) => handle("caret", value)}
-                        options={options.carets}
+                        options={options.caret}
                     />
                 </Row>
             </Section>
@@ -125,7 +128,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.daily_goal}
                         error={errors.daily_goal}
                         onChange={(value) => handle("daily_goal", value)}
-                        options={options.daily_goals}
+                        options={options.daily_goal}
                     />
                 </Row>
                 <Row label="Target speed" hint="Shown as a line on your charts.">
@@ -133,7 +136,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.target_speed}
                         error={errors.target_speed}
                         onChange={(value) => handle("target_speed", value)}
-                        options={options.target_speeds}
+                        options={options.target_speed}
                     />
                 </Row>
                 <Row label="Reminder" hint="A browser notification if you haven't practised today.">
@@ -141,7 +144,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.reminder}
                         error={errors.reminder}
                         onChange={(value) => handle("reminder", value)}
-                        options={options.reminders}
+                        options={options.reminder}
                     />
                 </Row>
             </Section>
@@ -151,7 +154,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.key_sound}
                         error={errors.key_sound}
                         onChange={(value) => handle("key_sound", value)}
-                        options={options.key_sounds}
+                        options={options.key_sound}
                     />
                 </Row>
                 <Row label="Error sound" hint="A short tone when you hit the wrong key.">
@@ -159,7 +162,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.error_sound}
                         error={errors.error_sound}
                         onChange={(value) => handle("error_sound", value)}
-                        options={options.error_sounds}
+                        options={options.error_sound}
                     />
                 </Row>
                 <Row label="Volume" hint="Applies to all sounds.">
@@ -167,7 +170,7 @@ const Settings = ({ options }: { options: TSettingOptions }) => {
                         value={data.volume}
                         error={errors.volume}
                         onChange={(value) => handle("volume", value)}
-                        options={options.volumes}
+                        options={options.volume}
                     />
                 </Row>
             </Section>
