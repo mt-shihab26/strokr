@@ -32,6 +32,26 @@ pub struct Setting {
     pub user: BelongsTo<User>,
 }
 
+impl Setting {
+    pub fn defaults() -> Self {
+        let now = laravel::now().timestamp();
+
+        Self {
+            id: Uuid::nil(),
+            user_id: Uuid::nil(),
+            mode: SettingMode::DEFAULT,
+            duration: SettingDuration::DEFAULT,
+            words: SettingWordCount::DEFAULT,
+            language: SettingLanguage::DEFAULT,
+            layout: SettingLayout::DEFAULT,
+            created_at: now,
+            updated_at: now,
+            user: BelongsTo::default(),
+            __connection: Default::default(),
+        }
+    }
+}
+
 #[factory(Setting)]
 pub struct SettingFactory;
 

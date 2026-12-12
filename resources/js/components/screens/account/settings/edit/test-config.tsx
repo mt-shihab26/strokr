@@ -13,7 +13,7 @@ const options = {
     layouts: ["qwerty", "dvorak", "colemak"],
 } as const;
 
-type TSettings = {
+export type TSettings = {
     mode: (typeof options.modes)[number];
     duration: (typeof options.durations)[number];
     words: (typeof options.word_counts)[number];
