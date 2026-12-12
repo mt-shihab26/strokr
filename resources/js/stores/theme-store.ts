@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
 import { persist } from "zustand/middleware";
+import { keys } from "@/lib/keys";
 
 export const themes = [
     { key: "system", label: "System" },
@@ -46,7 +47,7 @@ export const useThemeStore = create<{
             },
         })),
         {
-            name: "theme-preferences",
+            name: keys.theme,
             skipHydration: true,
             onRehydrateStorage: () => (state) => {
                 if (state) applyTheme(state.theme);
