@@ -2,10 +2,7 @@ import type { TSetting } from "@/types/models";
 import type { TSettingOptions } from "@/types/options";
 import type { ReactNode } from "react";
 
-import { router } from "@inertiajs/react";
-import { useState } from "react";
-import { useUser } from "@/hooks/use-user";
-import { routes } from "@/lib/routes";
+import { useSettings } from "@/hooks/use-settings";
 
 import { Choices, Row, Section } from "@/components/screens/account/settings/edit/primitives";
 import { RootLayout } from "@/components/layouts/root-layout";
@@ -17,32 +14,8 @@ import { History } from "@/components/screens/account/settings/edit/history";
 import { Sound } from "@/components/screens/account/settings/edit/sound";
 import { Theme } from "@/components/screens/account/settings/edit/theme";
 
-type TSettings = Pick<TSetting, "mode" | "duration" | "words" | "language" | "layout">;
-
 const Settings = ({ setting, options }: { setting: TSetting; options: TSettingOptions }) => {
-    const { user } = useUser();
-
-    const [data, setData] = useState<TSettings>(setting);
-    const [errors, setErrors] = useState<Partial<Record<keyof TSettings, string>>>({});
-
-    const handle = <K extends keyof TSettings>(key: K, value: TSettings[K]) => {
-        setData((current) => ({ ...current, [key]: value }));
-
-        if (!user) return;
-
-        router.patch(
-            routes.settings,
-            {
-                value,
-            },
-            {
-                preserveScroll: true,
-                preserveState: true,
-                onError: (errors) => setErrors((c) => ({ ...c, [key]: errors.value })),
-                onSuccess: () => setErrors((c) => ({ ...c, [key]: undefined })),
-            },
-        );
-    };
+    const { data, errors, handle } = useSettings(setting);
 
     return (
         <SiteLayout title="Settings">

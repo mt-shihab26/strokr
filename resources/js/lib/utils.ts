@@ -26,3 +26,7 @@ const monthYearFormat = new Intl.DateTimeFormat("en-US", {
 export const formatMonthYear = (date: Date | string) => {
     return monthYearFormat.format(typeof date === "string" ? new Date(date) : date);
 };
+
+export const isServer = () => {
+    return typeof window === "undefined";
+};
