@@ -15,10 +15,10 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
             table.unique(["user_id"]);
             table.string("mode").default(SettingMode::DEFAULT.value());
             table
-                .integer("duration")
+                .string("duration")
                 .default(SettingDuration::DEFAULT.value());
             table
-                .integer("words")
+                .string("words")
                 .default(SettingWordCount::DEFAULT.value());
             table
                 .string("language")
