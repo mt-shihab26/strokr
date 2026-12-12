@@ -23,11 +23,13 @@ pub async fn edit(auth: Auth<User>) -> Result<Page> {
         None => Setting::defaults(),
     };
 
+    let options = Setting::options();
+
     Ok(render(
         "account/settings/edit",
         props! {
             setting,
-            options => Setting::options(),
+            options,
         },
     ))
 }
