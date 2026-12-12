@@ -8,7 +8,7 @@ export const LogoWideIcon: TIcon = ({ className, ...props }) => {
     return (
         <svg
             viewBox="0 0 120 32"
-            className={cn("h-8 w-auto", className)}
+            className={cn("h-8 w-auto overflow-visible", className)}
             role="img"
             aria-label="strokr"
             {...props}
