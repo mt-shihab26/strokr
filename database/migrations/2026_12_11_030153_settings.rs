@@ -1,6 +1,6 @@
 use laravel::db::Transaction;
 
-use crate::enums::settings::{
+use crate::enums::{
     SettingDuration, SettingLanguage, SettingLayout, SettingMode, SettingWordCount,
 };
 
