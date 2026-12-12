@@ -5,14 +5,8 @@ import { useState } from "react";
 import { useSetting, useUser } from "@/hooks/shared-hooks";
 import { keys } from "@/lib/keys";
 import { routes } from "@/lib/routes";
-import { isServer } from "@/lib/utils";
 
-type TSettings = Omit<TSetting, "id" | "user_id" | "created_at" | "updated_at">;
-
-export const getClientSavedSettings = (): Partial<TSettings> | null => {
-    if (isServer()) return null;
-    return JSON.parse(localStorage.getItem(keys.settings) ?? "null");
-};
+export type TSettingValues = Omit<TSetting, "id" | "user_id" | "created_at" | "updated_at">;
 
 export const clearClientSavedSettings = () => {
     localStorage.removeItem(keys.settings);
@@ -21,12 +15,13 @@ export const clearClientSavedSettings = () => {
 export const useSettings = () => {
     const { user } = useUser();
     const { setting } = useSetting();
-    const { setting: defaults } = usePage().props.shared;
 
-    const [data, setData] = useState<TSettings>(setting);
-    const [errors, setErrors] = useState<Partial<Record<keyof TSettings, string>>>({});
+    const { shared } = usePage().props;
 
-    const handle = <K extends keyof TSettings>(key: K, value: TSettings[K]) => {
+    const [data, setData] = useState<TSettingValues>(setting);
+    const [errors, setErrors] = useState<Record<string, string>>({});
+
+    const handle = <K extends keyof TSettingValues>(key: K, value: TSettingValues[K]) => {
         const next = { ...data, [key]: value };
 
         setData(next);
@@ -36,18 +31,15 @@ export const useSettings = () => {
             return;
         }
 
-        router.patch(
-            routes.settings,
-            {
-                value,
+        router.patch(routes.settings, next, {
+            preserveScroll: true,
+            preserveState: true,
+            onSuccess: () => setErrors({}),
+            onError: (errors) => {
+                setData(data);
+                setErrors(errors);
             },
-            {
-                preserveScroll: true,
-                preserveState: true,
-                onError: (errors) => setErrors((c) => ({ ...c, [key]: errors.value })),
-                onSuccess: () => setErrors((c) => ({ ...c, [key]: undefined })),
-            },
-        );
+        });
     };
 
     const reset = () => {
@@ -55,12 +47,13 @@ export const useSettings = () => {
 
         if (!user) {
             clearClientSavedSettings();
-            setData(defaults);
+            setData(shared.setting);
             return;
         }
 
         router.delete(routes.settings, {
             preserveScroll: true,
+            onSuccess: (page) => setData(page.props.shared.setting),
         });
     };
 

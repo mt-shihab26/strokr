@@ -1,5 +1,6 @@
 import { usePage } from "@inertiajs/react";
-import { getClientSavedSettings } from "@/hooks/use-settings";
+import { keys } from "@/lib/keys";
+import { isServer } from "@/lib/utils";
 
 export const useUser = () => {
     const { user } = usePage().props.shared;
@@ -8,11 +9,11 @@ export const useUser = () => {
 };
 
 export const useSetting = () => {
-    const { user } = useUser();
-    const { setting: shared } = usePage().props.shared;
+    const { user, setting } = usePage().props.shared;
 
-    const saved = user ? null : getClientSavedSettings();
-    const setting = saved ? { ...shared, ...saved } : shared;
+    if (user || isServer()) return { setting };
 
-    return { setting };
+    const saved = JSON.parse(localStorage.getItem(keys.settings) ?? "{}");
+
+    return { setting: { ...setting, ...saved } };
 };

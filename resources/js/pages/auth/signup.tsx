@@ -6,12 +6,13 @@ import {
     strengthColors,
 } from "@/lib/password";
 
-import type { TSetting } from "@/types/models";
 import type { ReactNode } from "react";
+import type { TSettingValues } from "@/hooks/use-settings";
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { clearClientSavedSettings, getClientSavedSettings } from "@/hooks/use-settings";
+import { useSetting } from "@/hooks/shared-hooks";
+import { clearClientSavedSettings } from "@/hooks/use-settings";
 import { messages } from "@/lib/messages";
 import { routes } from "@/lib/routes";
 import { useForm } from "@inertiajs/react";
@@ -31,6 +32,8 @@ import { AuthLayout } from "@/components/layouts/auth-layout";
 import { TextField } from "@/components/elements/text-field";
 
 const Signup = () => {
+    const { setting } = useSetting();
+
     const [visible, setVisible] = useState(false);
 
     const { data, setData, post, processing, errors } = useForm<{
@@ -39,14 +42,14 @@ const Signup = () => {
         password: string;
         password_confirmation: string;
         show_on_leaderboard: boolean;
-        setting: Partial<TSetting> | null;
+        setting: TSettingValues;
     }>({
         username: "",
         email: "",
         password: "",
         password_confirmation: "",
         show_on_leaderboard: false,
-        setting: getClientSavedSettings(),
+        setting,
     });
 
     const handleSubmit = () => {
