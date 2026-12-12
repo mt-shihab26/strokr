@@ -8,10 +8,23 @@ use laravel::{
     prelude::{Redirect, Valid},
 };
 
-use crate::{http::handlers::home, models::User};
+use crate::{
+    enums::{SettingDuration, SettingLanguage, SettingLayout, SettingMode, SettingWordCount},
+    http::handlers::home,
+    models::{Setting, User},
+};
 
 pub async fn create() -> Page {
     render("auth/signup", props! {})
+}
+
+#[input(fills = Setting)]
+pub struct SettingForm {
+    mode: SettingMode,
+    duration: SettingDuration,
+    words: SettingWordCount,
+    language: SettingLanguage,
+    layout: SettingLayout,
 }
 
 #[input(fills = User)]
@@ -36,15 +49,22 @@ pub struct Form {
     password_confirmation: String,
     #[serde(default)]
     show_on_leaderboard: bool,
+    #[fill(skip)]
+    setting: Option<SettingForm>,
 }
 
 pub async fn store(
     auth: Auth<User>,
     verification: EmailVerification<User>,
-    Valid(form): Valid<Form>,
+    Valid(mut form): Valid<Form>,
 ) -> Result<Redirect> {
+    let setting = form.setting.take();
     let user = create!(User { ..form }).await?;
-    user.setting().create().await?;
+
+    match setting {
+        Some(setting) => create!(user.setting() { ..setting }).await?,
+        None => user.setting().create().await?,
+    };
 
     auth.login(&user).await?;
 

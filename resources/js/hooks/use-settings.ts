@@ -9,13 +9,21 @@ import { isServer } from "@/lib/utils";
 
 type TSettings = Pick<TSetting, "mode" | "duration" | "words" | "language" | "layout">;
 
+export const getClientSavedSettings = (): Partial<TSettings> | null => {
+    if (isServer()) return null;
+    return JSON.parse(localStorage.getItem(keys.settings) ?? "null");
+};
+
+export const clearClientSavedSettings = () => {
+    localStorage.removeItem(keys.settings);
+};
+
 export const useSettings = (setting: TSetting) => {
     const { user } = useUser();
 
     const defaultData = () => {
-        if (user || isServer()) return setting;
-        const saved = localStorage.getItem(keys.settings);
-        return saved ? { ...setting, ...JSON.parse(saved) } : setting;
+        const saved = user ? null : getClientSavedSettings();
+        return saved ? { ...setting, ...saved } : setting;
     };
 
     const [data, setData] = useState<TSettings>(defaultData);
