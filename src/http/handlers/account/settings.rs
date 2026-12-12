@@ -1,21 +1,21 @@
 use laravel::{
     Result,
-    auth::Auth,
     inertia::{Page, props, render},
     input,
-    prelude::{Redirect, Valid},
+    model::create,
+    prelude::{Authenticated, Redirect, Valid},
 };
 
 use crate::{
     enums::{SettingDuration, SettingLanguage, SettingLayout, SettingMode, SettingWordCount},
-    models::User,
+    models::{Setting, User},
 };
 
 pub async fn edit() -> Page {
     render("account/settings/edit", props! {})
 }
 
-#[input]
+#[input(fills = Setting)]
 #[validate(authenticated)]
 pub struct Update {
     mode: SettingMode,
@@ -25,8 +25,11 @@ pub struct Update {
     layout: SettingLayout,
 }
 
-pub async fn update(auth: Auth<User>, Valid(_form): Valid<Update>) -> Result<Redirect> {
-    let user = auth.user().await?;
+pub async fn update(
+    Authenticated(user): Authenticated<User>,
+    Valid(form): Valid<Update>,
+) -> Result<Redirect> {
+    Setting::update_or_create(Setting::user_id.eq(user.id), create!(Setting { ..form })).await?;
 
     Ok(Redirect::back().with("success", "Settings updated."))
 }
