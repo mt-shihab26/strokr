@@ -6,7 +6,10 @@ use laravel::{
 use serde_json::{Value, json};
 
 use crate::{
-    enums::{SettingDuration, SettingLanguage, SettingLayout, SettingMode, SettingWordCount},
+    enums::{
+        SettingDuration, SettingFocusMode, SettingLanguage, SettingLayout, SettingLiveStats,
+        SettingMode, SettingQuickRestart, SettingStopOnError, SettingWordCount,
+    },
     models::User,
 };
 
@@ -25,6 +28,14 @@ pub struct Setting {
     pub language: SettingLanguage,
     #[default]
     pub layout: SettingLayout,
+    #[default]
+    pub stop_on_error: SettingStopOnError,
+    #[default]
+    pub quick_restart: SettingQuickRestart,
+    #[default]
+    pub live_stats: SettingLiveStats,
+    #[default]
+    pub focus_mode: SettingFocusMode,
 
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -41,6 +52,10 @@ impl Setting {
             "word_counts": SettingWordCount::ALL,
             "languages": SettingLanguage::ALL,
             "layouts": SettingLayout::ALL,
+            "stop_on_errors": SettingStopOnError::ALL,
+            "quick_restarts": SettingQuickRestart::ALL,
+            "live_stats": SettingLiveStats::ALL,
+            "focus_modes": SettingFocusMode::ALL,
         })
     }
 
@@ -55,6 +70,10 @@ impl Setting {
             words: SettingWordCount::DEFAULT,
             language: SettingLanguage::DEFAULT,
             layout: SettingLayout::DEFAULT,
+            stop_on_error: SettingStopOnError::DEFAULT,
+            quick_restart: SettingQuickRestart::DEFAULT,
+            live_stats: SettingLiveStats::DEFAULT,
+            focus_mode: SettingFocusMode::DEFAULT,
             created_at: now,
             updated_at: now,
             user: BelongsTo::default(),

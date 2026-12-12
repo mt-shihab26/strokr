@@ -119,3 +119,85 @@ impl SettingLayout {
         }
     }
 }
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+#[serde(rename_all = "snake_case")]
+pub enum SettingStopOnError {
+    Off,
+    Letter,
+    Word,
+}
+
+impl SettingStopOnError {
+    pub const ALL: [Self; 3] = [Self::Off, Self::Letter, Self::Word];
+    pub const DEFAULT: Self = Self::Off;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::Off => "off",
+            Self::Letter => "letter",
+            Self::Word => "word",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+#[serde(rename_all = "snake_case")]
+pub enum SettingQuickRestart {
+    Tab,
+    Esc,
+    Off,
+}
+
+impl SettingQuickRestart {
+    pub const ALL: [Self; 3] = [Self::Tab, Self::Esc, Self::Off];
+    pub const DEFAULT: Self = Self::Tab;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::Tab => "tab",
+            Self::Esc => "esc",
+            Self::Off => "off",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+#[serde(rename_all = "snake_case")]
+pub enum SettingLiveStats {
+    On,
+    Off,
+}
+
+impl SettingLiveStats {
+    pub const ALL: [Self; 2] = [Self::On, Self::Off];
+    pub const DEFAULT: Self = Self::On;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::On => "on",
+            Self::Off => "off",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+#[serde(rename_all = "snake_case")]
+pub enum SettingFocusMode {
+    Auto,
+    Always,
+    Off,
+}
+
+impl SettingFocusMode {
+    pub const ALL: [Self; 3] = [Self::Auto, Self::Always, Self::Off];
+    pub const DEFAULT: Self = Self::Auto;
+
+    pub const fn value(self) -> &'static str {
+        match self {
+            Self::Auto => "auto",
+            Self::Always => "always",
+            Self::Off => "off",
+        }
+    }
+}

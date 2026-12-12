@@ -7,7 +7,7 @@ import { keys } from "@/lib/keys";
 import { routes } from "@/lib/routes";
 import { isServer } from "@/lib/utils";
 
-type TSettings = Pick<TSetting, "mode" | "duration" | "words" | "language" | "layout">;
+type TSettings = Omit<TSetting, "id" | "user_id" | "created_at" | "updated_at">;
 
 export const getClientSavedSettings = (): Partial<TSettings> | null => {
     if (isServer()) return null;

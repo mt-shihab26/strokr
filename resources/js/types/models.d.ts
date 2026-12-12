@@ -1,8 +1,12 @@
 import type {
     TSettingDuration,
+    TSettingFocusMode,
     TSettingLanguage,
     TSettingLayout,
+    TSettingLiveStats,
     TSettingMode,
+    TSettingQuickRestart,
+    TSettingStopOnError,
     TSettingWordCount,
 } from "@/types/enums";
 
@@ -29,6 +33,10 @@ export type TSetting = {
     words: TSettingWordCount;
     language: TSettingLanguage;
     layout: TSettingLayout;
+    stop_on_error: TSettingStopOnError;
+    quick_restart: TSettingQuickRestart;
+    live_stats: TSettingLiveStats;
+    focus_mode: TSettingFocusMode;
     created_at: string;
     updated_at: string;
 };

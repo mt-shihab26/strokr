@@ -1,7 +1,8 @@
 use laravel::db::Transaction;
 
 use crate::enums::{
-    SettingDuration, SettingLanguage, SettingLayout, SettingMode, SettingWordCount,
+    SettingDuration, SettingFocusMode, SettingLanguage, SettingLayout, SettingLiveStats,
+    SettingMode, SettingQuickRestart, SettingStopOnError, SettingWordCount,
 };
 
 pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
@@ -24,6 +25,18 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
                 .string("language")
                 .default(SettingLanguage::DEFAULT.value());
             table.string("layout").default(SettingLayout::DEFAULT.value());
+            table
+                .string("stop_on_error")
+                .default(SettingStopOnError::DEFAULT.value());
+            table
+                .string("quick_restart")
+                .default(SettingQuickRestart::DEFAULT.value());
+            table
+                .string("live_stats")
+                .default(SettingLiveStats::DEFAULT.value());
+            table
+                .string("focus_mode")
+                .default(SettingFocusMode::DEFAULT.value());
             table.timestamps();
         })
         .await?;

@@ -8,7 +8,6 @@ import { Choices, Row, Section } from "@/components/screens/account/settings/edi
 import { RootLayout } from "@/components/layouts/root-layout";
 import { SiteLayout } from "@/components/layouts/site-layout";
 import { Appearance } from "@/components/screens/account/settings/edit/appearance";
-import { Behaviour } from "@/components/screens/account/settings/edit/behaviour";
 import { Goals } from "@/components/screens/account/settings/edit/goals";
 import { History } from "@/components/screens/account/settings/edit/history";
 import { Sound } from "@/components/screens/account/settings/edit/sound";
@@ -67,7 +66,46 @@ const Settings = ({ setting, options }: { setting: TSetting; options: TSettingOp
                     />
                 </Row>
             </Section>
-            <Behaviour />
+            <Section title="Behaviour">
+                <Row
+                    label="Stop on error"
+                    hint="Block the next character until a mistake is fixed."
+                >
+                    <Choices
+                        value={data.stop_on_error}
+                        error={errors.stop_on_error}
+                        onChange={(value) => handle("stop_on_error", value)}
+                        options={options.stop_on_errors}
+                    />
+                </Row>
+                <Row label="Quick restart" hint="Key that restarts the test.">
+                    <Choices
+                        value={data.quick_restart}
+                        error={errors.quick_restart}
+                        onChange={(value) => handle("quick_restart", value)}
+                        options={options.quick_restarts}
+                    />
+                </Row>
+                <Row label="Live stats" hint="Show wpm and accuracy while typing.">
+                    <Choices
+                        value={data.live_stats}
+                        error={errors.live_stats}
+                        onChange={(value) => handle("live_stats", value)}
+                        options={options.live_stats}
+                    />
+                </Row>
+                <Row
+                    label="Focus mode"
+                    hint="Hide the header and footer while a test runs. Toggle any time with f."
+                >
+                    <Choices
+                        value={data.focus_mode}
+                        error={errors.focus_mode}
+                        onChange={(value) => handle("focus_mode", value)}
+                        options={options.focus_modes}
+                    />
+                </Row>
+            </Section>
             <Appearance />
             <Goals />
             <Sound />

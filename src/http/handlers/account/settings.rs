@@ -8,7 +8,10 @@ use laravel::{
 };
 
 use crate::{
-    enums::{SettingDuration, SettingLanguage, SettingLayout, SettingMode, SettingWordCount},
+    enums::{
+        SettingDuration, SettingFocusMode, SettingLanguage, SettingLayout, SettingLiveStats,
+        SettingMode, SettingQuickRestart, SettingStopOnError, SettingWordCount,
+    },
     models::{Setting, User},
 };
 
@@ -42,6 +45,10 @@ pub struct Update {
     words: SettingWordCount,
     language: SettingLanguage,
     layout: SettingLayout,
+    stop_on_error: SettingStopOnError,
+    quick_restart: SettingQuickRestart,
+    live_stats: SettingLiveStats,
+    focus_mode: SettingFocusMode,
 }
 
 pub async fn update(
